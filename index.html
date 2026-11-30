@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语点 · Sema — AI Contextual Dictionary Chrome Extension</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0e74ff;
+      --accent-soft: rgba(14, 116, 255, 0.085);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #0f172a;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand svg { width: 34px; height: 34px; display: block; border-radius: 9px; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 12px 24px 64px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 38px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 10px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .btn {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn.primary { background: var(--accent); color: #ffffff; }
+    .btn.soft { background: var(--accent-soft); color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 720px) {
+      .hero { padding: 28px 22px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 24px;
+    }
+    .feat h2 { font-size: 17px; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .feat p { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 24px 44px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./index.html">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+        <defs>
+          <linearGradient id="sema-ocean-bg" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2297FF" />
+            <stop offset="100%" stop-color="#0A6CFF" />
+          </linearGradient>
+          <clipPath id="sema-squircle-clip">
+            <rect x="2" y="2" width="124" height="124" rx="28" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#sema-squircle-clip)">
+          <rect x="2" y="2" width="124" height="124" fill="url(#sema-ocean-bg)" />
+          <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+          <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+          <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+        </g>
+      </svg>
+      <span>语点 · Sema</span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-link active" href="./index.html">Home 首页</a>
+      <a class="nav-link" href="./privacy.html">Privacy 隐私政策</a>
+      <a class="nav-link" href="./support.html">Support 使用帮助</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">Chrome MV3 Extension · Standalone &amp; Local-First</span>
+      <h1>Every word drop gathers into an ocean.<br />按住指词即译 · 汇点成海的 AI 语境词典</h1>
+      <p><strong>Sema (语点)</strong> helps you read foreign articles, papers, and technical docs with zero friction — hold a shortcut key to peek instant meanings, select passages for contextual AI breakdowns, and collect word drops into a visual semantic wordbook.</p>
+      <p>无需安装任何桌面后台服务，浏览器内开箱即用；支持自带 Gemini / DeepSeek / OpenAI 密钥，数据全部储存在您本机设备中。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="./support.html">Quick Start &amp; FAQ · 快速上手</a>
+        <a class="btn soft" href="./privacy.html">Privacy Policy · 隐私政策</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="feat">
+        <h2>1. Hold-to-Peek 指词即译</h2>
+        <p>Hold <code>Option/Alt</code>, <code>Control</code>, or <code>Shift</code> and sweep across any word on the page. Instant definitions appear beside your cursor and vanish the moment you release the key.</p>
+        <p>按住快捷键轻扫网页英文单词即刻浮现释义、音标与原句语境提示，松手即隐，阅读心流不被打断。</p>
+      </article>
+
+      <article class="feat">
+        <h2>2. Contextual AI Breakdown 语境精讲</h2>
+        <p>Instant dictionary glosses work out of the box. Connect your own Gemini, DeepSeek, OpenAI, or OpenRouter API key anytime to unlock nuance-aware phrase, sentence, and paragraph summaries.</p>
+        <p>内置毫秒级快译与发音；填入自有模型 API Key 即可解锁贴合原文语境的深度解析与段落主旨提炼。</p>
+      </article>
+
+      <article class="feat">
+        <h2>3. 8 Hot-Pluggable Offline Packs 热插拔多语词包</h2>
+        <p>Keep pages lightweight by default, or mount on-demand compressed offline dictionaries for Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, and English.</p>
+        <p>默认轻量零拖慢，支持按需启用 8 大目标语言离线词包，在浏览器本地解压后实现 0ms 瞬时查询。</p>
+      </article>
+
+      <article class="feat">
+        <h2>4. Raindrop Wordbook &amp; Semantic Map 点云词库</h2>
+        <p>Collect words in one click, explore collocations, bilingual examples, and spelling mnemonics in the Chrome Side Panel, inspect interactive semantic clusters, and export to Markdown anytime.</p>
+        <p>轻点「💧 收集」收入生词本，可在侧边栏浏览搭配、例句、拼写记忆法与语义点云图，并随时导出为 Markdown。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Sema · 语点 (AI Contextual Dictionary)</span>
+    <span>
+      <a href="./privacy.html">Privacy Policy</a> ·
+      <a href="./support.html">Support</a> ·
+      <a href="https://github.com/mark-qtech/sema-web/issues">Issue Tracker</a>
+    </span>
+  </footer>
+</body>
+</html>

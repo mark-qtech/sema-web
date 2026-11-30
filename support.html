@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; FAQ — 语点 · Sema</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0e74ff;
+      --accent-soft: rgba(14, 116, 255, 0.09);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #0f172a;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 20px 72px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .nav {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 22px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .brand svg { width: 30px; height: 30px; display: block; border-radius: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .nav-link:hover, .nav-link.active { background: var(--accent-soft); color: var(--accent); }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 38px;
+    }
+    h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .faq { border-top: 1px solid var(--border); padding: 18px 0; }
+    .faq h2 { font-size: 16px; margin: 0 0 6px; }
+    .faq p { font-size: 14px; color: var(--muted); margin: 4px 0; }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .feedback {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 650;
+      padding: 8px 14px;
+      border-radius: 9px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./index.html">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+        <defs>
+          <linearGradient id="sema-ocean-bg" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2297FF" />
+            <stop offset="100%" stop-color="#0A6CFF" />
+          </linearGradient>
+          <clipPath id="sema-squircle-clip">
+            <rect x="2" y="2" width="124" height="124" rx="28" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#sema-squircle-clip)">
+          <rect x="2" y="2" width="124" height="124" fill="url(#sema-ocean-bg)" />
+          <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+          <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+          <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+        </g>
+      </svg>
+      <span>语点 · Sema</span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-link" href="./index.html">Home 首页</a>
+      <a class="nav-link" href="./privacy.html">Privacy 隐私政策</a>
+      <a class="nav-link active" href="./support.html">Support 使用帮助</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Support &amp; Quick Start · 使用帮助</h1>
+    <p class="sub">Everything runs inside Chrome out of the box — no external desktop app required.</p>
+
+    <div class="faq">
+      <h2>1. How do I look up words without disrupting reading? · 如何按住指词即译？</h2>
+      <p>Hold <code>Option / Alt</code> (customizable to <code>Control</code> or <code>Shift</code> in Side Panel Preferences) and move your pointer across words. Release the key to close the card cleanly.</p>
+      <p>在任意网页按住 <code>⌥ Option / Alt</code> 轻扫英文单词即可秒看释义与发音；松开快捷键自动收起，也可以直接鼠标划选词句查看详译。</p>
+    </div>
+
+    <div class="faq">
+      <h2>2. How do I enable AI contextual analysis? · 如何开启 AI 语境精讲？</h2>
+      <p>Click the Sema icon to open Chrome's Side Panel → open Preferences (gear icon) → choose Gemini, DeepSeek, OpenAI, or Custom OpenAI-compatible API → paste your key. It saves automatically.</p>
+      <p>点击工具栏水滴图标打开侧边栏 → 点击右上角设置图标 → 任选模型并填写您的 API Key（修改后自动保存），即可解锁语境解析、段落摘要与生词联想补全。</p>
+    </div>
+
+    <div class="faq">
+      <h2>3. How do I use offline lexicon packs? · 如何安装多语言离线词包？</h2>
+      <p>In Side Panel Preferences under <strong>Language &amp; Offline Lexicons</strong>, click install next to your target language pack (Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, or English). Packs are decompressed locally in Chrome.</p>
+      <p>在设置「语言与离线词库」中选择对应语言包一键挂载，即可在纯离线环境下 0ms 秒查释义与音标。</p>
+    </div>
+
+    <div class="faq">
+      <h2>4. Where are saved words &amp; API keys stored? · 数据存在哪里？</h2>
+      <p>Everything is stored locally on your machine using <code>chrome.storage.local</code> and <code>IndexedDB</code>. You can export your entire wordbook as Markdown anytime from the Side Panel.</p>
+    </div>
+
+    <div class="feedback">
+      <div>
+        <strong>Need help or found a bug? · 需要协助或反馈问题？</strong>
+        <div style="font-size:13px;color:var(--muted);">Open an issue and share your Chrome version and steps to reproduce.</div>
+      </div>
+      <a class="btn" href="https://github.com/mark-qtech/sema-web/issues" target="_blank" rel="noreferrer">Open Support Issue</a>
+    </div>
+  </main>
+</body>
+</html>
