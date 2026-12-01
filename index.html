@@ -1,223 +1,1783 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>语点 · Sema — AI Contextual Dictionary Chrome Extension</title>
+  <title>语点 Sema — 读外文，心流不断。</title>
+  <meta name="description" content="语点 Sema：按住 Option 键轻扫任意单词，语境释义随目光浮现，松手即隐。支持 8 大语种离线词库与自带模型密钥精讲，纯本地储存。" />
+  <meta property="og:title" content="语点 Sema — AI 语境速查词典" />
+  <meta property="og:description" content="读外文，心流不断。按住 Option 键轻扫任意单词，语境释义随目光浮现，松手即隐。" />
+  <meta property="og:url" content="https://usesema.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://usesema.com/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script>
+    (function () {
+      window.__SEMA_BOOT = true;
+    })();
+  </script>
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f4f8ff;
-      --card: #ffffff;
-      --fg: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0e74ff;
-      --accent-soft: rgba(14, 116, 255, 0.085);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120;
-        --card: #0f172a;
-        --fg: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #1e293b;
-        --accent: #38bdf8;
-        --accent-soft: rgba(56, 189, 248, 0.14);
-      }
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-hover: #ececf0;
+      --ink: #1d1d1f;
+      --secondary: #424245;
+      --muted: #6e6e73;
+      --caption: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --line: rgba(0, 0, 0, 0.08);
+      --line-soft: rgba(0, 0, 0, 0.05);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
-      color: var(--fg);
-      line-height: 1.65;
+      color: var(--ink);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Sticky 48px Apple Frosted Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
     .nav {
-      max-width: 960px;
+      max-width: 1024px;
+      height: 100%;
       margin: 0 auto;
-      padding: 22px 24px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
       text-decoration: none;
-      color: inherit;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
     }
-    .brand svg { width: 34px; height: 34px; display: block; border-radius: 9px; }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
     .nav-link {
       text-decoration: none;
       color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .nav-link:hover, .nav-link.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 12px 24px 64px; }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 40px 38px;
-      margin-bottom: 24px;
-    }
-    .pill {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
       font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
+      font-weight: 400;
+      transition: color 0.15s ease;
     }
-    h1 {
-      font-size: clamp(26px, 4vw, 36px);
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-    }
-    .hero p {
-      font-size: 16px;
+    .nav-link:hover { color: var(--ink); }
+    .lang-toggle {
+      appearance: none;
+      border: none;
+      background: transparent;
       color: var(--muted);
-      max-width: 700px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: color 0.15s ease;
+    }
+    .lang-toggle:hover { color: var(--ink); }
+    .nav-cta {
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 980px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* Section 1 — Minimalist Studio Hero */
+    .hero {
+      background: var(--bg);
+      padding: 88px 24px 80px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 22px;
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -10px rgba(10, 108, 255, 0.28), 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .app-icon svg { width: 100%; height: 100%; display: block; }
+    .eyebrow {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
       margin-bottom: 10px;
     }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-    .btn {
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: clamp(40px, 5.8vw, 64px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.036em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: clamp(16.5px, 1.85vw, 19px);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 30px;
+      letter-spacing: -0.01em;
+    }
+    .hero-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .pill-cta {
       text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 26px;
+      border-radius: 980px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .pill-cta:hover { background: var(--accent-hover); }
+    .pill-cta:active { transform: scale(0.985); }
+    .link-cta {
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .link-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .hero-caption {
+      font-size: 12px;
+      color: var(--caption);
+      letter-spacing: 0.01em;
+    }
+
+    /* Section 2 — Safari Studio Interactive Stage */
+    .stage-band {
+      background: var(--surface);
+      padding: 96px 24px;
+    }
+    .safari-frame {
+      max-width: 1024px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+    .safari-bar {
+      height: 44px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .traffic { display: flex; gap: 7px; align-items: center; }
+    .traffic span { width: 10px; height: 10px; border-radius: 50%; background: #d2d2d7; }
+    .safari-domain {
+      font-size: 12px;
+      color: var(--caption);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .key-status {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--caption);
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 3px 10px;
+      border-radius: 980px;
+      transition: all 0.16s ease;
+    }
+    .key-status.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 40px;
+      padding: 42px 46px 46px;
+      align-items: start;
+    }
+    .seg-control {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 980px;
+      margin-bottom: 24px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .essay-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--caption);
+      margin-bottom: 10px;
+    }
+    .essay-title {
+      font-family: "Iowan Old Style", "New York", Palatino, Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink);
+      margin-bottom: 18px;
+      letter-spacing: -0.015em;
+    }
+    .essay p {
+      font-family: "Iowan Old Style", "New York", Palatino, Georgia, serif;
+      font-size: 18.5px;
+      line-height: 1.88;
+      color: var(--secondary);
+      margin-bottom: 16px;
+    }
+    .essay p:last-child { margin-bottom: 0; }
+    .sema-word {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font: inherit;
+      color: var(--ink);
+      padding: 0 1px 1px;
+      border-bottom: 1.5px dotted rgba(0, 113, 227, 0.5);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .sema-word:hover, .sema-word.active {
+      background: var(--accent-soft);
+      border-bottom: 1.5px solid var(--accent);
+      color: var(--ink);
+    }
+    .sema-word.collected {
+      border-bottom: 1.5px solid #0e74ff;
+    }
+    .essay.sentence-mode .sema-word {
+      border-bottom-color: transparent;
+      background: transparent;
+      pointer-events: none;
+    }
+    .sema-sentence {
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+    .essay.sentence-mode .sema-sentence {
+      cursor: pointer;
+      padding: 1px 3px;
+      background: rgba(0, 113, 227, 0.045);
+      border-bottom: 1.5px dotted rgba(0, 113, 227, 0.4);
+    }
+    .essay.sentence-mode .sema-sentence:hover,
+    .essay.sentence-mode .sema-sentence.active {
+      background: var(--accent-soft);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Elevated Apple HIG Popover Card (Scheme III · Flush Keyline) */
+    .popover-card {
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 16px 20px 14px;
+      box-shadow:
+        0 18px 42px -10px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.045),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.85);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .popover-card.switching { opacity: 0.72; transform: translateY(2px); }
+    .pop-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+    .pop-word {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+    .pop-ipa {
+      font-size: 12.5px;
+      color: #86868b;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .icon-circle {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(118, 118, 128, 0.10);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .icon-circle:hover { background: var(--surface-hover); color: var(--accent); }
+    .icon-circle.speaking { background: var(--accent-soft); color: var(--accent); }
+    .pop-gloss-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7.5px;
+      margin-bottom: 0;
+    }
+    .pos-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6e6e73;
+      background: rgba(118, 118, 128, 0.10);
+      padding: 2px 7px;
+      border-radius: 5px;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+    .pop-gloss {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.46;
+      color: var(--ink);
+    }
+    .pop-ctx {
+      border-top: 1px solid rgba(60, 60, 67, 0.09);
+      padding-top: 12px;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+    .ctx-quote {
+      border-left: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+    .ctx-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      color: var(--accent);
+      margin-bottom: 3.5px;
+    }
+    .ctx-text {
+      font-size: 13.25px;
+      line-height: 1.52;
+      color: #3a3a3c;
+    }
+    .pop-ctx .kw {
+      font-weight: 600;
+      color: #0066cc;
+      background: rgba(0, 113, 227, 0.09);
+      padding: 0.5px 4.5px;
+      border-radius: 4px;
+    }
+    .ctx-hook-block {
+      margin-top: 10px;
+    }
+    .ctx-hook-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      color: #86868b;
+      margin-bottom: 3px;
+    }
+    .ctx-hook {
+      font-size: 12.25px;
+      color: #6e6e73;
+      line-height: 1.48;
+    }
+    .ctx-hook strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pop-points {
+      margin: 5px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+    .pop-points li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 12.25px;
+      line-height: 1.48;
+      color: #3a3a3c;
+    }
+    .pop-points li::before {
+      content: "";
+      position: absolute;
+      left: 1.5px;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .pop-foot {
+      border-top: 1px solid rgba(60, 60, 67, 0.09);
+      margin-top: 12px;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--caption);
+    }
+    .foot-jump-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 500;
+      padding: 2px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .foot-jump-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .collect-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .collect-btn:hover { background: var(--accent-soft); }
+    .collect-btn.saved { color: var(--ink); background: rgba(118, 118, 128, 0.10); }
+
+    .stage-caption {
+      max-width: 1024px;
+      margin: 18px auto 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--caption);
+    }
+
+    /* Section 3 — Apple 12-Column Tonal Bento */
+    .bento-section {
+      background: var(--bg);
+      padding: 118px 24px 104px;
+    }
+    .section-head {
+      max-width: 660px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+    .section-head h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .bento-grid {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .bento-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 36px 34px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .bento-visual {
+      min-height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bento-copy h3 {
+      font-size: 21px;
       font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .bento-copy p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Bespoke Bento Visuals */
+    .keycap-stage {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+      justify-content: center;
+    }
+    .mac-key {
+      width: 90px;
+      height: 82px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f0f3 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07), 0 3px 0 #d8d8de;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .mac-key .sym { font-size: 17px; color: var(--muted); text-align: right; line-height: 1; }
+    .mac-key .lbl { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .wire-doc {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      width: 228px;
+    }
+    .wire-line { height: 7px; border-radius: 99px; background: #e5e5ea; margin-bottom: 8px; }
+    .wire-chip {
+      margin-top: 10px;
+      background: #f5f5f7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lang-matrix {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lang-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .lang-pill {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .meter-row {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .meter-row strong { color: var(--accent); font-weight: 600; }
+
+    .byok-flow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+    .node-sema {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .node-col { display: flex; flex-direction: column; gap: 5px; }
+    .node-end {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 4.5px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .vault-spec {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.045);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .vault-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .vault-md {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--secondary);
+      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* Section 4 — Contained Apple Studio Daylight Constellation */
+    .theater-wrap {
+      padding: 12px 24px 104px;
+      background: var(--bg);
+    }
+    .theater {
+      max-width: 1048px;
+      margin: 0 auto;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 32px;
+      padding: 52px 44px 48px;
+    }
+    .theater-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .theater .eyebrow { color: var(--accent); }
+    .theater h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .theater-sub { font-size: 15px; color: var(--muted); }
+    .dark-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.045);
+      padding: 4px;
+      border-radius: 980px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .dark-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dark-pill:hover { color: var(--ink); }
+    .dark-pill.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .const-grid {
+      display: grid;
+      grid-template-columns: 1.62fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .canvas-box {
+      border-radius: 18px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
+      height: 360px;
+      overflow: hidden;
+      position: relative;
+    }
+    #constellation-canvas { width: 100%; height: 100%; display: block; }
+    .dark-inspector {
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .insp-cluster {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 980px;
+      margin-bottom: 10px;
+    }
+    .dark-inspector h3 {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .insp-ipa { font-size: 12.5px; color: var(--caption); margin-bottom: 12px; }
+    .insp-gloss { font-size: 14.5px; font-weight: 500; color: var(--ink); margin-bottom: 14px; }
+    .insp-quote {
+      border-left: none;
+      border-top: 1px solid var(--line-soft);
+      padding: 12px 0 0;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+    .insp-hook-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      color: #86868b;
+      margin-bottom: 4px;
+    }
+    .insp-quote strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .insp-foot {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--caption);
+    }
+    .dark-speak {
+      appearance: none;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 980px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
-    .btn.primary { background: var(--accent); color: #ffffff; }
-    .btn.soft { background: var(--accent-soft); color: var(--accent); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+    .dark-speak:hover { background: var(--surface-hover); color: var(--accent); }
+
+    /* Section 5 — Calm Closing & Minimalist Footer */
+    .closing {
+      padding: 8px 24px 96px;
+      text-align: center;
     }
-    @media (max-width: 720px) {
-      .hero { padding: 28px 22px; }
-      .grid { grid-template-columns: 1fr; }
+    .closing-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 18px;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px -8px rgba(10, 108, 255, 0.25);
     }
-    .feat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 24px;
+    .closing-icon svg { width: 100%; height: 100%; display: block; }
+    .closing h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
     }
-    .feat h2 { font-size: 17px; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .feat p { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
     footer {
-      max-width: 960px;
+      max-width: 1024px;
       margin: 0 auto;
-      padding: 24px 24px 44px;
-      font-size: 13px;
-      color: var(--muted);
+      padding: 22px 24px 40px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--caption);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .nav-links .nav-link.hide-sm { display: none; }
+      .stage-grid, .const-grid { grid-template-columns: 1fr; }
+      .stage-grid { padding: 28px 24px 32px; gap: 28px; }
+      .span-7, .span-5 { grid-column: span 12; }
+      .theater { padding: 36px 24px 32px; border-radius: 26px; }
+      .canvas-box { height: 290px; }
+    }
+    @media (max-width: 560px) {
+      .safari-bar { grid-template-columns: auto 1fr; }
+      .key-status { display: none; }
+      .lang-pills { grid-template-columns: repeat(2, 1fr); }
+      .keycap-stage { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="./index.html">
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="./index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+          <defs>
+            <linearGradient id="nav-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2297FF" />
+              <stop offset="100%" stop-color="#0A6CFF" />
+            </linearGradient>
+            <clipPath id="nav-clip"><rect x="2" y="2" width="124" height="124" rx="28" /></clipPath>
+          </defs>
+          <g clip-path="url(#nav-clip)">
+            <rect x="2" y="2" width="124" height="124" fill="url(#nav-ocean)" />
+            <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+            <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+            <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+          </g>
+        </svg>
+        <span>语点 Sema</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link hide-sm" href="#stage" data-i18n="navStage">交互体验</a>
+        <a class="nav-link hide-sm" href="#bento" data-i18n="navBento">设计细节</a>
+        <a class="nav-link hide-sm" href="#constellation" data-i18n="navMap">语义词海</a>
+        <a class="nav-link" href="./support.html" data-i18n="navSupport">使用帮助</a>
+        <button class="lang-toggle" id="lang-btn" type="button">EN</button>
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="navCta">添加至 Chrome</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="app-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+          <defs>
+            <linearGradient id="hero-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2297FF" />
+              <stop offset="100%" stop-color="#0A6CFF" />
+            </linearGradient>
+            <clipPath id="hero-clip"><rect x="0" y="0" width="128" height="128" /></clipPath>
+          </defs>
+          <g clip-path="url(#hero-clip)">
+            <rect width="128" height="128" fill="url(#hero-ocean)" />
+            <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+            <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+            <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+          </g>
+        </svg>
+      </div>
+      <div class="eyebrow" data-i18n="heroEyebrow">语点 · Sema</div>
+      <h1 data-i18n="heroTitle">读外文，心流不断。</h1>
+      <p class="hero-sub" data-i18n="heroSub">按住 Option 键轻扫任意单词，语境释义随目光浮现，松手即隐。</p>
+      <div class="hero-actions">
+        <a class="pill-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="heroCta">免费添加至 Chrome</a>
+        <a class="link-cta" href="#stage" data-i18n="heroTry">
+          <span>在线体验指词即译</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10m0 0-4-4m4 4 4-4"/></svg>
+        </a>
+      </div>
+      <div class="hero-caption" data-i18n="heroCap">支持 Chrome · Edge · Arc · 完全免费 · 纯本地存储</div>
+    </div>
+  </section>
+
+  <section class="stage-band" id="stage" aria-label="Interactive Reading Stage">
+    <div class="safari-frame">
+      <div class="safari-bar">
+        <div class="traffic"><span></span><span></span><span></span></div>
+        <div class="safari-domain">essay.journal.org — Reading View</div>
+        <div class="key-status" id="mod-pill">⌥ Option</div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="essay" id="essay-box">
+          <div class="seg-control" role="tablist">
+            <button type="button" class="seg-btn active" id="mode-word" data-i18n="segWord">单词速查</button>
+            <button type="button" class="seg-btn" id="mode-sentence" data-i18n="segSent">段落翻译</button>
+          </div>
+          <div class="essay-kicker">Essay · The Craft of Reading</div>
+          <h2 class="essay-title">From Ephemeral Sparks to Durable Understanding</h2>
+          <p><span class="sema-sentence active" data-sentence="s1">Most reading tools turn foreign articles into <button type="button" class="sema-word active" data-word="ephemeral">ephemeral</button> lookups you forget ten minutes later. By pairing fast local dictionaries with thoughtful grading <button type="button" class="sema-word" data-word="rubrics">rubrics</button>, silent hover reading invites unexpected <button type="button" class="sema-word" data-word="serendipity">serendipity</button> across essays.</span></p>
+          <p><span class="sema-sentence" data-sentence="s2">Reliable <button type="button" class="sema-word" data-word="guardrails">guardrails</button> preserve focus so every gesture can <button type="button" class="sema-word" data-word="ameliorate">ameliorate</button> cognitive friction rather than hijack your screen. Over weeks, scattered vocabulary gathers into a quiet <button type="button" class="sema-word" data-word="confluence">confluence</button> of meaning.</span></p>
+        </div>
+
+        <aside class="popover-card" id="sema-card" aria-live="polite"></aside>
+      </div>
+    </div>
+    <p class="stage-caption" data-i18n="stageCap">将光标移至虚线单词即可预览；按住键盘 ⌥ Option 键可体验真实扩展手感。已收入的词会同步点亮下方词海。</p>
+  </section>
+
+  <section class="bento-section" id="bento">
+    <header class="section-head">
+      <div class="eyebrow" data-i18n="bentoEyebrow">设计哲学</div>
+      <h2 data-i18n="bentoTitle">克制到极致，才足够顺手。</h2>
+      <p data-i18n="bentoSub">不塞满按钮，不劫持网页，只在你需要的那半秒钟恰到好处地出现。</p>
+    </header>
+
+    <div class="bento-grid">
+      <article class="bento-card span-7">
+        <div class="bento-visual">
+          <div class="keycap-stage">
+            <div class="mac-key">
+              <span class="sym">⌥</span>
+              <span class="lbl">option</span>
+            </div>
+            <div class="wire-doc">
+              <div class="wire-line" style="width:88%;"></div>
+              <div class="wire-line" style="width:64%;"></div>
+              <div class="wire-chip">
+                <span><strong>serendipity</strong> · 意外之喜</span>
+                <span style="color:#0071e3;">0.2ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <h3 data-i18n="b1Title">按住即现，松手无痕</h3>
+          <p data-i18n="b1Desc">支持 Option、Control 或 Shift 作为触发修饰键。独立 Shadow DOM 悬浮卡片完全隔离宿主样式，不改写原网页任何一行排版。</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-5">
+        <div class="bento-visual">
+          <div class="lang-matrix">
+            <div class="lang-pills">
+              <span class="lang-pill">简体中文</span>
+              <span class="lang-pill">繁體中文</span>
+              <span class="lang-pill">English</span>
+              <span class="lang-pill">日本語</span>
+              <span class="lang-pill">한국어</span>
+              <span class="lang-pill">Français</span>
+              <span class="lang-pill">Deutsch</span>
+              <span class="lang-pill">Español</span>
+            </div>
+            <div class="meter-row">
+              <span data-i18n="b2Meter">本地离线词库检索响应</span>
+              <strong>0.2 ms</strong>
+            </div>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <h3 data-i18n="b2Title">8 大语种离线词库，0.2ms 瞬查</h3>
+          <p data-i18n="b2Desc">内置 8 语种压缩离线词包（共 32.7 万余词条）：英汉词库默认即开即用，其余语种可在侧边栏一键热挂载，零网络下载、断网依然瞬间出词。</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-5">
+        <div class="bento-visual">
+          <div class="byok-flow">
+            <div class="node-sema">语点 Sema</div>
+            <svg width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="#86868b" stroke-width="1.4" stroke-linecap="round"><path d="M2 8h22m0 0-4-4m4 4-4 4"/></svg>
+            <div class="node-col">
+              <span class="node-end">Gemini</span>
+              <span class="node-end">DeepSeek</span>
+              <span class="node-end">OpenAI</span>
+              <span class="node-end">OpenRouter</span>
+            </div>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <h3 data-i18n="b3Title">四级自适应划词与 AI 语境精讲</h3>
+          <p data-i18n="b3Desc">自动识别单词、短语、整句与段落：一次稳定呈现贴合上下文的语境释义、地道固定搭配与语境摘要。支持自填 Gemini、DeepSeek、OpenAI 或 OpenRouter 密钥，内置超时熔断保护。</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-7">
+        <div class="bento-visual">
+          <div class="vault-spec">
+            <div class="vault-head">
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#0071e3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+                IndexedDB · chrome.storage.local
+              </span>
+              <span>sema-vocab-2026-12-01.md</span>
+            </div>
+            <div class="vault-md">### ephemeral `US /ɪˈfem.ɚ.əl/ · UK /ɪˈfem.ər.əl/`<br/>- **本意**: adj. 短暂的；瞬息即逝的<br/>- **记忆方法**: e-（出）+ hemera（一天）→ 转瞬即逝</div>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <h3 data-i18n="b4Title">纯本地优先，零追踪隐私</h3>
+          <p data-i18n="b4Desc">没有统计脚本、没有后台上传。全部生词与密钥仅驻留于本地浏览器存储空间，可随时在侧边栏导出整洁的 Markdown 笔记。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="theater-wrap" id="constellation">
+    <div class="theater">
+      <div class="theater-top">
+        <div>
+          <div class="eyebrow" data-i18n="mapEyebrow">语义词海</div>
+          <h2 data-i18n="mapTitle">每一滴查过的词，终将汇成星群。</h2>
+          <p class="theater-sub" id="constellation-count">18 颗示范词汇节点 · 悬停或点击探索关联语境</p>
+        </div>
+        <div class="dark-pills" id="cluster-filters">
+          <button class="dark-pill active" type="button" data-cluster="all" data-i18n="clusterAll">全部</button>
+          <button class="dark-pill" type="button" data-cluster="系统工程" data-i18n="clusterSys">系统工程</button>
+          <button class="dark-pill" type="button" data-cluster="认知语感" data-i18n="clusterCog">认知语感</button>
+          <button class="dark-pill" type="button" data-cluster="学术表达" data-i18n="clusterAcad">学术表达</button>
+          <button class="dark-pill" type="button" data-cluster="阅读心流" data-i18n="clusterFlow">阅读心流</button>
+        </div>
+      </div>
+
+      <div class="const-grid">
+        <div class="canvas-box">
+          <canvas id="constellation-canvas"></canvas>
+        </div>
+        <aside class="dark-inspector">
+          <div>
+            <span class="insp-cluster" id="insp-cluster">认知语感</span>
+            <h3 id="insp-word">ephemeral</h3>
+            <div class="insp-ipa" id="insp-ipa">/ɪˈfem.ɚ.əl/</div>
+            <p class="insp-gloss" id="insp-gloss">adj. 短暂的；瞬息即逝的</p>
+            <div class="insp-quote" id="insp-quote"><div class="insp-hook-label">记忆方法</div><div><strong>e-</strong>（出）+ <strong>hemera</strong>（一天）→ 只存在一天的 → 转瞬即逝。</div></div>
+          </div>
+          <div class="insp-foot">
+            <span id="insp-hint" data-i18n="inspHint">支持任意语义簇群下钻</span>
+            <button class="dark-speak" id="insp-speak" type="button">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M12 5.5a3.5 3.5 0 0 1 0 5"/></svg>
+              <span data-i18n="inspSpeak">朗读</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="closing-icon">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
         <defs>
-          <linearGradient id="sema-ocean-bg" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+          <linearGradient id="close-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#2297FF" />
             <stop offset="100%" stop-color="#0A6CFF" />
           </linearGradient>
-          <clipPath id="sema-squircle-clip">
-            <rect x="2" y="2" width="124" height="124" rx="28" />
-          </clipPath>
+          <clipPath id="close-clip"><rect x="0" y="0" width="128" height="128" /></clipPath>
         </defs>
-        <g clip-path="url(#sema-squircle-clip)">
-          <rect x="2" y="2" width="124" height="124" fill="url(#sema-ocean-bg)" />
+        <g clip-path="url(#close-clip)">
+          <rect width="128" height="128" fill="url(#close-ocean)" />
           <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
           <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
           <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
         </g>
       </svg>
-      <span>语点 · Sema</span>
-    </a>
-    <nav class="nav-links">
-      <a class="nav-link active" href="./index.html">Home 首页</a>
-      <a class="nav-link" href="./privacy.html">Privacy 隐私政策</a>
-      <a class="nav-link" href="./support.html">Support 使用帮助</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <span class="pill">Chrome MV3 Extension · Standalone &amp; Local-First</span>
-      <h1>Every word drop gathers into an ocean.<br />按住指词即译 · 汇点成海的 AI 语境词典</h1>
-      <p><strong>Sema (语点)</strong> helps you read foreign articles, papers, and technical docs with zero friction — hold a shortcut key to peek instant meanings, select passages for contextual AI breakdowns, and collect word drops into a visual semantic wordbook.</p>
-      <p>无需安装任何桌面后台服务，浏览器内开箱即用；支持自带 Gemini / DeepSeek / OpenAI 密钥，数据全部储存在您本机设备中。</p>
-      <div class="cta-row">
-        <a class="btn primary" href="./support.html">Quick Start &amp; FAQ · 快速上手</a>
-        <a class="btn soft" href="./privacy.html">Privacy Policy · 隐私政策</a>
-      </div>
-    </section>
-
-    <section class="grid">
-      <article class="feat">
-        <h2>1. Hold-to-Peek 指词即译</h2>
-        <p>Hold <code>Option/Alt</code>, <code>Control</code>, or <code>Shift</code> and sweep across any word on the page. Instant definitions appear beside your cursor and vanish the moment you release the key.</p>
-        <p>按住快捷键轻扫网页英文单词即刻浮现释义、音标与原句语境提示，松手即隐，阅读心流不被打断。</p>
-      </article>
-
-      <article class="feat">
-        <h2>2. Contextual AI Breakdown 语境精讲</h2>
-        <p>Instant dictionary glosses work out of the box. Connect your own Gemini, DeepSeek, OpenAI, or OpenRouter API key anytime to unlock nuance-aware phrase, sentence, and paragraph summaries.</p>
-        <p>内置毫秒级快译与发音；填入自有模型 API Key 即可解锁贴合原文语境的深度解析与段落主旨提炼。</p>
-      </article>
-
-      <article class="feat">
-        <h2>3. 8 Hot-Pluggable Offline Packs 热插拔多语词包</h2>
-        <p>Keep pages lightweight by default, or mount on-demand compressed offline dictionaries for Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, and English.</p>
-        <p>默认轻量零拖慢，支持按需启用 8 大目标语言离线词包，在浏览器本地解压后实现 0ms 瞬时查询。</p>
-      </article>
-
-      <article class="feat">
-        <h2>4. Raindrop Wordbook &amp; Semantic Map 点云词库</h2>
-        <p>Collect words in one click, explore collocations, bilingual examples, and spelling mnemonics in the Chrome Side Panel, inspect interactive semantic clusters, and export to Markdown anytime.</p>
-        <p>轻点「💧 收集」收入生词本，可在侧边栏浏览搭配、例句、拼写记忆法与语义点云图，并随时导出为 Markdown。</p>
-      </article>
-    </section>
-  </main>
+    </div>
+    <h2 data-i18n="closeTitle">准备好了，就开始沉浸阅读。</h2>
+    <a class="pill-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="heroCta">免费添加至 Chrome</a>
+  </section>
 
   <footer>
-    <span>© 2026 Sema · 语点 (AI Contextual Dictionary)</span>
+    <span>Copyright © 2026 语点 Sema. usesema.com</span>
     <span>
-      <a href="./privacy.html">Privacy Policy</a> ·
-      <a href="./support.html">Support</a> ·
-      <a href="https://github.com/mark-qtech/sema-web/issues">Issue Tracker</a>
+      <a href="./support.html" data-i18n="footSupport">使用帮助</a>
+      <a href="./privacy.html" data-i18n="footPrivacy">隐私政策</a>
+      <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="footStore">Chrome 应用商店</a>
     </span>
   </footer>
+
+  <script>
+    (function () {
+      var WORDS = {
+        ephemeral: {
+          word: 'ephemeral', ipa: 'UK /ɪˈfem.ər.əl/ · US /ɪˈfem.ɚ.əl/', pos: 'adj.',
+          gloss: '短暂的；瞬息即逝的；朝生暮死的',
+          glossEn: 'lasting for a very short time; fleeting',
+          ctx: '指查完很快遗忘、未能沉淀为理解的<span class="kw">临时查阅</span>。',
+          ctxEn: 'Refers to <span class="kw">fleeting</span> one-off dictionary checks forgotten ten minutes later.',
+          hook: '<strong>e-</strong>（出）+ <strong>hemera</strong>（一天）→ 只存在一天的 → 转瞬即逝',
+          hookEn: '<strong>e-</strong> (out) + <strong>hemera</strong> (day) → lasting a single day → short-lived',
+          cluster: '认知语感',
+          quote: 'Most reading tools turn foreign articles into ephemeral lookups you forget ten minutes later.'
+        },
+        rubrics: {
+          word: 'rubrics', ipa: 'UK /ˈruː.brɪks/ · US /ˈruː.brɪks/', pos: 'n.',
+          gloss: '评估准则；评分细则',
+          glossEn: 'explicit sets of evaluation criteria or rules',
+          ctx: '指用于衡量词义与当前语境贴合度的<span class="kw">清晰标尺</span>。',
+          ctxEn: 'Denotes clear <span class="kw">scoring rules</span> used to judge contextual nuance.',
+          hook: '<strong>rubr-</strong>（红赭石）→ 古手抄本以红字标出的准则标题',
+          hookEn: '<strong>rubr-</strong> (red ochre) → headings marked in red ink on manuscripts',
+          cluster: '学术表达',
+          quote: 'By pairing fast local dictionaries with thoughtful grading rubrics, silent hover reading invites serendipity.'
+        },
+        serendipity: {
+          word: 'serendipity', ipa: 'UK /ˌser.ənˈdɪp.ə.ti/ · US /ˌser.ənˈdɪp.ə.t̬i/', pos: 'n.',
+          gloss: '不期而遇的惊喜发现；意外收获',
+          glossEn: 'finding valuable discoveries unexpectedly',
+          ctx: '指随目光浏览文章时顺带收获精妙表达的<span class="kw">偶遇之喜</span>。',
+          ctxEn: 'Captures <span class="kw">happy accidents</span> of encountering apt phrasing mid-read.',
+          hook: '源自《锡兰三王子》童话——凭<strong>洞察力</strong>偶得珍宝的好运',
+          hookEn: 'Coined from the Three Princes of Serendip — lucky insight by <strong>observation</strong>',
+          cluster: '认知语感',
+          quote: 'Silent hover reading invites unexpected serendipity across essays.'
+        },
+        guardrails: {
+          word: 'guardrails', ipa: 'UK /ˈɡɑːd.reɪlz/ · US /ˈɡɑːrd.reɪlz/', pos: 'n.',
+          gloss: '边界护栏；防越界约束',
+          glossEn: 'protective boundaries preventing unwanted behavior',
+          ctx: '指克制地保护读者专注力、不打乱原网页排版的<span class="kw">稳定边界</span>。',
+          ctxEn: 'Refers to restrained <span class="kw">safeguards</span> that protect layout and reader focus.',
+          hook: '<strong>guard</strong>（守护）+ <strong>rail</strong>（栏杆）→ 引申为稳健边界',
+          hookEn: '<strong>guard</strong> (protect) + <strong>rail</strong> (barrier) → dependable boundary',
+          cluster: '系统工程',
+          quote: 'Reliable guardrails preserve focus so every gesture can ameliorate cognitive friction.'
+        },
+        ameliorate: {
+          word: 'ameliorate', ipa: 'UK /əˈmiː.li.ə.reɪt/ · US /əˈmiːl.jə.reɪt/', pos: 'v.',
+          gloss: '缓和；改善（阻力或不利局面）',
+          glossEn: 'make a difficult or friction-heavy situation better',
+          ctx: '指每次轻扫触发都能温柔消解外文阅读中的<span class="kw">认知卡顿</span>。',
+          ctxEn: 'Means gently <span class="kw">easing</span> cognitive friction without disrupting reading.',
+          hook: '<strong>melior</strong>（拉丁语“更好”）→ 使状况转好 → 缓和、改善',
+          hookEn: 'Latin <strong>melior</strong> (better) → make a difficult condition noticeably easier',
+          cluster: '学术表达',
+          quote: 'Every gesture can ameliorate cognitive friction rather than hijack your screen.'
+        },
+        confluence: {
+          word: 'confluence', ipa: 'UK /ˈkɒn.flu.əns/ · US /ˈkɑːn.flu.əns/', pos: 'n.',
+          gloss: '汇流；交汇而成的川流',
+          glossEn: 'a flowing together of distinct streams into one',
+          ctx: '指零散积累的生词随时间交汇融合成连贯的<span class="kw">意义合流</span>。',
+          ctxEn: 'Describes scattered words <span class="kw">merging</span> over time into one connected web.',
+          hook: '<strong>con-</strong>（共同）+ <strong>flu</strong>（流淌）→ 汇合于一处',
+          hookEn: '<strong>con-</strong> (together) + <strong>flu</strong> (flow) → streams merging into one',
+          cluster: '阅读心流',
+          quote: 'Over weeks, scattered vocabulary gathers into a quiet confluence of meaning.'
+        }
+      };
+
+      var SENTENCES = {
+        s1: {
+          metaZh: '2 句 · 35 词',
+          metaEn: '2 sents · 35 words',
+          en: 'Most reading tools turn foreign articles into ephemeral lookups you forget ten minutes later. By pairing fast local dictionaries with thoughtful grading rubrics, silent hover reading invites unexpected serendipity across essays.',
+          zh: '大多数阅读工具把外文文章变成十分钟后就遗忘的临时查词。将极速本地词库与考究的判断标尺结合，静默的悬停阅读能在浏览间带来不期而遇的收获。',
+          enTrans: 'Most reading tools reduce foreign essays to fleeting lookups forgotten minutes later; pairing an instant local lexicon with contextual rubrics keeps reading in calm flow.',
+          summaryZh: '以<strong>极速本地词库</strong>配合<strong>语境标尺</strong>，将易忘的碎片查词转化为沉浸阅读中的持久理解。',
+          summaryEn: 'Pairs an <strong>instant local lexicon</strong> with <strong>contextual rubrics</strong> to turn fleeting lookups into durable insight.',
+          pointsZh: ['告别跳出式查词带来的短期遗忘', '在无声悬停中自然积累地道表达'],
+          pointsEn: ['Eliminates context-switching amnesia', 'Surfaces nuanced expressions mid-flow']
+        },
+        s2: {
+          metaZh: '2 句 · 29 词',
+          metaEn: '2 sents · 29 words',
+          en: 'Reliable guardrails preserve focus so every gesture can ameliorate cognitive friction rather than hijack your screen. Over weeks, scattered vocabulary gathers into a quiet confluence of meaning.',
+          zh: '克制可靠的交互护栏守护着专注力，让每一次手势都能缓解认知阻力而非劫持屏幕。数周之后，散落的生词便悄然汇流成一片意义互通的词海。',
+          enTrans: 'Restrained interaction guardrails protect focus so each gesture eases friction, letting scattered words gather over weeks into a connected ocean of meaning.',
+          summaryZh: '用<strong>不打扰的交互边界</strong>消解阅读阻力，让点滴生词随时间自然汇成<strong>词海</strong>。',
+          summaryEn: '<strong>Restrained guardrails</strong> ease cognitive friction while scattered lookups gather into a <strong>Word Ocean</strong>.',
+          pointsZh: ['手势仅在半秒内消解卡顿，绝不改写排版', '孤立词条在长期积累中织成语义星图'],
+          pointsEn: ['Gestures ease friction without shifting layout', 'Isolated words connect into a semantic map']
+        }
+      };
+
+      var STAR_PALETTE = {
+        '系统工程': '#0071e3',
+        '认知语感': '#0284c7',
+        '学术表达': '#2563eb',
+        '阅读心流': '#0d9488'
+      };
+
+      var CLUSTER_EN = {
+        '系统工程': 'Systems',
+        '认知语感': 'Cognition',
+        '学术表达': 'Academic',
+        '阅读心流': 'Reading Flow'
+      };
+
+      var NODES = [
+        { word: 'guardrails', ipa: '/ˈɡɑːrd.reɪlz/', gloss: 'n. 边界护栏；防越界约束', glossEn: 'n. Protective boundaries preventing side-effects', cluster: '系统工程', x: 0.22, y: 0.28, hook: '<strong>guard</strong>（守护）+ <strong>rail</strong>（栏杆）→ 保护专注的稳健边界。', hookEn: '<strong>guard</strong> (protect) + <strong>rail</strong> (barrier) → dependable boundary preserving focus.' },
+        { word: 'latency', ipa: '/ˈleɪ.tən.si/', gloss: 'n. 系统响应延迟', glossEn: 'n. Time delay between action and response', cluster: '系统工程', x: 0.14, y: 0.41, hook: '<strong>lat-</strong>（隐藏）→ 消息发出到回应之间的等待耗时。', hookEn: '<strong>lat-</strong> (hidden) → interval spent waiting for response.' },
+        { word: 'inference', ipa: '/ˈɪn.fər.əns/', gloss: 'n. 推理；语境判断', glossEn: 'n. Conclusion drawn from surrounding evidence', cluster: '系统工程', x: 0.31, y: 0.19, hook: '<strong>in-</strong>（进入）+ <strong>fer</strong>（带来）→ 由上下文推导出准确词义。', hookEn: '<strong>in-</strong> (in) + <strong>fer</strong> (bring) → reasoning out exact sense from context.' },
+        { word: 'sandbox', ipa: '/ˈsænd.bɑːks/', gloss: 'n. 隔离沙盒', glossEn: 'n. Isolated execution environment', cluster: '系统工程', x: 0.29, y: 0.42, hook: '<strong>sand</strong> + <strong>box</strong> → 彼此隔绝的安全区域（Shadow DOM 隔离）。', hookEn: '<strong>sand</strong> + <strong>box</strong> → encapsulated boundary (Shadow DOM isolation).' },
+        { word: 'ephemeral', ipa: '/ɪˈfem.ɚ.əl/', gloss: 'adj. 短暂的；瞬息即逝的', glossEn: 'adj. Lasting for a very short time', cluster: '认知语感', x: 0.72, y: 0.24, hook: '<strong>e-</strong>（出）+ <strong>hemera</strong>（一天）→ 只存在一天的 → 转瞬即逝。', hookEn: '<strong>e-</strong> (out) + <strong>hemera</strong> (day) → short-lived like a single day.' },
+        { word: 'serendipity', ipa: '/ˌser.ənˈdɪp.ə.t̬i/', gloss: 'n. 不期而遇的惊喜发现', glossEn: 'n. Finding valuable insights unexpectedly', cluster: '认知语感', x: 0.83, y: 0.35, hook: '源自《锡兰三王子》童话——凭<strong>洞察力</strong>偶得珍宝的好运。', hookEn: 'Three Princes of Serendip — lucky discoveries made by <strong>insight</strong>.' },
+        { word: 'nuance', ipa: '/ˈnuː.ɑːns/', gloss: 'n. 细微语义差别', glossEn: 'n. A subtle shade of meaning or tone', cluster: '认知语感', x: 0.63, y: 0.36, hook: '<strong>nues</strong>（云层薄雾）→ 词义间如薄云明暗般的微妙差别。', hookEn: 'French <strong>nues</strong> (clouds) → subtle shading between neighboring senses.' },
+        { word: 'salient', ipa: '/ˈseɪ.li.ənt/', gloss: 'adj. 显著的；核心突出的', glossEn: 'adj. Most noticeable or important', cluster: '认知语感', x: 0.68, y: 0.14, hook: '<strong>sal-</strong>（跳跃）→ 一眼从句子里跳出来的核心重点。', hookEn: '<strong>sal-</strong> (leap) → key point that leaps right out of a passage.' },
+        { word: 'mnemonic', ipa: '/nɪˈmɑː.nɪk/', gloss: 'n. 助记勾子', glossEn: 'n. A memory device or anchor', cluster: '认知语感', x: 0.79, y: 0.48, hook: '<strong>Mnemosyne</strong>（希腊记忆女神）→ 帮助长期牢记的方法。', hookEn: '<strong>Mnemosyne</strong> (Greek goddess of memory) → durable recall hook.' },
+        { word: 'rubrics', ipa: '/ˈruː.brɪks/', gloss: 'n. 评估准则；标尺', glossEn: 'n. Explicit evaluation guidelines', cluster: '学术表达', x: 0.25, y: 0.71, hook: '<strong>rubr-</strong>（红赭石）→ 古手抄本用红字标出的规范准则。', hookEn: '<strong>rubr-</strong> (red ochre) → rules highlighted in red ink.' },
+        { word: 'ameliorate', ipa: '/əˈmiːl.jə.reɪt/', gloss: 'v. 缓和；改善', glossEn: 'v. Ease friction or improve a bad state', cluster: '学术表达', x: 0.36, y: 0.82, hook: '<strong>melior</strong>（拉丁语“更好”）→ 使局势缓和、逐步改善。', hookEn: 'Latin <strong>melior</strong> (better) → gently ease reading friction.' },
+        { word: 'ubiquitous', ipa: '/juːˈbɪk.wɪ.t̬əs/', gloss: 'adj. 无处不在的', glossEn: 'adj. Present everywhere at once', cluster: '学术表达', x: 0.15, y: 0.81, hook: '<strong>ubique</strong>（拉丁语“处处”）→ 到处可见、无所不在的。', hookEn: 'Latin <strong>ubique</strong> (everywhere) → encountered across every page.' },
+        { word: 'synthesis', ipa: '/ˈsɪn.θə.sɪs/', gloss: 'n. 综合提炼', glossEn: 'n. Combining ideas into a coherent whole', cluster: '学术表达', x: 0.38, y: 0.64, hook: '<strong>syn-</strong>（共同）+ <strong>thesis</strong>（放置）→ 融会贯通后的提炼。', hookEn: '<strong>syn-</strong> (together) + <strong>thesis</strong> (place) → distilling connected ideas.' },
+        { word: 'confluence', ipa: '/ˈkɑːn.flu.əns/', gloss: 'n. 汇流；交汇之处', glossEn: 'n. Flowing together into one stream', cluster: '阅读心流', x: 0.73, y: 0.73, hook: '<strong>con-</strong>（共同）+ <strong>flu</strong>（流淌）→ 汇合于一处。', hookEn: '<strong>con-</strong> (together) + <strong>flu</strong> (flow) → scattered terms merging into one.' },
+        { word: 'cadence', ipa: '/ˈkeɪ.dəns/', gloss: 'n. 阅读节奏韵律', glossEn: 'n. Natural rhythm and flow of prose', cluster: '阅读心流', x: 0.62, y: 0.65, hook: '<strong>cad-</strong>（落下）→ 语句抑扬起落间的自然节拍。', hookEn: '<strong>cad-</strong> (fall) → steady rise-and-fall rhythm of natural reading.' },
+        { word: 'tactile', ipa: '/ˈtæk.taɪl/', gloss: 'adj. 跟手的；直觉触感的', glossEn: 'adj. Responsive and tangible to touch', cluster: '阅读心流', x: 0.83, y: 0.65, hook: '<strong>tact-</strong>（触碰）→ 按键一碰即应的实体触感。', hookEn: '<strong>tact-</strong> (touch) → responsive feel of an instant modifier key.' },
+        { word: 'lucid', ipa: '/ˈluː.sɪd/', gloss: 'adj. 澄澈明晰的', glossEn: 'adj. Expressed clearly; easy to understand', cluster: '阅读心流', x: 0.80, y: 0.85, hook: '<strong>luc-</strong>（光）→ 像阳光透亮般一眼看懂的清晰表达。', hookEn: '<strong>luc-</strong> (light) → crystal-clear prose understood at a glance.' },
+        { word: 'poise', ipa: '/pɔɪz/', gloss: 'n. 沉着从容', glossEn: 'n. Graceful composure and balance', cluster: '阅读心流', x: 0.56, y: 0.80, hook: '<strong>peis-</strong>（平衡称重）→ 画面克制、恰如其分的从容定力。', hookEn: '<strong>peis-</strong> (balance) → calm composure without visual clutter.' }
+      ];
+
+      var state = {
+        mode: 'word',
+        activeWord: 'ephemeral',
+        activeSentence: 's1',
+        collected: [],
+        activeCluster: 'all',
+        hoveredIdx: -1,
+        selectedIdx: 4,
+        lang: 'zh'
+      };
+
+      var I18N = {
+        zh: {
+          navStage: '交互体验', navBento: '设计细节', navMap: '语义词海', navSupport: '使用帮助', navCta: '添加至 Chrome',
+          heroEyebrow: '语点 · Sema', heroTitle: '读外文，心流不断。',
+          heroSub: '按住 Option 键轻扫任意单词，语境释义随目光浮现，松手即隐。',
+          heroCta: '免费添加至 Chrome', heroTry: '在线体验指词即译',
+          heroCap: '支持 Chrome · Edge · Arc · 完全免费 · 纯本地存储',
+          segWord: '单词速查', segSent: '段落翻译',
+          stageCap: '将光标移至虚线单词即可预览；按住键盘 ⌥ Option 键可体验真实扩展手感。已收入的词会同步点亮下方词海。',
+          bentoEyebrow: '设计哲学', bentoTitle: '克制到极致，才足够顺手。',
+          bentoSub: '不塞满按钮，不劫持网页，只在你需要的那半秒钟恰到好处地出现。',
+          b1Title: '按住即现，松手无痕', b1Desc: '支持 Option、Control 或 Shift 作为触发修饰键。独立 Shadow DOM 悬浮卡片完全隔离宿主样式，不改写原网页任何一行排版。',
+          b2Title: '8 大语种离线词库，0.2ms 瞬查', b2Desc: '内置 8 语种压缩离线词包（共 32.7 万余词条）：英汉词库默认即开即用，其余语种可在侧边栏一键热挂载，零网络下载、断网依然瞬间出词。',
+          b2Meter: '本地离线词库检索响应',
+          b3Title: '四级自适应划词与 AI 语境精讲', b3Desc: '自动识别单词、短语、整句与段落：一次稳定呈现贴合上下文的语境释义、地道固定搭配与语境摘要。支持自填 Gemini、DeepSeek、OpenAI 或 OpenRouter 密钥，内置超时熔断保护。',
+          b4Title: '纯本地优先，零追踪隐私', b4Desc: '没有统计脚本、没有后台上传。全部生词与密钥仅驻留于本地浏览器存储空间，可随时在侧边栏导出整洁的 Markdown 笔记。',
+          mapEyebrow: '语义词海', mapTitle: '每一滴查过的词，终将汇成星群。',
+          clusterAll: '全部', clusterSys: '系统工程', clusterCog: '认知语感', clusterAcad: '学术表达', clusterFlow: '阅读心流',
+          inspHint: '支持任意语义簇群下钻', inspSpeak: '朗读',
+          closeTitle: '准备好了，就开始沉浸阅读。',
+          footSupport: '使用帮助', footPrivacy: '隐私政策', footStore: 'Chrome 应用商店'
+        },
+        en: {
+          navStage: 'Experience', navBento: 'Craft', navMap: 'Word Ocean', navSupport: 'Support', navCta: 'Add to Chrome',
+          heroEyebrow: 'Sema · Contextual Dictionary', heroTitle: 'Read deeply. Stay in flow.',
+          heroSub: 'Hold Option and sweep across any word. Nuanced meanings appear beside your cursor and vanish on release.',
+          heroCta: 'Add to Chrome — Free', heroTry: 'Try Interactive Stage',
+          heroCap: 'Works on Chrome · Edge · Arc · Free Forever · Local-First',
+          segWord: 'Word Peek', segSent: 'Paragraph',
+          stageCap: 'Hover dotted words to preview; press physical ⌥ Option to feel the native hold-to-peek gesture. Collected words illuminate the constellation below.',
+          bentoEyebrow: 'Design Philosophy', bentoTitle: 'Designed to stay out of the way.',
+          bentoSub: 'No cluttered toolbars, no layout shifts — present only for the half-second you ask.',
+          b1Title: 'Hold to peek. Release to vanish.', b1Desc: 'Choose Option, Control, or Shift as your trigger key. Isolated inside Shadow DOM so host pages stay untouched.',
+          b2Title: '8 Offline Lexicon Packs at 0.2ms', b2Desc: '8 bundled offline packs (327k+ entries): EN→ZH-CN works out of the box, and 7 other languages hot-mount locally in Side Panel Preferences with zero external downloads.',
+          b2Meter: 'Local offline lexicon lookup',
+          b3Title: '4-Level Adaptive Lookup & Contextual AI', b3Desc: 'Adapts automatically to words, phrases, sentences, and paragraphs — delivering stable contextual meaning, idiomatic collocations, and contextual summaries in one clean paint via your Gemini, DeepSeek, OpenAI, or OpenRouter key with timeout circuit-breaking.',
+          b4Title: 'Local-First & Zero Telemetry', b4Desc: 'No analytics or remote browsing logs. Words and API keys reside strictly in local browser storage with one-click Markdown export.',
+          mapEyebrow: 'Semantic Constellation', mapTitle: 'Every word drop gathers into a constellation.',
+          clusterAll: 'All', clusterSys: 'Systems', clusterCog: 'Cognition', clusterAcad: 'Academic', clusterFlow: 'Reading Flow',
+          inspHint: 'Explore any semantic cluster', inspSpeak: 'Speak',
+          closeTitle: 'Ready for calmer reading?',
+          footSupport: 'Support', footPrivacy: 'Privacy', footStore: 'Chrome Web Store'
+        }
+      };
+
+      var cardEl = document.getElementById('sema-card');
+      var essayBox = document.getElementById('essay-box');
+      var modPill = document.getElementById('mod-pill');
+      var modeWordBtn = document.getElementById('mode-word');
+      var modeSentBtn = document.getElementById('mode-sentence');
+      var canvas = document.getElementById('constellation-canvas');
+      var constCountEl = document.getElementById('constellation-count');
+
+      function speakerSvg() {
+        return '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M12 5.5a3.5 3.5 0 0 1 0 5"/></svg>';
+      }
+
+      function dropSvg(filled) {
+        return filled
+          ? '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>'
+          : '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2.2C8.9 5 12 6.8 12 9.4A4 4 0 1 1 4 9.4C4 6.8 7.1 5 8 2.2Z"/></svg>';
+      }
+
+      function speak(text, btn) {
+        if (btn) {
+          btn.classList.add('speaking');
+          setTimeout(function () { btn.classList.remove('speaking'); }, 800);
+        }
+        try {
+          if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = 'en-US';
+            u.rate = 0.96;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      function syncActiveStates() {
+        modeWordBtn.classList.toggle('active', state.mode === 'word');
+        modeSentBtn.classList.toggle('active', state.mode === 'sentence');
+        essayBox.classList.toggle('sentence-mode', state.mode === 'sentence');
+
+        var wBtns = essayBox.querySelectorAll('.sema-word');
+        for (var i = 0; i < wBtns.length; i++) {
+          var w = wBtns[i].getAttribute('data-word');
+          wBtns[i].classList.toggle('active', state.mode === 'word' && w === state.activeWord);
+          wBtns[i].classList.toggle('collected', state.collected.indexOf(w) !== -1);
+        }
+        var sEls = essayBox.querySelectorAll('.sema-sentence');
+        for (var j = 0; j < sEls.length; j++) {
+          sEls[j].classList.toggle('active', state.mode === 'sentence' && sEls[j].getAttribute('data-sentence') === state.activeSentence);
+        }
+      }
+
+      function renderCard() {
+        cardEl.classList.add('switching');
+        syncActiveStates();
+
+        if (state.mode === 'sentence') {
+          var s = SENTENCES[state.activeSentence] || SENTENCES.s1;
+          var isZh = state.lang === 'zh';
+          var pts = isZh ? s.pointsZh : s.pointsEn;
+          var ptsHtml = '<ul class="pop-points">' + pts.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul>';
+          cardEl.innerHTML =
+            '<div class="pop-head" style="align-items:center;">' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<span class="pop-word" style="font-size:15.5px;font-weight:650;letter-spacing:-0.015em;line-height:1.22;">' + (isZh ? '段落翻译' : 'Paragraph') + '</span>' +
+                '<span class="pos-tag" style="font-weight:500;border-radius:980px;padding:2px 8px;">' + (isZh ? s.metaZh : s.metaEn) + '</span>' +
+              '</div>' +
+              '<button type="button" class="icon-circle" id="card-speak-sent" aria-label="Read passage">' + speakerSvg() + '</button>' +
+            '</div>' +
+            '<div class="pop-gloss" style="margin-bottom:0;font-size:14.5px;line-height:1.54;">' + (isZh ? s.zh : s.enTrans) + '</div>' +
+            '<div class="pop-ctx">' +
+              '<div class="ctx-quote">' +
+                '<div class="ctx-label">' + (isZh ? '语境摘要' : 'Contextual Summary') + '</div>' +
+                '<div class="ctx-text">' + (isZh ? s.summaryZh : s.summaryEn) + ptsHtml + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pop-foot">' +
+              '<span>' + (isZh ? '点击左侧另一段落可切换对比' : 'Click another paragraph to compare') + '</span>' +
+              '<button type="button" class="collect-btn" id="back-word-btn">' + (isZh ? '返回单词速查' : 'Back to Word Peek') + '</button>' +
+            '</div>';
+          document.getElementById('card-speak-sent').addEventListener('click', function () {
+            speak(s.en, this);
+          });
+          document.getElementById('back-word-btn').addEventListener('click', function () {
+            state.mode = 'word';
+            renderCard();
+          });
+        } else {
+          var d = WORDS[state.activeWord] || WORDS.ephemeral;
+          var isZhWord = state.lang === 'zh';
+          var saved = state.collected.indexOf(d.word) !== -1;
+          cardEl.innerHTML =
+            '<div class="pop-head">' +
+              '<div><div class="pop-word">' + d.word + '</div><div class="pop-ipa">' + d.ipa + '</div></div>' +
+              '<button type="button" class="icon-circle" id="card-speak" aria-label="Pronounce ' + d.word + '">' + speakerSvg() + '</button>' +
+            '</div>' +
+            '<div class="pop-gloss-row"><span class="pos-tag">' + d.pos + '</span><span class="pop-gloss">' + (isZhWord ? d.gloss : d.glossEn) + '</span></div>' +
+            '<div class="pop-ctx">' +
+              '<div class="ctx-quote">' +
+                '<div class="ctx-label">' + (isZhWord ? '语境上下文' : 'In Context') + '</div>' +
+                '<div class="ctx-text">' + (isZhWord ? d.ctx : d.ctxEn) + '</div>' +
+              '</div>' +
+              '<div class="ctx-hook-block">' +
+                '<div class="ctx-hook-label">' + (isZhWord ? '记忆方法' : 'Memory Hook') + '</div>' +
+                '<div class="ctx-hook">' + (isZhWord ? d.hook : d.hookEn) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pop-foot">' +
+              '<span>' +
+                (isZhWord ? '0.2ms 本地词库' : '0.2ms Local Lexicon') +
+                (saved
+                  ? ' · <button type="button" class="foot-jump-btn" id="jump-ocean-btn">' + (isZhWord ? '词海 ›' : 'Ocean ›') + '</button>'
+                  : '') +
+              '</span>' +
+              '<button type="button" class="collect-btn' + (saved ? ' saved' : '') + '" id="collect-btn">' +
+                dropSvg(saved) + '<span>' + (saved ? (isZhWord ? '已收入词海' : 'Saved') : (isZhWord ? '收入词海' : 'Collect')) + '</span>' +
+              '</button>' +
+            '</div>';
+
+          document.getElementById('card-speak').addEventListener('click', function () {
+            speak(d.word, this);
+          });
+          document.getElementById('collect-btn').addEventListener('click', function () {
+            collectWord(d.word);
+          });
+          var jumpBtn = document.getElementById('jump-ocean-btn');
+          if (jumpBtn) {
+            jumpBtn.addEventListener('click', function () {
+              document.getElementById('constellation')?.scrollIntoView({ behavior: 'smooth' });
+            });
+          }
+        }
+
+        requestAnimationFrame(function () {
+          cardEl.classList.remove('switching');
+        });
+      }
+
+      function collectWord(word) {
+        if (state.collected.indexOf(word) === -1) {
+          state.collected.push(word);
+          for (var i = 0; i < NODES.length; i++) {
+            if (NODES[i].word === word) {
+              NODES[i].fresh = true;
+              state.selectedIdx = i;
+              updateInspector(i);
+              drawConstellation();
+              break;
+            }
+          }
+        }
+        renderCard();
+      }
+
+      modeWordBtn.addEventListener('click', function () {
+        state.mode = 'word';
+        renderCard();
+      });
+      modeSentBtn.addEventListener('click', function () {
+        state.mode = 'sentence';
+        renderCard();
+      });
+
+      var wBtns = essayBox.querySelectorAll('.sema-word');
+      for (var i = 0; i < wBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('mouseenter', function () {
+            if (state.mode !== 'word') return;
+            state.activeWord = btn.getAttribute('data-word');
+            renderCard();
+          });
+          btn.addEventListener('click', function () {
+            if (state.mode !== 'word') return;
+            state.activeWord = btn.getAttribute('data-word');
+            renderCard();
+          });
+        })(wBtns[i]);
+      }
+
+      var sEls = essayBox.querySelectorAll('.sema-sentence');
+      for (var k = 0; k < sEls.length; k++) {
+        sEls[k].addEventListener('click', function () {
+          if (state.mode !== 'sentence') return;
+          state.activeSentence = this.getAttribute('data-sentence');
+          renderCard();
+        });
+      }
+
+      var MOD_LABELS = { Alt: '⌥ Option', Control: '⌃ Control', Shift: '⇧ Shift' };
+      function onModifier(e, down) {
+        if (MOD_LABELS[e.key]) {
+          modPill.classList.toggle('active', down);
+          modPill.textContent = down
+            ? (MOD_LABELS[e.key] + (state.lang === 'zh' ? ' 已按下' : ' Held'))
+            : '⌥ Option';
+        }
+      }
+      window.addEventListener('keydown', function (e) { onModifier(e, true); });
+      window.addEventListener('keyup', function (e) { onModifier(e, false); });
+
+      function visibleNodes() {
+        return NODES.map(function (n, idx) {
+          return { node: n, idx: idx };
+        }).filter(function (item) {
+          return state.activeCluster === 'all' || item.node.cluster === state.activeCluster;
+        });
+      }
+
+      function updateInspector(idx) {
+        var n = NODES[idx] || NODES[0];
+        var isZh = state.lang === 'zh';
+        document.getElementById('insp-cluster').textContent = isZh ? n.cluster : (CLUSTER_EN[n.cluster] || n.cluster);
+        document.getElementById('insp-word').textContent = n.word;
+        document.getElementById('insp-ipa').textContent = n.ipa;
+        document.getElementById('insp-gloss').textContent = isZh ? n.gloss : n.glossEn;
+        document.getElementById('insp-quote').innerHTML =
+          '<div class="insp-hook-label">' + (isZh ? '记忆方法' : 'Memory Hook') + '</div>' +
+          '<div>' + (isZh ? n.hook : n.hookEn) + '</div>';
+      }
+
+      document.getElementById('insp-speak').addEventListener('click', function () {
+        speak(document.getElementById('insp-word').textContent, this);
+      });
+
+      function drawConstellation() {
+        if (!canvas || !canvas.getContext) return;
+        var rect = canvas.parentElement.getBoundingClientRect();
+        var w = Math.max(300, Math.round(rect.width));
+        var h = Math.max(240, Math.round(rect.height));
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        var mist = ctx.createRadialGradient(w * 0.28, h * 0.2, 8, w * 0.28, h * 0.2, Math.max(w, h) * 0.68);
+        mist.addColorStop(0, 'rgba(0, 113, 227, 0.05)');
+        mist.addColorStop(1, 'rgba(0, 113, 227, 0)');
+        ctx.fillStyle = mist;
+        ctx.fillRect(0, 0, w, h);
+
+        var vis = visibleNodes();
+        var freshCount = state.collected.length;
+        if (state.lang === 'zh') {
+          constCountEl.textContent = NODES.length + ' 颗示范词汇节点' + (freshCount ? ' · 已新收入 ' + freshCount + ' 颗' : ' · 悬停或点击探索关联语境');
+        } else {
+          constCountEl.textContent = NODES.length + ' sample word nodes' + (freshCount ? ' · ' + freshCount + ' newly collected' : ' · Hover or click nodes to inspect context');
+        }
+
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.045)';
+        ctx.lineWidth = 1;
+        for (var r = 1; r <= 3; r++) {
+          ctx.beginPath();
+          ctx.arc(w * 0.5, h * 0.52, r * Math.min(w, h) * 0.21, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        var focusIdx = state.hoveredIdx !== -1 ? state.hoveredIdx : state.selectedIdx;
+        for (var i = 0; i < vis.length; i++) {
+          for (var j = i + 1; j < vis.length; j++) {
+            var a = vis[i], b = vis[j];
+            if (a.node.cluster !== b.node.cluster) continue;
+            var hot = a.idx === focusIdx || b.idx === focusIdx;
+            ctx.beginPath();
+            ctx.moveTo(a.node.x * w, a.node.y * h);
+            ctx.lineTo(b.node.x * w, b.node.y * h);
+            ctx.strokeStyle = hot ? 'rgba(0, 113, 227, 0.36)' : 'rgba(0, 0, 0, 0.07)';
+            ctx.lineWidth = hot ? 1.4 : 0.9;
+            ctx.stroke();
+          }
+        }
+
+        ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+        for (var m = 0; m < vis.length; m++) {
+          var item = vis[m];
+          var n = item.node;
+          var px = n.x * w;
+          var py = n.y * h;
+          var isFocused = item.idx === focusIdx;
+          var color = n.fresh ? '#0071e3' : (STAR_PALETTE[n.cluster] || '#0284c7');
+
+          if (n.fresh || isFocused) {
+            ctx.beginPath();
+            ctx.arc(px, py, isFocused ? 13 : 11, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 113, 227, 0.14)';
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(px, py, isFocused ? 5.6 : 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = isFocused ? '#0071e3' : color;
+          ctx.fill();
+          ctx.lineWidth = isFocused ? 2 : 1.3;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          if (isFocused) {
+            ctx.save();
+            ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+            var tw = ctx.measureText(n.word).width + 14;
+            ctx.fillStyle = '#0071e3';
+            ctx.beginPath();
+            ctx.roundRect(px + 9, py - 10, tw, 20, 6);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(n.word, px + 16, py + 4);
+            ctx.restore();
+          } else if (n.fresh || m % 2 === 0) {
+            ctx.save();
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.strokeText(n.word, px + 9, py + 4);
+            ctx.fillStyle = '#515154';
+            ctx.fillText(n.word, px + 9, py + 4);
+            ctx.restore();
+          }
+        }
+      }
+
+      canvas.addEventListener('mousemove', function (e) {
+        var rect = canvas.getBoundingClientRect();
+        var mx = e.clientX - rect.left;
+        var my = e.clientY - rect.top;
+        var vis = visibleNodes();
+        var hit = -1, best = 26;
+        for (var i = 0; i < vis.length; i++) {
+          var d = Math.hypot(mx - vis[i].node.x * rect.width, my - vis[i].node.y * rect.height);
+          if (d < best) { best = d; hit = vis[i].idx; }
+        }
+        canvas.style.cursor = hit !== -1 ? 'pointer' : 'default';
+        if (hit !== state.hoveredIdx) {
+          state.hoveredIdx = hit;
+          if (hit !== -1) updateInspector(hit);
+          drawConstellation();
+        }
+      });
+
+      canvas.addEventListener('click', function () {
+        if (state.hoveredIdx !== -1) {
+          state.selectedIdx = state.hoveredIdx;
+          updateInspector(state.selectedIdx);
+          drawConstellation();
+        }
+      });
+      canvas.addEventListener('mouseleave', function () {
+        state.hoveredIdx = -1;
+        drawConstellation();
+      });
+
+      var filterBtns = document.querySelectorAll('#cluster-filters .dark-pill');
+      for (var f = 0; f < filterBtns.length; f++) {
+        filterBtns[f].addEventListener('click', function () {
+          for (var x = 0; x < filterBtns.length; x++) filterBtns[x].classList.remove('active');
+          this.classList.add('active');
+          state.activeCluster = this.getAttribute('data-cluster');
+          var vis = visibleNodes();
+          if (vis.length) {
+            state.selectedIdx = vis[0].idx;
+            updateInspector(state.selectedIdx);
+          }
+          drawConstellation();
+        });
+      }
+
+      var langBtn = document.getElementById('lang-btn');
+      langBtn.addEventListener('click', function () {
+        state.lang = state.lang === 'zh' ? 'en' : 'zh';
+        langBtn.textContent = state.lang === 'zh' ? 'EN' : '中文';
+        var dict = I18N[state.lang];
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (!dict[key]) continue;
+          if (key === 'heroTry') {
+            var sp = nodes[i].querySelector('span');
+            if (sp) sp.textContent = dict[key];
+          } else {
+            nodes[i].textContent = dict[key];
+          }
+        }
+        renderCard();
+        updateInspector(state.hoveredIdx !== -1 ? state.hoveredIdx : state.selectedIdx);
+        drawConstellation();
+        if (!modPill.classList.contains('active')) {
+          modPill.textContent = '⌥ Option';
+        }
+      });
+
+      window.addEventListener('resize', drawConstellation);
+      renderCard();
+      updateInspector(state.selectedIdx);
+      drawConstellation();
+    })();
+  </script>
 </body>
 </html>

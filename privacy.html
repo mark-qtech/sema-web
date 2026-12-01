@@ -1,167 +1,237 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — 语点 · Sema (AI Contextual Dictionary)</title>
+  <title>隐私政策 · Privacy Policy — 语点 · Sema</title>
+  <meta name="description" content="语点 · Sema 隐私政策：纯本地优先储存，零追踪、零广告、绝不收集浏览历史或出售用户数据。" />
+  <link rel="canonical" href="https://usesema.com/privacy" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f4f8ff;
-      --card: #ffffff;
-      --fg: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0e74ff;
-      --accent-soft: rgba(14, 116, 255, 0.09);
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --caption: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --line: rgba(0, 0, 0, 0.08);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120;
-        --card: #0f172a;
-        --fg: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #1e293b;
-        --accent: #38bdf8;
-        --accent-soft: rgba(56, 189, 248, 0.14);
-      }
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 0 20px 72px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
-      color: var(--fg);
-      line-height: 1.7;
+      color: var(--ink);
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
     .nav {
-      max-width: 780px;
+      max-width: 1024px;
+      height: 100%;
       margin: 0 auto;
-      padding: 22px 4px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
+    }
+    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; }
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      font-weight: 800;
-      font-size: 17px;
+      gap: 20px;
     }
-    .brand svg { width: 30px; height: 30px; display: block; border-radius: 8px; }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-link {
       text-decoration: none;
       color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-    .nav-link:hover, .nav-link.active { background: var(--accent-soft); color: var(--accent); }
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px 40px;
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
-    h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.02em; }
-    .meta { font-size: 13px; color: var(--muted); }
-    h2 { font-size: 17px; margin: 26px 0 8px; }
-    p, li { font-size: 14.5px; color: var(--muted); }
-    ul { padding-left: 20px; margin: 8px 0 12px; }
-    li { margin-bottom: 6px; }
+    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-cta {
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 980px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    .hero-band {
+      background: var(--bg);
+      padding: 72px 24px 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.5vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--caption);
+    }
+
+    .content {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+    .block { margin-bottom: 40px; }
+    h2 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 28px 0 10px;
+      color: var(--ink);
+    }
+    p, li {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 14px;
+    }
+    li { margin-bottom: 8px; }
     code {
       font-family: ui-monospace, "SF Mono", Menlo, monospace;
       font-size: 12.5px;
-      padding: 2px 6px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 2px 7px;
       border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
     }
-    hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
-    @media (max-width: 600px) {
-      .container { padding: 24px 20px; }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 44px 0;
+    }
+
+    footer {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--caption);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 680px) {
+      .nav-links .nav-link.hide-sm { display: none; }
+      .hero-band { padding: 48px 20px 36px; }
+      .content { padding: 28px 20px 72px; }
     }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="./index.html">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-        <defs>
-          <linearGradient id="sema-ocean-bg" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#2297FF" />
-            <stop offset="100%" stop-color="#0A6CFF" />
-          </linearGradient>
-          <clipPath id="sema-squircle-clip">
-            <rect x="2" y="2" width="124" height="124" rx="28" />
-          </clipPath>
-        </defs>
-        <g clip-path="url(#sema-squircle-clip)">
-          <rect x="2" y="2" width="124" height="124" fill="url(#sema-ocean-bg)" />
-          <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
-          <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
-          <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
-        </g>
-      </svg>
-      <span>语点 · Sema</span>
-    </a>
-    <nav class="nav-links">
-      <a class="nav-link" href="./index.html">Home 首页</a>
-      <a class="nav-link active" href="./privacy.html">Privacy 隐私政策</a>
-      <a class="nav-link" href="./support.html">Support 使用帮助</a>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="./index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+          <defs>
+            <linearGradient id="priv-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2297FF" />
+              <stop offset="100%" stop-color="#0A6CFF" />
+            </linearGradient>
+            <clipPath id="priv-clip"><rect x="2" y="2" width="124" height="124" rx="28" /></clipPath>
+          </defs>
+          <g clip-path="url(#priv-clip)">
+            <rect x="2" y="2" width="124" height="124" fill="url(#priv-ocean)" />
+            <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+            <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+            <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+          </g>
+        </svg>
+        <span>语点 Sema</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link hide-sm" href="./index.html#stage">交互体验</a>
+        <a class="nav-link hide-sm" href="./index.html#bento">设计细节</a>
+        <a class="nav-link" href="./support.html">使用帮助</a>
+        <a class="nav-link active" href="./privacy.html">隐私政策</a>
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer">添加至 Chrome</a>
+      </div>
     </nav>
   </header>
 
-  <main class="container">
-    <header class="header">
-      <div>
-        <h1>Privacy Policy — 语点 · Sema</h1>
-        <div class="meta">AI Contextual Dictionary Chrome Extension · Effective: 2026-11-30</div>
-      </div>
-      <span class="badge">Local-First · Zero Tracking</span>
-    </header>
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div class="eyebrow">隐私政策 · Privacy Policy</div>
+      <h1>您的阅读数据，只属于您自己。</h1>
+      <p class="meta">Local-First · Zero Telemetry · Canonical: usesema.com · Effective: 2026-12-01</p>
+    </div>
+  </section>
 
-    <section>
+  <main class="content">
+    <section class="block" lang="zh-CN">
+      <h2>简体中文版说明</h2>
+      <p><strong>语点 · Sema</strong> 坚持「纯本地优先、零追踪」原则：</p>
+      <ul>
+        <li><strong>按需处理：</strong>仅在您主动划词、按住快捷键悬停查词或点击收藏时处理选中单词与所在句，绝不采集浏览历史或注入统计/广告脚本。</li>
+        <li><strong>本地储存：</strong>词海（生词库）、API Key、偏好设置与离线词包全部储存在您设备本地的 <code>chrome.storage.local</code> 和 <code>IndexedDB</code> 中（若本机开启伴生服务则仅就近同步至 <code>127.0.0.1:18960</code>），开发者服务器不保存任何用户数据。</li>
+        <li><strong>第三方请求：</strong>按需调用有道词典 / Google Translate 获取基础释义与读音，并在您自填 API Key 后直连您所选的 Gemini / DeepSeek / OpenAI / OpenRouter 等接口。</li>
+        <li><strong>数据自主权：</strong>可随时在侧边栏删除生词、导出 Markdown，或卸载扩展一键清空全部本地数据。</li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section class="block">
       <h2>1. Data Processed Only on User Action</h2>
-      <p>Sema does <strong>not</strong> track browsing history, run background telemetry/analytics, or display ads. Text is processed strictly when you select words/passages or hold your chosen shortcut key (e.g., <code>Alt</code>, <code>Control</code>, <code>Shift</code>) to request a definition, pronunciation, or save a wordbook card:</p>
+      <p>Sema does <strong>not</strong> track browsing history, run background telemetry/analytics, or display ads. Text is processed strictly when you select words/passages or hold your chosen shortcut key (<code>Alt</code>, <code>Control</code>, or <code>Shift</code>) to request a definition, pronunciation, or save a wordbook entry:</p>
       <ul>
         <li><strong>Selected / Hovered Text &amp; Immediate Context Sentence:</strong> Used solely to provide real-time definitions, translations, and contextual explanations.</li>
-        <li><strong>Saved Vocabulary Items:</strong> Stored locally when you click collect, along with the source sentence, page title, and URL for context review.</li>
+        <li><strong>Saved Vocabulary Items:</strong> Stored locally when you collect a word, along with the source sentence, page title, and URL for context review.</li>
         <li><strong>User API Keys &amp; Preferences:</strong> Stored locally in your browser so Sema can authenticate with the AI model provider you configure.</li>
       </ul>
 
       <h2>2. Local-First Storage</h2>
-      <p>All saved words, preferences, API keys, and caches reside strictly on your own device via <code>chrome.storage.local</code> and browser <code>IndexedDB</code> (plus optional synchronization to <code>http://127.0.0.1:18960</code> only if you explicitly run Sema's local desktop companion server).</p>
+      <p>All saved words, preferences, API keys, and caches reside strictly on your own device via <code>chrome.storage.local</code> and browser <code>IndexedDB</code> (plus optional synchronization to <code>http://127.0.0.1:18960</code> only if you explicitly run Sema’s local desktop companion server).</p>
 
       <h2>3. External Services Contacted at Your Request</h2>
       <ul>
@@ -176,19 +246,15 @@
       <h2>5. Deletion &amp; Control</h2>
       <p>You can delete saved entries or export Markdown anytime in the Sema Side Panel, or remove the extension in <code>chrome://extensions/</code> to wipe all local browser storage.</p>
     </section>
-
-    <hr />
-
-    <section lang="zh-CN">
-      <h2>隐私政策 · 语点 · Sema（简体中文版）</h2>
-      <p><strong>语点 · Sema</strong> 坚持“纯本地优先、零追踪”原则：</p>
-      <ul>
-        <li><strong>按需处理：</strong>仅在您主动划词、按住快捷键悬停查词或点击收藏时处理选中单词/所在句，绝不采集浏览历史或注入统计/广告脚本。</li>
-        <li><strong>本地储存：</strong>生词本、API Key、偏好设置与离线词包全部储存在您设备本地的 <code>chrome.storage.local</code> 和 <code>IndexedDB</code> 中（若本机开启伴生服务则自动就近同步至 <code>127.0.0.1:18960</code>），开发者服务器不保存任何用户数据。</li>
-        <li><strong>第三方请求：</strong>按需调用有道词典 / Google Translate 获取基础释义与读音，并在您自填 API Key 后直连您所选的 Gemini / DeepSeek / OpenAI / OpenRouter 等接口。</li>
-        <li><strong>数据自主权：</strong>可随时在侧边栏删除生词、导出 Markdown，或卸载扩展一键清空全部本地数据。</li>
-      </ul>
-    </section>
   </main>
+
+  <footer>
+    <span>Copyright © 2026 语点 Sema. usesema.com</span>
+    <span>
+      <a href="./index.html">首页</a>
+      <a href="./support.html">使用帮助</a>
+      <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer">Chrome 应用商店</a>
+    </span>
+  </footer>
 </body>
 </html>

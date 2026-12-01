@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="sema-ocean-bg" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2297FF" />
+      <stop offset="100%" stop-color="#0A6CFF" />
+    </linearGradient>
+    <clipPath id="sema-squircle-clip">
+      <rect x="2" y="2" width="124" height="124" rx="28" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sema-squircle-clip)">
+    <rect x="2" y="2" width="124" height="124" fill="url(#sema-ocean-bg)" />
+    <!-- Centered pure white golden-ratio raindrop -->
+    <path
+      d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z"
+      fill="#FFFFFF"
+    />
+    <!-- Gathering waves ("雨点汇集成海洋") -->
+    <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+    <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+  </g>
+</svg>

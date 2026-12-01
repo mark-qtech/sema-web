@@ -1,177 +1,304 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support &amp; FAQ — 语点 · Sema</title>
+  <title>使用帮助 · Support — 语点 · Sema</title>
+  <meta name="description" content="使用帮助与常见问题：按住快捷键指词即译、自带模型密钥语境精讲、多语言离线词库及纯本地数据存储。" />
+  <link rel="canonical" href="https://usesema.com/support" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f4f8ff;
-      --card: #ffffff;
-      --fg: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0e74ff;
-      --accent-soft: rgba(14, 116, 255, 0.09);
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --caption: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --line: rgba(0, 0, 0, 0.08);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120;
-        --card: #0f172a;
-        --fg: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #1e293b;
-        --accent: #38bdf8;
-        --accent-soft: rgba(56, 189, 248, 0.14);
-      }
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 0 20px 72px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
-      color: var(--fg);
-      line-height: 1.7;
+      color: var(--ink);
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
     .nav {
-      max-width: 780px;
+      max-width: 1024px;
+      height: 100%;
       margin: 0 auto;
-      padding: 22px 4px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
+    }
+    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; }
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      font-weight: 800;
-      font-size: 17px;
+      gap: 20px;
     }
-    .brand svg { width: 30px; height: 30px; display: block; border-radius: 8px; }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-link {
       text-decoration: none;
       color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
-    .nav-link:hover, .nav-link.active { background: var(--accent-soft); color: var(--accent); }
-    .container {
-      max-width: 780px;
+    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-cta {
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 980px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    .hero-band {
+      background: var(--bg);
+      padding: 72px 24px 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner {
+      max-width: 740px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 34px 38px;
     }
-    h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.02em; }
-    .sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
-    .faq { border-top: 1px solid var(--border); padding: 18px 0; }
-    .faq h2 { font-size: 16px; margin: 0 0 6px; }
-    .faq p { font-size: 14px; color: var(--muted); margin: 4px 0; }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.5vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .content {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 24px 24px 96px;
+    }
+    .faq-item {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--caption);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .faq-item h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .faq-item p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .faq-item p:last-child { margin-bottom: 0; }
     code {
       font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 12.5px;
-      padding: 2px 6px;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 2px 7px;
       border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
     }
-    .feedback {
-      margin-top: 16px;
-      padding: 18px 20px;
-      border-radius: 12px;
-      background: var(--accent-soft);
+
+    .contact-card {
+      margin-top: 40px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .contact-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+    .contact-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 980px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .pill-btn.secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    footer {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--caption);
       display: flex;
       justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .btn {
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 650;
-      padding: 8px 14px;
-      border-radius: 9px;
+    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 680px) {
+      .nav-links .nav-link.hide-sm { display: none; }
+      .hero-band { padding: 48px 20px 36px; }
+      .content { padding: 12px 20px 72px; }
     }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="./index.html">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-        <defs>
-          <linearGradient id="sema-ocean-bg" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#2297FF" />
-            <stop offset="100%" stop-color="#0A6CFF" />
-          </linearGradient>
-          <clipPath id="sema-squircle-clip">
-            <rect x="2" y="2" width="124" height="124" rx="28" />
-          </clipPath>
-        </defs>
-        <g clip-path="url(#sema-squircle-clip)">
-          <rect x="2" y="2" width="124" height="124" fill="url(#sema-ocean-bg)" />
-          <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
-          <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
-          <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
-        </g>
-      </svg>
-      <span>语点 · Sema</span>
-    </a>
-    <nav class="nav-links">
-      <a class="nav-link" href="./index.html">Home 首页</a>
-      <a class="nav-link" href="./privacy.html">Privacy 隐私政策</a>
-      <a class="nav-link active" href="./support.html">Support 使用帮助</a>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="./index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+          <defs>
+            <linearGradient id="sup-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2297FF" />
+              <stop offset="100%" stop-color="#0A6CFF" />
+            </linearGradient>
+            <clipPath id="sup-clip"><rect x="2" y="2" width="124" height="124" rx="28" /></clipPath>
+          </defs>
+          <g clip-path="url(#sup-clip)">
+            <rect x="2" y="2" width="124" height="124" fill="url(#sup-ocean)" />
+            <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+            <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+            <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+          </g>
+        </svg>
+        <span>语点 Sema</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link hide-sm" href="./index.html#stage">交互体验</a>
+        <a class="nav-link hide-sm" href="./index.html#bento">设计细节</a>
+        <a class="nav-link active" href="./support.html">使用帮助</a>
+        <a class="nav-link" href="./privacy.html">隐私政策</a>
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer">添加至 Chrome</a>
+      </div>
     </nav>
   </header>
 
-  <main class="container">
-    <h1>Support &amp; Quick Start · 使用帮助</h1>
-    <p class="sub">Everything runs inside Chrome out of the box — no external desktop app required.</p>
-
-    <div class="faq">
-      <h2>1. How do I look up words without disrupting reading? · 如何按住指词即译？</h2>
-      <p>Hold <code>Option / Alt</code> (customizable to <code>Control</code> or <code>Shift</code> in Side Panel Preferences) and move your pointer across words. Release the key to close the card cleanly.</p>
-      <p>在任意网页按住 <code>⌥ Option / Alt</code> 轻扫英文单词即可秒看释义与发音；松开快捷键自动收起，也可以直接鼠标划选词句查看详译。</p>
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div class="eyebrow">使用帮助 · Support</div>
+      <h1>安装即用，专注阅读。</h1>
+      <p class="lead">全部能力运行在 Chrome 浏览器内部，无需额外安装桌面客户端或后台服务。</p>
     </div>
+  </section>
 
-    <div class="faq">
-      <h2>2. How do I enable AI contextual analysis? · 如何开启 AI 语境精讲？</h2>
-      <p>Click the Sema icon to open Chrome's Side Panel → open Preferences (gear icon) → choose Gemini, DeepSeek, OpenAI, or Custom OpenAI-compatible API → paste your key. It saves automatically.</p>
-      <p>点击工具栏水滴图标打开侧边栏 → 点击右上角设置图标 → 任选模型并填写您的 API Key（修改后自动保存），即可解锁语境解析、段落摘要与生词联想补全。</p>
-    </div>
+  <main class="content">
+    <article class="faq-item">
+      <div class="faq-num">01</div>
+      <h2>如何指词即译与四级划词？ / Hold-to-Peek &amp; 4-Level Selection</h2>
+      <p>在任意网页按住 <code>Option / Alt</code> 键并将光标移向陌生英文单词，释义与音标会随之轻柔浮现，松手自动隐去（移入卡片可固定以便点读或点击<code>词海 ›</code> 直达侧边栏条目；在偏好设置中可切换为 <code>Control</code> 或 <code>Shift</code>）。直接划选文本则可按选区长度自动适配 <strong>单词（词性 + 语境 + 记忆方法）</strong>、<strong>短语翻译（语境 + 固定搭配）</strong>、<strong>整句翻译（固定搭配）</strong> 与 <strong>段落翻译（语境摘要）</strong> 四种卡片，并支持沉浸跟随、浅色与深色三种主题。</p>
+      <p>Hold <code>Option / Alt</code> (customizable to <code>Control</code> or <code>Shift</code> in Side Panel Preferences) to peek words, or move into the card to pin and open it in Word Ocean. Selecting text automatically adapts between Word, Phrase, Sentence, and Paragraph cards with optional <code>Immersive</code>, <code>Light</code>, or <code>Dark</code> card themes.</p>
+    </article>
 
-    <div class="faq">
-      <h2>3. How do I use offline lexicon packs? · 如何安装多语言离线词包？</h2>
-      <p>In Side Panel Preferences under <strong>Language &amp; Offline Lexicons</strong>, click install next to your target language pack (Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, or English). Packs are decompressed locally in Chrome.</p>
-      <p>在设置「语言与离线词库」中选择对应语言包一键挂载，即可在纯离线环境下 0ms 秒查释义与音标。</p>
-    </div>
+    <article class="faq-item">
+      <div class="faq-num">02</div>
+      <h2>如何开启 AI 语境精讲？ / Contextual AI Analysis</h2>
+      <p>基础词典释义与词根记忆在本地 0.2ms 内即可呈现；语境上下文、固定搭配与语境摘要采用单次稳定绘制设计，避免阅读中途文字跳变。开箱即内置本地与快速兜底解析；若在侧边栏偏好设置中填入自有 Gemini、DeepSeek、OpenAI、OpenRouter 或兼容 Custom Base URL API Key，即可解锁深度上下文语境推理与语义聚类分析，并配备超时自动熔断保护。</p>
+      <p>Core glosses and morphological hooks render in 0.2ms, while contextual meanings, collocations, and summaries paint in a single stable pass with no mid-read text jumping. Works out of the box with fast fallback, and unlocks deeper contextual analysis when you bring your own Gemini, DeepSeek, OpenAI, OpenRouter, or custom OpenAI-compatible API key.</p>
+    </article>
 
-    <div class="faq">
-      <h2>4. Where are saved words &amp; API keys stored? · 数据存在哪里？</h2>
-      <p>Everything is stored locally on your machine using <code>chrome.storage.local</code> and <code>IndexedDB</code>. You can export your entire wordbook as Markdown anytime from the Side Panel.</p>
-    </div>
+    <article class="faq-item">
+      <div class="faq-num">03</div>
+      <h2>如何使用多语言离线词库？ / Offline Lexicon Packs</h2>
+      <p>扩展内置英汉等 8 大语种离线词包（共收录 32.7 万余词条）：英汉词库默认即开即用，在侧边栏「语言与离线词库」中可一键热挂载繁体中文、英语、日语、韩语、西班牙语、法语或德语离线词包，无需外网下载，纯离线环境下依然 0.2ms 瞬查。</p>
+      <p>8 compressed offline lexicon packs (327k+ entries total across Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, and German) are bundled inside the extension. EN→ZH-CN is enabled by default, and additional packs mount locally in Side Panel Preferences with zero external network downloads.</p>
+    </article>
 
-    <div class="feedback">
+    <article class="faq-item">
+      <div class="faq-num">04</div>
+      <h2>数据、侧边栏与导出保存在哪里？ / Side Panel, Storage &amp; Export</h2>
+      <p>侧边栏提供「词卡」「词海」与「星图」三视图。所有收藏的生词、语境例句、记忆方法、偏好设置与 API Key 均严格保存在您设备的 <code>chrome.storage.local</code> 与 <code>IndexedDB</code> 中，并可随时在侧边栏一键导出为整洁的 <code>sema-vocab-YYYY-MM-DD.md</code> Markdown 笔记。</p>
+      <p>Explore saved entries in the Side Panel's Card, Ocean, and Constellation tabs. All words, notes, preferences, and API keys stay strictly inside local browser storage, with one-click export to clean <code>sema-vocab-YYYY-MM-DD.md</code> Markdown anytime.</p>
+    </article>
+
+    <div class="contact-card">
       <div>
-        <strong>Need help or found a bug? · 需要协助或反馈问题？</strong>
-        <div style="font-size:13px;color:var(--muted);">Open an issue and share your Chrome version and steps to reproduce.</div>
+        <h3>需要帮助或反馈建议？</h3>
+        <p>欢迎附上您的 Chrome 版本与复现步骤，直接邮件联系或提交反馈。</p>
       </div>
-      <a class="btn" href="https://github.com/mark-qtech/sema-web/issues" target="_blank" rel="noreferrer">Open Support Issue</a>
+      <div class="contact-actions">
+        <a class="pill-btn" href="mailto:novays@163.com">邮件联系 novays@163.com</a>
+        <a class="pill-btn secondary" href="https://github.com/mark-qtech/sema-web/issues" target="_blank" rel="noreferrer">Issue Tracker</a>
+      </div>
     </div>
   </main>
+
+  <footer>
+    <span>Copyright © 2026 语点 Sema. usesema.com</span>
+    <span>
+      <a href="./index.html">首页</a>
+      <a href="./privacy.html">隐私政策</a>
+      <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer">Chrome 应用商店</a>
+    </span>
+  </footer>
 </body>
 </html>
