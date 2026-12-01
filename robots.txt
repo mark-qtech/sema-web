@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://usesema.com/sitemap.xml
