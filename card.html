@@ -1,0 +1,2084 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--SEMA_HEAD_META_START-->
+  <title>语境书摘 · 语点 Sema</title>
+  <meta name="description" content="来自语点 Sema 的语境词卡书摘：懂语境，更记得住。无需登录，一键收入本地词海。" />
+  <meta property="og:site_name" content="语点 Sema" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="语境书摘 · 语点 Sema" />
+  <meta property="og:description" content="来自语点 Sema 的语境词卡书摘：懂语境，更记得住。" />
+  <meta property="og:url" content="https://usesema.com/card" />
+  <meta property="og:image" content="https://usesema.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="语境书摘 · 语点 Sema" />
+  <meta name="twitter:description" content="来自语点 Sema 的语境词卡书摘：懂语境，更记得住。" />
+  <meta name="twitter:image" content="https://usesema.com/og-image.png" />
+  <link rel="canonical" href="https://usesema.com/card" />
+  <!--SEMA_HEAD_META_END-->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='16' y1='0' x2='112' y2='128' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%232297FF'/%3E%3Cstop offset='100%25' stop-color='%230A6CFF'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect x='2' y='2' width='124' height='124' rx='28'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='2' width='124' height='124' fill='url(%23g)'/%3E%3Cpath d='M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z' fill='%23FFFFFF'/%3E%3Cpath d='M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z' fill='%23BCE1FF'/%3E%3Cpath d='M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z' fill='%23E6F3FF'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!--SEMA_INJECTED_DATA-->
+  <style>
+    :root {
+      --page-bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f5f5f7;
+      --surface-hover: #ececf0;
+      --ink: #1d1d1f;
+      --secondary: #424245;
+      --muted: #6e6e73;
+      --caption: #86868b;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --green: #15803d;
+      --green-dot: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.11);
+      --line: rgba(0, 0, 0, 0.08);
+      --line-soft: rgba(0, 0, 0, 0.055);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Sticky 48px Apple Frosted Header (identical to usesema.com) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .nav {
+      max-width: 1024px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .brand svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 400;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 980px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    .ext-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 980px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .ext-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-dot);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Main Centered Reading Stage */
+    main.stage {
+      flex: 1;
+      width: 100%;
+      max-width: 604px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+      min-height: 24px;
+    }
+
+    .share-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .share-eyebrow strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .demo-editions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.045);
+      padding: 3px;
+      border-radius: 980px;
+    }
+
+    .edition-chip {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .edition-chip:hover {
+      color: var(--ink);
+    }
+
+    .edition-chip.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+    }
+
+    /* 4 Locked Paper Editions */
+    .share-card {
+      --card-bg: #ffffff;
+      --card-border: rgba(0, 0, 0, 0.075);
+      --card-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.10), 0 3px 10px rgba(0, 0, 0, 0.035);
+      --card-ink: #1d1d1f;
+      --card-ink-2: #3a3a3c;
+      --card-muted: #6e6e73;
+      --card-caption: #86868b;
+      --card-accent: #0071e3;
+      --card-hl-bg: rgba(0, 113, 227, 0.11);
+      --card-hl-ink: #0066cc;
+      --card-rule: rgba(60, 60, 67, 0.095);
+      --card-pill-bg: rgba(118, 118, 128, 0.10);
+      --card-pill-hover: rgba(118, 118, 128, 0.16);
+      --card-seal-bg: rgba(0, 113, 227, 0.08);
+      --card-seal-border: rgba(0, 113, 227, 0.50);
+
+      background: var(--card-bg);
+      color: var(--card-ink);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      padding: 30px 32px 26px;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .share-card[data-paper="sage"] {
+      --card-bg: #f2f5f2;
+      --card-border: rgba(31, 111, 84, 0.13);
+      --card-shadow: 0 24px 56px -18px rgba(24, 52, 40, 0.11), 0 3px 10px rgba(24, 52, 40, 0.04);
+      --card-ink: #1a2421;
+      --card-ink-2: #34423d;
+      --card-muted: #5a6b64;
+      --card-caption: #74857e;
+      --card-accent: #1f6f54;
+      --card-hl-bg: rgba(31, 111, 84, 0.13);
+      --card-hl-ink: #165b43;
+      --card-rule: rgba(31, 111, 84, 0.12);
+      --card-pill-bg: rgba(31, 111, 84, 0.09);
+      --card-pill-hover: rgba(31, 111, 84, 0.15);
+      --card-seal-bg: rgba(31, 111, 84, 0.08);
+      --card-seal-border: rgba(31, 111, 84, 0.50);
+    }
+
+    .share-card[data-paper="editorial"] {
+      --card-bg: #faf7f0;
+      --card-border: rgba(120, 88, 52, 0.14);
+      --card-shadow: 0 24px 56px -18px rgba(68, 48, 22, 0.11), 0 3px 10px rgba(68, 48, 22, 0.04);
+      --card-ink: #231f1b;
+      --card-ink-2: #3f3832;
+      --card-muted: #6b6156;
+      --card-caption: #8a7f72;
+      --card-accent: #9a3412;
+      --card-hl-bg: rgba(154, 52, 18, 0.11);
+      --card-hl-ink: #9a3412;
+      --card-rule: rgba(60, 48, 34, 0.12);
+      --card-pill-bg: rgba(120, 96, 68, 0.10);
+      --card-pill-hover: rgba(120, 96, 68, 0.16);
+      --card-seal-bg: rgba(154, 52, 18, 0.08);
+      --card-seal-border: rgba(154, 52, 18, 0.52);
+    }
+
+    .share-card[data-paper="graphite"] {
+      --card-bg: #1c1c1e;
+      --card-border: rgba(255, 255, 255, 0.10);
+      --card-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(0, 0, 0, 0.18);
+      --card-ink: #f5f5f7;
+      --card-ink-2: #d1d1d6;
+      --card-muted: #98989f;
+      --card-caption: #7c7c84;
+      --card-accent: #64d2ff;
+      --card-hl-bg: rgba(100, 210, 255, 0.18);
+      --card-hl-ink: #82dcff;
+      --card-rule: rgba(255, 255, 255, 0.11);
+      --card-pill-bg: rgba(255, 255, 255, 0.11);
+      --card-pill-hover: rgba(255, 255, 255, 0.18);
+      --card-seal-bg: rgba(100, 210, 255, 0.12);
+      --card-seal-border: rgba(100, 210, 255, 0.52);
+    }
+
+    /* Card Top Meta / Editorial Double Masthead */
+    .card-masthead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--card-caption);
+      letter-spacing: -0.005em;
+    }
+
+    .card-meta-left {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .card-meta-right {
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .share-card[data-paper="editorial"] .card-masthead {
+      border-top: 2px solid #231f1b;
+      border-bottom: 1px solid rgba(35, 31, 27, 0.18);
+      padding: 8px 0 7px;
+      margin-bottom: 20px;
+      color: var(--card-muted);
+    }
+
+    .share-card[data-paper="editorial"] .card-meta-left {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--card-ink-2);
+    }
+
+    .share-card[data-paper="editorial"] .card-meta-right {
+      font-size: 11.5px;
+      color: var(--card-muted);
+    }
+
+    /* Context Quote */
+    .quote-block {
+      margin-bottom: 22px;
+    }
+
+    .quote-text {
+      font-family: "Iowan Old Style", "New York", Charter, Palatino, Georgia, "Songti SC", serif;
+      font-size: 20px;
+      line-height: 1.62;
+      color: var(--card-ink);
+      letter-spacing: -0.006em;
+      word-break: break-word;
+    }
+
+    .quote-hl {
+      background: var(--card-hl-bg);
+      color: var(--card-hl-ink);
+      padding: 1px 6px 2px;
+      border-radius: 6px;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .quote-editorial-src {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--card-caption);
+      letter-spacing: 0.01em;
+    }
+
+    .card-rule {
+      height: 1px;
+      background: var(--card-rule);
+      border: 0;
+      margin: 0 0 20px;
+    }
+
+    /* Word / Phrase Section */
+    .term-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .term-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .term-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+    }
+
+    .term-word {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.026em;
+      color: var(--card-ink);
+      word-break: break-word;
+    }
+
+    .term-word.is-phrase {
+      font-size: 23px;
+      letter-spacing: -0.02em;
+    }
+
+    .term-ipa {
+      font-size: 13.5px;
+      color: var(--card-caption);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .term-pos {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--card-muted);
+      background: var(--card-pill-bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      line-height: 1.35;
+      vertical-align: middle;
+    }
+
+    .speak-btn {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card-pill-bg);
+      color: var(--card-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .speak-btn:hover {
+      background: var(--card-pill-hover);
+      color: var(--card-accent);
+    }
+
+    .speak-btn:active {
+      transform: scale(0.94);
+    }
+
+    .speak-btn.speaking {
+      background: var(--card-hl-bg);
+      color: var(--card-accent);
+    }
+
+    .meaning-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .ctx-kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--card-accent);
+      margin-bottom: 3px;
+    }
+
+    .ctx-body {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--card-ink-2);
+    }
+
+    .gloss-line {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--card-muted);
+    }
+
+    .gloss-line.as-primary {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--card-ink);
+    }
+
+    .mnemonic-line {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--card-caption);
+    }
+
+    .mnemonic-tag {
+      font-weight: 600;
+      color: var(--card-muted);
+      margin-right: 6px;
+    }
+
+    /* Card Footer Colophon */
+    .card-colophon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--card-rule);
+    }
+
+    .colophon-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .ex-libris-seal {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--card-accent);
+    }
+
+    .ex-libris-seal svg {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .sema-mark-small {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      display: block;
+    }
+
+    .colophon-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .colophon-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .colophon-sub {
+      font-size: 11.5px;
+      color: var(--card-caption);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--card-muted);
+      padding: 5px 10px;
+      border-radius: 980px;
+      background: var(--card-pill-bg);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .source-link:hover {
+      background: var(--card-pill-hover);
+      color: var(--card-accent);
+    }
+
+    /* Zero-Login 3-State Action Dock */
+    .action-dock {
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 20px;
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.065), 0 1px 4px rgba(0, 0, 0, 0.03);
+      padding: 20px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dock-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.012em;
+    }
+
+    .dock-brand svg {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      display: block;
+    }
+
+    .dock-caption-badge {
+      font-size: 11.5px;
+      color: var(--caption);
+      font-weight: 500;
+    }
+
+    .dock-desc {
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--muted);
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 11px 22px;
+      border-radius: 980px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .btn-primary.is-collected {
+      background: var(--green-soft);
+      color: var(--green);
+      cursor: default;
+    }
+
+    .btn-primary.is-collected:hover {
+      background: var(--green-soft);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      padding: 10px 18px;
+      border-radius: 980px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      color: var(--accent);
+    }
+
+    .dock-feedback {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--green);
+      background: rgba(22, 163, 74, 0.07);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .dock-feedback.is-error {
+      color: #b91c1c;
+      background: rgba(220, 38, 38, 0.07);
+    }
+
+    .dock-feedback a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .dock-feedback a:hover {
+      text-decoration: underline;
+    }
+
+    /* Invalid Hash Notice */
+    .error-card {
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.08);
+    }
+
+    .error-card h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .error-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .error-actions {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Minimalist Footer */
+    footer.site-footer {
+      max-width: 1024px;
+      width: 100%;
+      margin: auto auto 0;
+      padding: 18px 24px 32px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--caption);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer.site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+
+    footer.site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 640px) {
+      .nav {
+        padding: 0 16px;
+      }
+
+      .nav-link.hide-xs,
+      .nav-cta.hide-xs {
+        display: none;
+      }
+
+      main.stage {
+        padding: 20px 14px 36px;
+        gap: 14px;
+      }
+
+      .stage-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .demo-editions {
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .share-card {
+        width: 100%;
+        padding: 22px 18px 20px;
+        border-radius: 20px;
+      }
+
+      .action-dock {
+        width: 100%;
+      }
+
+      .quote-text {
+        font-size: 18px;
+        line-height: 1.58;
+      }
+
+      .term-word {
+        font-size: 24px;
+      }
+
+      .term-word.is-phrase {
+        font-size: 20px;
+      }
+
+      .card-colophon {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .action-dock {
+        padding: 18px 18px 20px;
+        border-radius: 18px;
+      }
+
+      .dock-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .dock-actions .btn-primary,
+      .dock-actions .btn-secondary {
+        width: 100%;
+      }
+
+      footer.site-footer {
+        padding: 16px 16px 28px;
+      }
+
+      footer.site-footer a {
+        margin-left: 0;
+        margin-right: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="https://usesema.com/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sema-nav-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2297FF" />
+              <stop offset="100%" stop-color="#0A6CFF" />
+            </linearGradient>
+            <clipPath id="sema-nav-clip"><rect x="2" y="2" width="124" height="124" rx="28" /></clipPath>
+          </defs>
+          <g clip-path="url(#sema-nav-clip)">
+            <rect x="2" y="2" width="124" height="124" fill="url(#sema-nav-ocean)" />
+            <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+            <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+            <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+          </g>
+        </svg>
+        <span>语点 Sema</span>
+      </a>
+      <div class="nav-right">
+        <span id="nav-ext-pill" class="ext-pill hidden">已连接本地扩展</span>
+        <a id="nav-home-link" class="nav-link hide-xs" href="https://usesema.com/">了解语点</a>
+        <a id="nav-install-cta" class="nav-cta hide-xs" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noopener noreferrer">添加至 Chrome</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="stage" id="card-stage">
+    <div class="stage-header" id="stage-header">
+      <div class="share-eyebrow" id="share-eyebrow">语点 · 语境书摘</div>
+      <div class="demo-editions hidden" id="demo-editions" role="tablist" aria-label="纸韵预览">
+        <button type="button" class="edition-chip active" data-edition="studio">Studio</button>
+        <button type="button" class="edition-chip" data-edition="sage">Sage</button>
+        <button type="button" class="edition-chip" data-edition="editorial">Editorial</button>
+        <button type="button" class="edition-chip" data-edition="graphite">Graphite</button>
+      </div>
+    </div>
+
+    <article class="share-card" id="share-card" data-paper="studio" aria-live="polite">
+      <header class="card-masthead" id="card-masthead">
+        <span class="card-meta-left" id="card-meta-left">语点书摘</span>
+        <span class="card-meta-right" id="card-meta-right">NO. 042 · 深夜拾词</span>
+      </header>
+
+      <section class="quote-block hidden" id="quote-block">
+        <p class="quote-text" id="quote-text"></p>
+        <div class="quote-editorial-src hidden" id="quote-editorial-src"></div>
+      </section>
+
+      <hr class="card-rule hidden" id="quote-rule" />
+
+      <section class="term-section">
+        <div class="term-head">
+          <div class="term-title-wrap">
+            <div class="term-line">
+              <h1 class="term-word" id="term-word">ephemeral</h1>
+              <span class="term-ipa hidden" id="term-ipa"></span>
+              <span class="term-pos hidden" id="term-pos"></span>
+            </div>
+          </div>
+          <button type="button" class="speak-btn" id="speak-btn" title="朗读英文发音" aria-label="朗读英文发音">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 7.5H6.8L11.2 4V16L6.8 12.5H3.5C2.95 12.5 2.5 12.05 2.5 11.5V8.5C2.5 7.95 2.95 7.5 3.5 7.5Z" />
+              <path d="M14.2 7.2C15.1 8.1 15.6 9 15.6 10C15.6 11 15.1 11.9 14.2 12.8" />
+              <path d="M16.4 5C17.8 6.4 18.5 8.1 18.5 10C18.5 11.9 17.8 13.6 16.4 15" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="meaning-stack">
+          <div id="ctx-block" class="hidden">
+            <div class="ctx-kicker">当前语境</div>
+            <p class="ctx-body" id="ctx-body"></p>
+          </div>
+          <p class="gloss-line hidden" id="gloss-line"></p>
+          <p class="mnemonic-line hidden" id="mnemonic-line">
+            <span class="mnemonic-tag">记忆钩子</span><span id="mnemonic-text"></span>
+          </p>
+        </div>
+      </section>
+
+      <footer class="card-colophon">
+        <div class="colophon-left">
+          <div id="colophon-badge"></div>
+          <div class="colophon-text">
+            <span class="colophon-title" id="colophon-title">语点 · Sema</span>
+            <span class="colophon-sub" id="colophon-sub">懂语境，更记得住 · usesema.com</span>
+          </div>
+        </div>
+        <a id="card-source-link" class="source-link hidden" href="#" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+      </footer>
+    </article>
+
+    <section class="action-dock" id="action-dock" aria-label="收词操作">
+      <div class="dock-top">
+        <div class="dock-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sema-dock-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2297FF" />
+                <stop offset="100%" stop-color="#0A6CFF" />
+              </linearGradient>
+              <clipPath id="sema-dock-clip"><rect x="2" y="2" width="124" height="124" rx="28" /></clipPath>
+            </defs>
+            <g clip-path="url(#sema-dock-clip)">
+              <rect x="2" y="2" width="124" height="124" fill="url(#sema-dock-ocean)" />
+              <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+              <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+              <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+            </g>
+          </svg>
+          <span>语点 · Sema</span>
+        </div>
+        <span id="dock-ext-pill" class="ext-pill hidden">已连接本地扩展</span>
+        <span id="dock-local-caption" class="dock-caption-badge">免登录 · 纯本地词海</span>
+      </div>
+      <p class="dock-desc" id="dock-desc"></p>
+      <div class="dock-actions" id="dock-actions"></div>
+      <div class="dock-feedback hidden" id="dock-feedback" role="status"></div>
+    </section>
+
+    <section class="error-card hidden" id="error-card">
+      <h1>无法解析这张语境书摘</h1>
+      <p>分享链接可能被截断或格式已损坏，你可以先查看示范词卡或返回语点官网。</p>
+      <div class="error-actions">
+        <button type="button" class="btn-primary" id="view-demo-btn">查看示范词卡</button>
+        <a class="btn-secondary" href="https://usesema.com/">返回语点官网</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>语点 · Sema — 读外文，心流不断。纯本地词海，无需账号。</span>
+    <span>
+      <a href="https://usesema.com/">官网</a>
+      <a href="https://usesema.com/support.html">使用帮助</a>
+      <a href="https://usesema.com/privacy.html">隐私政策</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PENDING_STORAGE_KEY = 'sema_pending_shared_card_v1';
+      var CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl';
+      var WEBSITE_DOWNLOAD_URL = 'https://usesema.com/#download';
+
+      var DEMO_CARD = {
+        v: 1,
+        kind: 'word',
+        term: 'ephemeral',
+        ipa: '/ɪˈfem.ɚ.əl/',
+        pos: 'adj.',
+        gloss: '短暂的；瞬息即逝的；朝生暮死的',
+        ctx: '在句中指用完即隐、绝不打断阅读心流的瞬态界面，而非贬义的“寿命短暂”。',
+        mn: 'ep-（在）+ hemera（一天）→ 只停留一天的事物',
+        quote: 'Calm software relies on ephemeral context cards that appear the instant curiosity strikes—and vanish without a trace.',
+        srcTitle: 'Paul Graham · How to Do Great Work',
+        srcUrl: 'https://paulgraham.com/greatwork.html',
+        paper: 'studio',
+        author: 'Mark',
+        cardNo: 42,
+        moment: '深夜拾词'
+      };
+
+      var state = {
+        payload: null,
+        isDemo: false,
+        extensionInstalled: false,
+        collectState: 'idle', // idle | saving | collected
+        collectedId: '',
+        pendingSaved: false,
+        feedbackText: '',
+        feedbackIsError: false,
+        feedbackShowSiteLink: false,
+        copiedShortLink: false,
+        shareMeta: (window.__SEMA_SHARE_META__ && typeof window.__SEMA_SHARE_META__ === 'object')
+          ? window.__SEMA_SHARE_META__
+          : null
+      };
+
+      var collectTimer = null;
+      var copyResetTimer = null;
+      var lastHandledEventKey = '';
+
+      function clampText(val, maxLen) {
+        if (typeof val !== 'string') return '';
+        var clean = val.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (clean.length <= maxLen) return clean;
+        return clean.slice(0, Math.max(1, maxLen - 1)).trim() + '…';
+      }
+
+      function normalizePaper(raw) {
+        if (raw === 'studio' || raw === 'sage' || raw === 'editorial' || raw === 'graphite') {
+          return raw;
+        }
+        if (raw === 'ivory') return 'editorial';
+        return 'studio';
+      }
+
+      function isDisallowedHost(hostname) {
+        var host = String(hostname || '').toLowerCase().replace(/^\[|\]$/g, '');
+        if (
+          !host ||
+          host === 'localhost' ||
+          host.endsWith('.localhost') ||
+          host.endsWith('.local') ||
+          host.endsWith('.internal') ||
+          host === '0.0.0.0' ||
+          host === '::1' ||
+          host === '::'
+        ) {
+          return true;
+        }
+        var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+        if (m) {
+          var a = Number(m[1]);
+          var b = Number(m[2]);
+          if (a === 127 || a === 10 || a === 0) return true;
+          if (a === 169 && b === 254) return true;
+          if (a === 192 && b === 168) return true;
+          if (a === 172 && b >= 16 && b <= 31) return true;
+        }
+        return false;
+      }
+
+      function sanitizeHttpUrl(raw) {
+        if (typeof raw !== 'string') return '';
+        var trimmed = raw.trim();
+        if (!trimmed || trimmed.length > 420) return '';
+        try {
+          var parsed = new URL(trimmed);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+          if (isDisallowedHost(parsed.hostname)) return '';
+          return parsed.toString().slice(0, 400);
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function normalizePayload(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+        var term = clampText(raw.term, 80);
+        if (!term) return null;
+
+        var kind = raw.kind === 'phrase' || (raw.kind !== 'word' && term.indexOf(' ') !== -1)
+          ? 'phrase'
+          : 'word';
+        var author = clampText(raw.author, 24);
+        var moment = clampText(raw.moment, 24);
+        var cardNo;
+        if (typeof raw.cardNo === 'number' && Number.isFinite(raw.cardNo) && raw.cardNo >= 1) {
+          cardNo = Math.min(99999, Math.floor(raw.cardNo));
+        }
+
+        var out = {
+          v: 1,
+          kind: kind,
+          term: term,
+          ipa: clampText(raw.ipa, 64),
+          pos: clampText(raw.pos, 20),
+          gloss: clampText(raw.gloss, 120),
+          ctx: clampText(raw.ctx, 220),
+          mn: clampText(raw.mn, 180),
+          quote: clampText(raw.quote, 360),
+          srcTitle: clampText(raw.srcTitle, 100),
+          srcUrl: sanitizeHttpUrl(raw.srcUrl),
+          paper: normalizePaper(raw.paper)
+        };
+        if (author) out.author = author;
+        if (cardNo) out.cardNo = cardNo;
+        if (moment) out.moment = moment;
+        return out;
+      }
+
+      function formatSerialNo(cardNo) {
+        var n = typeof cardNo === 'number' && Number.isFinite(cardNo) && cardNo > 0
+          ? Math.floor(cardNo)
+          : 1;
+        return 'NO. ' + String(n).padStart(3, '0');
+      }
+
+      function formatMonthDay(epochMs) {
+        var d = typeof epochMs === 'number' && Number.isFinite(epochMs) && epochMs > 0
+          ? new Date(epochMs)
+          : new Date();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return m + '.' + day;
+      }
+
+      function hashString(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return Math.abs(h);
+      }
+
+      function base64UrlToBytes(b64url) {
+        var normalized = b64url.replace(/-/g, '+').replace(/_/g, '/');
+        while (normalized.length % 4 !== 0) normalized += '=';
+        var binary = atob(normalized);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function decompressDeflateRaw(bytes) {
+        if (typeof DecompressionStream === 'undefined') return null;
+        try {
+          var ds = new DecompressionStream('deflate-raw');
+          var stream = new Blob([bytes]).stream().pipeThrough(ds);
+          var buf = await new Response(stream).arrayBuffer();
+          return new Uint8Array(buf);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function decodeHashPayload(rawHash) {
+        var token = String(rawHash || '').replace(/^#/, '').trim();
+        if (!token || token.length > 4096) return null;
+        try {
+          var utf8Bytes = null;
+          if (token.indexOf('z.') === 0) {
+            utf8Bytes = await decompressDeflateRaw(base64UrlToBytes(token.slice(2)));
+          } else if (token.indexOf('u.') === 0) {
+            utf8Bytes = base64UrlToBytes(token.slice(2));
+          } else {
+            return null;
+          }
+          if (!utf8Bytes || utf8Bytes.length > 8192) return null;
+          var parsed = JSON.parse(new TextDecoder().decode(utf8Bytes));
+          if (!parsed || typeof parsed !== 'object') return null;
+          if (typeof parsed.w === 'string') {
+            return normalizePayload({
+              v: 1,
+              kind: parsed.d,
+              term: parsed.w,
+              ipa: parsed.p || '',
+              pos: parsed.o || '',
+              gloss: parsed.g || '',
+              ctx: parsed.c || '',
+              mn: parsed.m || '',
+              quote: parsed.q || '',
+              srcTitle: parsed.t || '',
+              srcUrl: parsed.u || '',
+              paper: parsed.k || 'studio',
+              author: parsed.a || '',
+              cardNo: parsed.n,
+              moment: parsed.r || ''
+            });
+          }
+          return normalizePayload(parsed);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function renderHighlightedQuote(el, quote, term) {
+        el.textContent = '';
+        var cleanQuote = quote.replace(/^[“"']+|[”"']+$/g, '').trim();
+        var displayText = '“' + cleanQuote + '”';
+        if (!term) {
+          el.textContent = displayText;
+          return;
+        }
+        var escaped = escapeRegExp(term.trim());
+        var hasWordBoundary = /^[A-Za-z0-9]/.test(term) && /[A-Za-z0-9]$/.test(term);
+        var pattern = hasWordBoundary ? '\\b' + escaped + '\\b' : escaped;
+        var re;
+        try {
+          re = new RegExp(pattern, 'gi');
+        } catch (e) {
+          el.textContent = displayText;
+          return;
+        }
+
+        var lastIndex = 0;
+        var match;
+        var matchedAny = false;
+        while ((match = re.exec(displayText)) !== null) {
+          matchedAny = true;
+          if (match.index > lastIndex) {
+            el.appendChild(document.createTextNode(displayText.slice(lastIndex, match.index)));
+          }
+          var mark = document.createElement('mark');
+          mark.className = 'quote-hl';
+          mark.textContent = match[0];
+          el.appendChild(mark);
+          lastIndex = match.index + match[0].length;
+          if (match[0].length === 0) break;
+        }
+        if (!matchedAny) {
+          el.textContent = displayText;
+          return;
+        }
+        if (lastIndex < displayText.length) {
+          el.appendChild(document.createTextNode(displayText.slice(lastIndex)));
+        }
+      }
+
+      function createSvgEl(tag, attrs) {
+        var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        if (attrs) {
+          var keys = Object.keys(attrs);
+          for (var i = 0; i < keys.length; i++) {
+            node.setAttribute(keys[i], String(attrs[keys[i]]));
+          }
+        }
+        return node;
+      }
+
+      function buildExLibrisSealElement(author) {
+        var wrap = document.createElement('span');
+        wrap.className = 'ex-libris-seal';
+        wrap.setAttribute('aria-hidden', 'true');
+
+        var chars = Array.from(author.trim());
+        var glyph = chars.length > 0 ? chars[0] : 'S';
+        if (/^[a-z]$/.test(glyph)) glyph = glyph.toUpperCase();
+        var variant = hashString(author.trim()) % 3;
+
+        var svg = createSvgEl('svg', { viewBox: '0 0 32 32', fill: 'none' });
+        if (variant === 0) {
+          svg.appendChild(createSvgEl('rect', {
+            x: '1.5', y: '1.5', width: '29', height: '29', rx: '7.5',
+            fill: 'var(--card-seal-bg)', stroke: 'var(--card-seal-border)', 'stroke-width': '1.4'
+          }));
+          svg.appendChild(createSvgEl('rect', {
+            x: '4.2', y: '4.2', width: '23.6', height: '23.6', rx: '5.2',
+            stroke: 'var(--card-seal-border)', 'stroke-width': '0.65', 'stroke-opacity': '0.55'
+          }));
+        } else if (variant === 1) {
+          svg.appendChild(createSvgEl('rect', {
+            x: '1.5', y: '1.5', width: '29', height: '29', rx: '6',
+            fill: 'var(--card-seal-bg)', stroke: 'var(--card-seal-border)', 'stroke-width': '1.4'
+          }));
+          svg.appendChild(createSvgEl('path', {
+            d: 'M7 4.5H25M7 27.5H25',
+            stroke: 'var(--card-seal-border)', 'stroke-width': '0.85', 'stroke-linecap': 'round', 'stroke-opacity': '0.6'
+          }));
+        } else {
+          svg.appendChild(createSvgEl('path', {
+            d: 'M7.5 1.8H24.5L30.2 7.5V24.5L24.5 30.2H7.5L1.8 24.5V7.5L7.5 1.8Z',
+            fill: 'var(--card-seal-bg)', stroke: 'var(--card-seal-border)', 'stroke-width': '1.4'
+          }));
+        }
+
+        var text = createSvgEl('text', {
+          x: '16',
+          y: '16.5',
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: 'currentColor',
+          'font-family': '"Iowan Old Style", "New York", Georgia, "Songti SC", serif',
+          'font-weight': '700',
+          'font-size': /[\u4e00-\u9fff]/.test(glyph) ? '14' : '15'
+        });
+        text.textContent = glyph;
+        svg.appendChild(text);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function buildSemaLogoElement() {
+        var svg = createSvgEl('svg', {
+          class: 'sema-mark-small',
+          viewBox: '0 0 128 128',
+          fill: 'none',
+          'aria-hidden': 'true'
+        });
+        var defs = createSvgEl('defs');
+        var grad = createSvgEl('linearGradient', {
+          id: 'sema-card-ocean', x1: '16', y1: '0', x2: '112', y2: '128', gradientUnits: 'userSpaceOnUse'
+        });
+        grad.appendChild(createSvgEl('stop', { offset: '0%', 'stop-color': '#2297FF' }));
+        grad.appendChild(createSvgEl('stop', { offset: '100%', 'stop-color': '#0A6CFF' }));
+        var clip = createSvgEl('clipPath', { id: 'sema-card-clip' });
+        clip.appendChild(createSvgEl('rect', { x: '2', y: '2', width: '124', height: '124', rx: '28' }));
+        defs.appendChild(grad);
+        defs.appendChild(clip);
+        svg.appendChild(defs);
+
+        var g = createSvgEl('g', { 'clip-path': 'url(#sema-card-clip)' });
+        g.appendChild(createSvgEl('rect', { x: '2', y: '2', width: '124', height: '124', fill: 'url(#sema-card-ocean)' }));
+        g.appendChild(createSvgEl('path', {
+          d: 'M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z',
+          fill: '#FFFFFF'
+        }));
+        g.appendChild(createSvgEl('path', {
+          d: 'M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z',
+          fill: '#BCE1FF'
+        }));
+        g.appendChild(createSvgEl('path', {
+          d: 'M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z',
+          fill: '#E6F3FF'
+        }));
+        svg.appendChild(g);
+        return svg;
+      }
+
+      function isMobileContext() {
+        var ua = navigator.userAgent || '';
+        var mobileUa = /Android|iPhone|iPad|iPod|Mobile|MicroMessenger|WeChat/i.test(ua);
+        var narrow = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+        return mobileUa || narrow;
+      }
+
+      function isMobileUaOnly() {
+        var ua = navigator.userAgent || '';
+        return /Android|iPhone|iPad|iPod|Mobile|MicroMessenger|WeChat/i.test(ua);
+      }
+
+      function fallbackCopyText(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.pointerEvents = 'none';
+        document.body.appendChild(textarea);
+        textarea.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {
+            return fallbackCopyText(text);
+          }
+        }
+        return fallbackCopyText(text);
+      }
+
+      function speakTerm(term, btn) {
+        if (!term || typeof window.speechSynthesis === 'undefined') return;
+        try {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(term);
+          utter.lang = 'en-US';
+          utter.rate = 0.94;
+          var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          var preferred = null;
+          for (var i = 0; i < voices.length; i++) {
+            var v = voices[i];
+            if (v.lang && /^en[-_](US|GB)/i.test(v.lang)) {
+              preferred = v;
+              if (/Samantha|Alex|Daniel|Google US English/i.test(v.name || '')) break;
+            }
+          }
+          if (preferred) utter.voice = preferred;
+          btn.classList.add('speaking');
+          var clear = function () { btn.classList.remove('speaking'); };
+          utter.onend = clear;
+          utter.onerror = clear;
+          window.speechSynthesis.speak(utter);
+          setTimeout(clear, 4500);
+        } catch (e) {
+          btn.classList.remove('speaking');
+        }
+      }
+
+      function renderCard(payload) {
+        var cardEl = document.getElementById('share-card');
+        var errorCardEl = document.getElementById('error-card');
+        var dockEl = document.getElementById('action-dock');
+        var headerEl = document.getElementById('stage-header');
+
+        cardEl.classList.remove('hidden');
+        dockEl.classList.remove('hidden');
+        headerEl.classList.remove('hidden');
+        errorCardEl.classList.add('hidden');
+
+        var paper = normalizePaper(payload.paper);
+        cardEl.setAttribute('data-paper', paper);
+
+        // Update page title dynamically when decoded from hash
+        if (!window.__SEMA_SHARED_CARD__) {
+          document.title = payload.term + ' · 语点 Sema 语境书摘';
+        }
+
+        // Eyebrow
+        var eyebrowEl = document.getElementById('share-eyebrow');
+        eyebrowEl.textContent = '';
+        if (payload.author) {
+          eyebrowEl.appendChild(document.createTextNode('来自 '));
+          var strong = document.createElement('strong');
+          strong.textContent = payload.author;
+          eyebrowEl.appendChild(strong);
+          eyebrowEl.appendChild(document.createTextNode(' 分享的语境拾词'));
+        } else {
+          eyebrowEl.textContent = state.isDemo ? '语点 · 语境书摘示范' : '语点 · 语境书摘';
+        }
+
+        // Demo edition switcher
+        var demoEditionsEl = document.getElementById('demo-editions');
+        if (state.isDemo) {
+          demoEditionsEl.classList.remove('hidden');
+          var chips = demoEditionsEl.querySelectorAll('.edition-chip');
+          for (var c = 0; c < chips.length; c++) {
+            chips[c].classList.toggle('active', chips[c].getAttribute('data-edition') === paper);
+          }
+        } else {
+          demoEditionsEl.classList.add('hidden');
+        }
+
+        // Masthead
+        var metaLeftEl = document.getElementById('card-meta-left');
+        var metaRightEl = document.getElementById('card-meta-right');
+        var serialStr = payload.cardNo ? formatSerialNo(payload.cardNo) : '';
+        var momentStr = payload.moment || '';
+        var sourceLabel = payload.srcTitle;
+        if (!sourceLabel && payload.srcUrl) {
+          try {
+            sourceLabel = new URL(payload.srcUrl).hostname.replace(/^www\./, '');
+          } catch (e) {
+            sourceLabel = '';
+          }
+        }
+
+        if (paper === 'editorial') {
+          metaLeftEl.textContent = serialStr ? ('EX LIBRIS · ' + serialStr) : 'EX LIBRIS · SEMA';
+          metaRightEl.textContent = momentStr || '语点书摘';
+        } else {
+          metaLeftEl.textContent = sourceLabel || '语点书摘';
+          if (serialStr && momentStr) {
+            metaRightEl.textContent = serialStr + ' · ' + momentStr;
+          } else if (serialStr) {
+            metaRightEl.textContent = serialStr;
+          } else if (momentStr) {
+            metaRightEl.textContent = momentStr;
+          } else {
+            metaRightEl.textContent = '语点书摘';
+          }
+        }
+
+        // Quote block
+        var quoteBlockEl = document.getElementById('quote-block');
+        var quoteTextEl = document.getElementById('quote-text');
+        var quoteEditorialSrcEl = document.getElementById('quote-editorial-src');
+        var quoteRuleEl = document.getElementById('quote-rule');
+
+        if (payload.quote) {
+          quoteBlockEl.classList.remove('hidden');
+          quoteRuleEl.classList.remove('hidden');
+          renderHighlightedQuote(quoteTextEl, payload.quote, payload.term);
+          if (paper === 'editorial' && sourceLabel) {
+            quoteEditorialSrcEl.textContent = '— ' + sourceLabel;
+            quoteEditorialSrcEl.classList.remove('hidden');
+          } else {
+            quoteEditorialSrcEl.classList.add('hidden');
+          }
+        } else {
+          quoteBlockEl.classList.add('hidden');
+          quoteRuleEl.classList.add('hidden');
+        }
+
+        // Term headline
+        var termWordEl = document.getElementById('term-word');
+        termWordEl.textContent = payload.term;
+        termWordEl.classList.toggle('is-phrase', payload.kind === 'phrase' || payload.term.length > 20);
+
+        var ipaEl = document.getElementById('term-ipa');
+        if (payload.ipa) {
+          ipaEl.textContent = payload.ipa;
+          ipaEl.classList.remove('hidden');
+        } else {
+          ipaEl.classList.add('hidden');
+        }
+
+        var posEl = document.getElementById('term-pos');
+        var posLabel = payload.pos || (payload.kind === 'phrase' ? 'phrase' : '');
+        if (posLabel) {
+          posEl.textContent = posLabel;
+          posEl.classList.remove('hidden');
+        } else {
+          posEl.classList.add('hidden');
+        }
+
+        function setInlineBoldText(el, rawText) {
+          el.textContent = '';
+          var str = String(rawText || '');
+          var re = /\*\*([^*\n]+)\*\*/g;
+          var last = 0;
+          var m;
+          while ((m = re.exec(str)) !== null) {
+            if (m.index > last) {
+              el.appendChild(document.createTextNode(str.slice(last, m.index)));
+            }
+            var strong = document.createElement('strong');
+            strong.textContent = m[1];
+            el.appendChild(strong);
+            last = re.lastIndex;
+          }
+          if (last < str.length) {
+            el.appendChild(document.createTextNode(str.slice(last)));
+          }
+        }
+
+        // Meanings
+        var ctxBlockEl = document.getElementById('ctx-block');
+        var ctxBodyEl = document.getElementById('ctx-body');
+        if (payload.ctx) {
+          setInlineBoldText(ctxBodyEl, payload.ctx);
+          ctxBlockEl.classList.remove('hidden');
+        } else {
+          ctxBlockEl.classList.add('hidden');
+        }
+
+        var glossEl = document.getElementById('gloss-line');
+        if (payload.gloss && payload.gloss !== payload.ctx) {
+          setInlineBoldText(glossEl, payload.ctx ? ('本意：' + payload.gloss) : payload.gloss);
+          glossEl.classList.toggle('as-primary', !payload.ctx);
+          glossEl.classList.remove('hidden');
+        } else {
+          glossEl.classList.add('hidden');
+        }
+
+        var mnLineEl = document.getElementById('mnemonic-line');
+        var mnTextEl = document.getElementById('mnemonic-text');
+        if (payload.mn) {
+          setInlineBoldText(mnTextEl, payload.mn);
+          mnLineEl.classList.remove('hidden');
+        } else {
+          mnLineEl.classList.add('hidden');
+        }
+
+        // Colophon
+        var badgeContainer = document.getElementById('colophon-badge');
+        var colophonTitle = document.getElementById('colophon-title');
+        var colophonSub = document.getElementById('colophon-sub');
+        badgeContainer.textContent = '';
+
+        var shortId = state.shareMeta && typeof state.shareMeta.id === 'string' ? state.shareMeta.id : '';
+        var createdAt = state.shareMeta && typeof state.shareMeta.createdAt === 'number'
+          ? state.shareMeta.createdAt
+          : Date.now();
+
+        if (payload.author) {
+          badgeContainer.appendChild(buildExLibrisSealElement(payload.author));
+          if (paper === 'editorial') {
+            colophonTitle.textContent = payload.author + ' · 语点书摘';
+            colophonSub.textContent = shortId ? ('usesema.com/c/' + shortId) : '语点 · usesema.com';
+          } else {
+            colophonTitle.textContent = payload.author + ' 拾于 ' + formatMonthDay(createdAt);
+            colophonSub.textContent = shortId ? ('语点 · usesema.com/c/' + shortId) : '语点 · usesema.com';
+          }
+        } else {
+          badgeContainer.appendChild(buildSemaLogoElement());
+          colophonTitle.textContent = '语点 · Sema';
+          colophonSub.textContent = shortId
+            ? ('懂语境，更记得住 · usesema.com/c/' + shortId)
+            : '懂语境，更记得住 · usesema.com';
+        }
+
+        var sourceLinkEl = document.getElementById('card-source-link');
+        if (payload.srcUrl) {
+          sourceLinkEl.href = payload.srcUrl;
+          sourceLinkEl.classList.remove('hidden');
+        } else {
+          sourceLinkEl.removeAttribute('href');
+          sourceLinkEl.classList.add('hidden');
+        }
+
+        renderActionDock();
+      }
+
+      function renderActionDock() {
+        var payload = state.payload;
+        if (!payload) return;
+
+        var navExtPill = document.getElementById('nav-ext-pill');
+        var navHomeLink = document.getElementById('nav-home-link');
+        var navInstallCta = document.getElementById('nav-install-cta');
+        var dockExtPill = document.getElementById('dock-ext-pill');
+        var dockLocalCaption = document.getElementById('dock-local-caption');
+        var dockDesc = document.getElementById('dock-desc');
+        var dockActions = document.getElementById('dock-actions');
+        var dockFeedback = document.getElementById('dock-feedback');
+
+        var installed = state.extensionInstalled && !isMobileUaOnly();
+        var mobileMode = !installed && isMobileContext();
+
+        // Topbar & Dock status pills
+        navExtPill.classList.toggle('hidden', !installed);
+        navHomeLink.classList.toggle('hidden', installed);
+        navInstallCta.classList.toggle('hidden', installed || mobileMode);
+        dockExtPill.classList.toggle('hidden', !installed);
+        dockLocalCaption.classList.toggle('hidden', installed);
+
+        dockActions.textContent = '';
+
+        if (installed) {
+          // State 1: Extension installed on desktop
+          dockDesc.textContent = '一键将此词、当前语境与原句收入你的本地词海，无需登录任何账号。';
+
+          var collectBtn = document.createElement('button');
+          collectBtn.type = 'button';
+          collectBtn.className = 'btn-primary';
+          collectBtn.id = 'primary-cta-btn';
+
+          if (state.collectState === 'collected') {
+            collectBtn.classList.add('is-collected');
+            collectBtn.textContent = '✓ 已收入你的词海';
+            collectBtn.disabled = true;
+            dockActions.appendChild(collectBtn);
+
+            var openSideBtn = document.createElement('button');
+            openSideBtn.type = 'button';
+            openSideBtn.className = 'btn-secondary';
+            openSideBtn.id = 'open-sidepanel-btn';
+            openSideBtn.textContent = '在侧边栏查看 ›';
+            openSideBtn.addEventListener('click', function () {
+              window.dispatchEvent(new CustomEvent('sema:open-sidepanel-vocab', {
+                detail: {
+                  id: state.collectedId || undefined,
+                  term: payload.term
+                }
+              }));
+            });
+            dockActions.appendChild(openSideBtn);
+          } else {
+            collectBtn.disabled = state.collectState === 'saving';
+            collectBtn.textContent = state.collectState === 'saving' ? '正在收入词海…' : '收入我的词海';
+            collectBtn.addEventListener('click', function () {
+              if (state.collectState !== 'idle') return;
+              state.collectState = 'saving';
+              state.feedbackText = '';
+              state.feedbackIsError = false;
+              renderActionDock();
+
+              if (collectTimer) clearTimeout(collectTimer);
+              collectTimer = setTimeout(function () {
+                if (state.collectState === 'saving') {
+                  state.collectState = 'idle';
+                  state.feedbackText = '暂未收到扩展响应，请刷新页面或确认语点 Sema 扩展已开启后重试。';
+                  state.feedbackIsError = true;
+                  state.feedbackShowSiteLink = false;
+                  renderActionDock();
+                }
+              }, 4500);
+
+              window.dispatchEvent(new CustomEvent('sema:collect-shared-card', {
+                detail: payload
+              }));
+            });
+            dockActions.appendChild(collectBtn);
+          }
+
+          if (payload.srcUrl) {
+            var srcBtn1 = document.createElement('a');
+            srcBtn1.className = 'btn-secondary';
+            srcBtn1.href = payload.srcUrl;
+            srcBtn1.target = '_blank';
+            srcBtn1.rel = 'noopener noreferrer';
+            srcBtn1.textContent = '阅读原文 ↗';
+            dockActions.appendChild(srcBtn1);
+          }
+        } else if (mobileMode) {
+          // State 3: Mobile narrow viewport / mobile browser
+          dockDesc.textContent = '手机端可直接听发音、读原句；复制短链发到电脑 Chrome 打开，即可一键收入本地词海。';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-primary';
+          copyBtn.id = 'primary-cta-btn';
+          if (state.copiedShortLink) {
+            copyBtn.classList.add('is-collected');
+            copyBtn.textContent = '✓ 短链已复制，去电脑 Chrome 打开即可收入';
+          } else {
+            copyBtn.textContent = '复制短链（去电脑 Chrome 打开即可收入词海）';
+          }
+          copyBtn.addEventListener('click', function () {
+            copyText(window.location.href).then(function (ok) {
+              if (ok) {
+                state.copiedShortLink = true;
+                state.feedbackText = '';
+                state.feedbackIsError = false;
+                renderActionDock();
+                if (copyResetTimer) clearTimeout(copyResetTimer);
+                copyResetTimer = setTimeout(function () {
+                  state.copiedShortLink = false;
+                  renderActionDock();
+                }, 2800);
+              } else {
+                state.feedbackText = '请长按浏览器地址栏复制当前短链。';
+                state.feedbackIsError = false;
+                state.feedbackShowSiteLink = false;
+                renderActionDock();
+              }
+            });
+          });
+          dockActions.appendChild(copyBtn);
+
+          if (payload.srcUrl) {
+            var srcBtnMobile = document.createElement('a');
+            srcBtnMobile.className = 'btn-secondary';
+            srcBtnMobile.href = payload.srcUrl;
+            srcBtnMobile.target = '_blank';
+            srcBtnMobile.rel = 'noopener noreferrer';
+            srcBtnMobile.textContent = '阅读原文 ↗';
+            dockActions.appendChild(srcBtnMobile);
+          }
+        } else {
+          // State 2: Desktop without Sema extension
+          dockDesc.textContent = '无需注册或登录账号。免费安装 Sema Chrome 扩展后，此词将自动导入成为你的本地词海。';
+
+          var installBtn = document.createElement('button');
+          installBtn.type = 'button';
+          installBtn.className = 'btn-primary';
+          installBtn.id = 'primary-cta-btn';
+          installBtn.textContent = '免费安装 Sema 并收入此词';
+          installBtn.addEventListener('click', function () {
+            try {
+              window.localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(payload));
+              state.pendingSaved = true;
+            } catch (e) {
+              // ignore storage quota / private mode
+            }
+            state.feedbackText = '已为你本地暂存「' + payload.term + '」，安装完扩展后刷新本页将自动收入词海。';
+            state.feedbackIsError = false;
+            state.feedbackShowSiteLink = true;
+            renderActionDock();
+            window.open(CHROME_STORE_URL, '_blank', 'noopener,noreferrer');
+          });
+          dockActions.appendChild(installBtn);
+
+          if (payload.srcUrl) {
+            var srcBtn2 = document.createElement('a');
+            srcBtn2.className = 'btn-secondary';
+            srcBtn2.href = payload.srcUrl;
+            srcBtn2.target = '_blank';
+            srcBtn2.rel = 'noopener noreferrer';
+            srcBtn2.textContent = '阅读原文 ↗';
+            dockActions.appendChild(srcBtn2);
+          }
+
+          var copyDesktopBtn = document.createElement('button');
+          copyDesktopBtn.type = 'button';
+          copyDesktopBtn.className = 'btn-secondary';
+          copyDesktopBtn.textContent = state.copiedShortLink ? '✓ 已复制短链' : '复制短链';
+          copyDesktopBtn.addEventListener('click', function () {
+            copyText(window.location.href).then(function (ok) {
+              if (!ok) return;
+              state.copiedShortLink = true;
+              renderActionDock();
+              if (copyResetTimer) clearTimeout(copyResetTimer);
+              copyResetTimer = setTimeout(function () {
+                state.copiedShortLink = false;
+                renderActionDock();
+              }, 2200);
+            });
+          });
+          dockActions.appendChild(copyDesktopBtn);
+        }
+
+        if (state.feedbackText) {
+          dockFeedback.textContent = state.feedbackText;
+          if (state.feedbackShowSiteLink) {
+            var moreLink = document.createElement('a');
+            moreLink.href = WEBSITE_DOWNLOAD_URL;
+            moreLink.target = '_blank';
+            moreLink.rel = 'noopener noreferrer';
+            moreLink.textContent = '无法访问商店？查看官网安装指南 ›';
+            dockFeedback.appendChild(moreLink);
+          }
+          dockFeedback.classList.toggle('is-error', state.feedbackIsError);
+          dockFeedback.classList.remove('hidden');
+        } else {
+          dockFeedback.classList.add('hidden');
+        }
+      }
+
+      function showInvalidHashState() {
+        document.getElementById('share-card').classList.add('hidden');
+        document.getElementById('action-dock').classList.add('hidden');
+        document.getElementById('stage-header').classList.add('hidden');
+        document.getElementById('error-card').classList.remove('hidden');
+      }
+
+      function markExtensionReady() {
+        if (!state.extensionInstalled) {
+          state.extensionInstalled = true;
+          renderActionDock();
+        }
+      }
+
+      function handleCollectResult(evt) {
+        var detail = (evt && evt.detail && typeof evt.detail === 'object') ? evt.detail : {};
+        var dedupeKey = 'res:' + String(detail.ok) + ':' + String(detail.id || '') + ':' + String(evt.timeStamp || '');
+        if (dedupeKey === lastHandledEventKey) return;
+        lastHandledEventKey = dedupeKey;
+
+        if (collectTimer) {
+          clearTimeout(collectTimer);
+          collectTimer = null;
+        }
+        if (detail.ok) {
+          state.collectState = 'collected';
+          state.collectedId = typeof detail.id === 'string' ? detail.id : '';
+          state.feedbackText = '';
+          state.feedbackIsError = false;
+          state.feedbackShowSiteLink = false;
+        } else {
+          state.collectState = 'idle';
+          state.feedbackText = typeof detail.error === 'string' && detail.error
+            ? detail.error
+            : '收词未成功，请稍后再试。';
+          state.feedbackIsError = true;
+          state.feedbackShowSiteLink = false;
+        }
+        renderActionDock();
+      }
+
+      function handleAutoCollected(evt) {
+        var detail = (evt && evt.detail && typeof evt.detail === 'object') ? evt.detail : {};
+        if (!detail.ok) return;
+        var dedupeKey = 'auto:' + String(detail.id || '') + ':' + String(evt.timeStamp || '');
+        if (dedupeKey === lastHandledEventKey) return;
+        lastHandledEventKey = dedupeKey;
+
+        state.extensionInstalled = true;
+        state.collectState = 'collected';
+        state.collectedId = typeof detail.id === 'string' ? detail.id : '';
+        state.feedbackText = '欢迎使用语点 Sema！「' + (detail.term || (state.payload ? state.payload.term : '')) + '」已自动收入你的本地词海。';
+        state.feedbackIsError = false;
+        state.feedbackShowSiteLink = false;
+        renderActionDock();
+      }
+
+      function setupExtensionBridgeListeners() {
+        if (document.documentElement && document.documentElement.dataset && document.documentElement.dataset.semaInstalled === '1') {
+          state.extensionInstalled = true;
+        }
+
+        window.addEventListener('sema:extension-ready', markExtensionReady);
+        document.addEventListener('sema:extension-ready', markExtensionReady);
+
+        window.addEventListener('sema:collect-shared-card-result', handleCollectResult);
+        document.addEventListener('sema:collect-shared-card-result', handleCollectResult);
+
+        window.addEventListener('sema:card-auto-collected', handleAutoCollected);
+        document.addEventListener('sema:card-auto-collected', handleAutoCollected);
+
+        if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+          var obs = new MutationObserver(function () {
+            if (document.documentElement.dataset.semaInstalled === '1') {
+              markExtensionReady();
+              obs.disconnect();
+            }
+          });
+          obs.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-sema-installed']
+          });
+        }
+
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(max-width: 640px)');
+          var onMediaChange = function () { renderActionDock(); };
+          if (typeof mq.addEventListener === 'function') {
+            mq.addEventListener('change', onMediaChange);
+          } else if (typeof mq.addListener === 'function') {
+            mq.addListener(onMediaChange);
+          }
+        }
+      }
+
+      async function resolveAndRender() {
+        var params = new URLSearchParams(window.location.search || '');
+        var paperOverride = params.get('paper');
+
+        // 1. Server-injected payload (/c/:id)
+        if (window.__SEMA_SHARED_CARD__) {
+          var injected = normalizePayload(window.__SEMA_SHARED_CARD__);
+          if (injected) {
+            if (paperOverride) injected.paper = normalizePaper(paperOverride);
+            state.payload = injected;
+            state.isDemo = false;
+            renderCard(injected);
+            return;
+          }
+        }
+
+        // 2. Hash capsule (#z.<deflate> or #u.<utf8>)
+        var rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+        if (rawHash) {
+          var decoded = await decodeHashPayload(rawHash);
+          if (decoded) {
+            if (paperOverride) decoded.paper = normalizePaper(paperOverride);
+            state.payload = decoded;
+            state.isDemo = false;
+            renderCard(decoded);
+            return;
+          }
+          showInvalidHashState();
+          return;
+        }
+
+        // 3. Built-in demo card when opened directly at /card
+        var demo = Object.assign({}, DEMO_CARD);
+        if (paperOverride) demo.paper = normalizePaper(paperOverride);
+        state.payload = demo;
+        state.isDemo = true;
+        renderCard(demo);
+      }
+
+      // Wire static controls
+      document.getElementById('speak-btn').addEventListener('click', function () {
+        if (state.payload && state.payload.term) {
+          speakTerm(state.payload.term, this);
+        }
+      });
+
+      document.getElementById('demo-editions').addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.edition-chip') : null;
+        if (!btn || !state.payload) return;
+        var ed = btn.getAttribute('data-edition');
+        if (!ed) return;
+        state.payload = Object.assign({}, state.payload, { paper: normalizePaper(ed) });
+        renderCard(state.payload);
+      });
+
+      document.getElementById('view-demo-btn').addEventListener('click', function () {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.location.hash = '';
+        }
+        state.payload = Object.assign({}, DEMO_CARD);
+        state.isDemo = true;
+        renderCard(state.payload);
+      });
+
+      window.addEventListener('hashchange', function () {
+        if (!window.__SEMA_SHARED_CARD__) {
+          state.collectState = 'idle';
+          state.feedbackText = '';
+          resolveAndRender();
+        }
+      });
+
+      setupExtensionBridgeListeners();
+      resolveAndRender();
+    })();
+  </script>
+</body>
+</html>

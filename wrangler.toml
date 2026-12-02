@@ -1,0 +1,10 @@
+name = "usesema"
+pages_build_output_dir = "."
+compatibility_date = "2025-12-01"
+
+[[d1_databases]]
+binding = "SEMA_SHARES"
+database_name = "sema-shares"
+# Production D1 database created in APAC
+database_id = "a9e07c05-fb65-451b-8124-5e5b99ff5df1"
+migrations_dir = "migrations"
