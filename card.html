@@ -240,9 +240,10 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
     }
 
-    /* 4 Locked Paper Editions */
+    /* 4 Locked Paper Editions (Unified Card + Integrated Action Footer) */
     .share-card {
       --card-bg: #ffffff;
+      --card-footer-bg: #fafafc;
       --card-border: rgba(0, 0, 0, 0.075);
       --card-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.10), 0 3px 10px rgba(0, 0, 0, 0.035);
       --card-ink: #1d1d1f;
@@ -257,18 +258,36 @@
       --card-pill-hover: rgba(118, 118, 128, 0.16);
       --card-seal-bg: rgba(0, 113, 227, 0.08);
       --card-seal-border: rgba(0, 113, 227, 0.50);
+      --card-btn-bg: #0071e3;
+      --card-btn-hover: #0077ed;
+      --card-btn-ink: #ffffff;
+      --card-btn-sec-bg: rgba(118, 118, 128, 0.09);
+      --card-btn-sec-hover: rgba(118, 118, 128, 0.15);
+      --card-btn-sec-border: rgba(0, 0, 0, 0.07);
+      --card-btn-sec-ink: #1d1d1f;
+      --card-green-bg: rgba(22, 163, 74, 0.11);
+      --card-green-ink: #15803d;
+      --card-green-dot: #16a34a;
+      --card-feedback-bg: rgba(22, 163, 74, 0.08);
+      --card-feedback-err-bg: rgba(220, 38, 38, 0.08);
+      --card-feedback-err-ink: #b91c1c;
 
       background: var(--card-bg);
       color: var(--card-ink);
       border: 1px solid var(--card-border);
       border-radius: 24px;
       box-shadow: var(--card-shadow);
-      padding: 30px 32px 26px;
+      overflow: hidden;
       transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card-body {
+      padding: 30px 32px 24px;
     }
 
     .share-card[data-paper="sage"] {
       --card-bg: #f2f5f2;
+      --card-footer-bg: #ebf0eb;
       --card-border: rgba(31, 111, 84, 0.13);
       --card-shadow: 0 24px 56px -18px rgba(24, 52, 40, 0.11), 0 3px 10px rgba(24, 52, 40, 0.04);
       --card-ink: #1a2421;
@@ -283,10 +302,15 @@
       --card-pill-hover: rgba(31, 111, 84, 0.15);
       --card-seal-bg: rgba(31, 111, 84, 0.08);
       --card-seal-border: rgba(31, 111, 84, 0.50);
+      --card-btn-sec-bg: rgba(31, 111, 84, 0.08);
+      --card-btn-sec-hover: rgba(31, 111, 84, 0.14);
+      --card-btn-sec-border: rgba(31, 111, 84, 0.14);
+      --card-btn-sec-ink: #1a2421;
     }
 
     .share-card[data-paper="editorial"] {
       --card-bg: #faf7f0;
+      --card-footer-bg: #f4efe4;
       --card-border: rgba(120, 88, 52, 0.14);
       --card-shadow: 0 24px 56px -18px rgba(68, 48, 22, 0.11), 0 3px 10px rgba(68, 48, 22, 0.04);
       --card-ink: #231f1b;
@@ -301,10 +325,15 @@
       --card-pill-hover: rgba(120, 96, 68, 0.16);
       --card-seal-bg: rgba(154, 52, 18, 0.08);
       --card-seal-border: rgba(154, 52, 18, 0.52);
+      --card-btn-sec-bg: rgba(120, 96, 68, 0.09);
+      --card-btn-sec-hover: rgba(120, 96, 68, 0.15);
+      --card-btn-sec-border: rgba(120, 88, 52, 0.14);
+      --card-btn-sec-ink: #231f1b;
     }
 
     .share-card[data-paper="graphite"] {
       --card-bg: #1c1c1e;
+      --card-footer-bg: #242426;
       --card-border: rgba(255, 255, 255, 0.10);
       --card-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(0, 0, 0, 0.18);
       --card-ink: #f5f5f7;
@@ -319,6 +348,19 @@
       --card-pill-hover: rgba(255, 255, 255, 0.18);
       --card-seal-bg: rgba(100, 210, 255, 0.12);
       --card-seal-border: rgba(100, 210, 255, 0.52);
+      --card-btn-bg: #0a84ff;
+      --card-btn-hover: #2492ff;
+      --card-btn-ink: #ffffff;
+      --card-btn-sec-bg: rgba(255, 255, 255, 0.10);
+      --card-btn-sec-hover: rgba(255, 255, 255, 0.17);
+      --card-btn-sec-border: rgba(255, 255, 255, 0.11);
+      --card-btn-sec-ink: #f5f5f7;
+      --card-green-bg: rgba(48, 209, 88, 0.16);
+      --card-green-ink: #30d158;
+      --card-green-dot: #30d158;
+      --card-feedback-bg: rgba(48, 209, 88, 0.14);
+      --card-feedback-err-bg: rgba(255, 69, 58, 0.16);
+      --card-feedback-err-ink: #ff6961;
     }
 
     /* Card Top Meta / Editorial Double Masthead */
@@ -498,7 +540,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 0;
     }
 
     .ctx-kicker {
@@ -539,14 +581,23 @@
       margin-right: 6px;
     }
 
-    /* Card Footer Colophon */
+    /* Unified Integrated Card Footer (Colophon + 3-State Collect Action) */
+    .card-footer {
+      background: var(--card-footer-bg);
+      border-top: 1px solid var(--card-rule);
+      padding: 20px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
     .card-colophon {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding-top: 18px;
-      border-top: 1px solid var(--card-rule);
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .colophon-left {
@@ -554,6 +605,7 @@
       align-items: center;
       gap: 11px;
       min-width: 0;
+      flex: 1;
     }
 
     .ex-libris-seal {
@@ -589,7 +641,7 @@
     }
 
     .colophon-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--card-ink);
       overflow: hidden;
@@ -605,74 +657,32 @@
       white-space: nowrap;
     }
 
-    .source-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--card-muted);
-      padding: 5px 10px;
-      border-radius: 980px;
-      background: var(--card-pill-bg);
-      white-space: nowrap;
+    .colophon-status {
       flex-shrink: 0;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .source-link:hover {
-      background: var(--card-pill-hover);
-      color: var(--card-accent);
-    }
-
-    /* Zero-Login 3-State Action Dock */
-    .action-dock {
-      background: var(--surface);
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      border-radius: 20px;
-      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.065), 0 1px 4px rgba(0, 0, 0, 0.03);
-      padding: 20px 24px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .dock-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .dock-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.012em;
     }
 
-    .dock-brand svg {
-      width: 20px;
-      height: 20px;
-      border-radius: 5px;
-      display: block;
+    .share-card .ext-pill {
+      background: var(--card-green-bg);
+      color: var(--card-green-ink);
+    }
+
+    .share-card .ext-pill::before {
+      background: var(--card-green-dot);
     }
 
     .dock-caption-badge {
       font-size: 11.5px;
-      color: var(--caption);
+      color: var(--card-caption);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .dock-desc {
-      font-size: 13.5px;
-      line-height: 1.56;
-      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--card-muted);
     }
 
     .dock-actions {
@@ -680,18 +690,19 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      margin-top: 2px;
     }
 
     .btn-primary {
       appearance: none;
       border: none;
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--card-btn-bg, var(--accent));
+      color: var(--card-btn-ink, #ffffff);
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
       line-height: 1.25;
-      padding: 11px 22px;
+      padding: 10px 22px;
       border-radius: 980px;
       cursor: pointer;
       display: inline-flex;
@@ -703,7 +714,7 @@
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background: var(--card-btn-hover, var(--accent-hover));
     }
 
     .btn-primary:active {
@@ -716,25 +727,25 @@
     }
 
     .btn-primary.is-collected {
-      background: var(--green-soft);
-      color: var(--green);
+      background: var(--card-green-bg, var(--green-soft));
+      color: var(--card-green-ink, var(--green));
       cursor: default;
     }
 
     .btn-primary.is-collected:hover {
-      background: var(--green-soft);
+      background: var(--card-green-bg, var(--green-soft));
     }
 
     .btn-secondary {
       appearance: none;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      background: var(--surface-soft);
-      color: var(--ink);
+      border: 1px solid var(--card-btn-sec-border, rgba(0, 0, 0, 0.08));
+      background: var(--card-btn-sec-bg, var(--surface-soft));
+      color: var(--card-btn-sec-ink, var(--ink));
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 500;
       line-height: 1.25;
-      padding: 10px 18px;
+      padding: 9px 17px;
       border-radius: 980px;
       cursor: pointer;
       display: inline-flex;
@@ -746,26 +757,26 @@
     }
 
     .btn-secondary:hover {
-      background: var(--surface-hover);
-      color: var(--accent);
+      background: var(--card-btn-sec-hover, var(--surface-hover));
+      color: var(--card-accent, var(--accent));
     }
 
     .dock-feedback {
       font-size: 12.5px;
       line-height: 1.5;
-      color: var(--green);
-      background: rgba(22, 163, 74, 0.07);
+      color: var(--card-green-ink, var(--green));
+      background: var(--card-feedback-bg, rgba(22, 163, 74, 0.07));
       border-radius: 12px;
       padding: 9px 12px;
     }
 
     .dock-feedback.is-error {
-      color: #b91c1c;
-      background: rgba(220, 38, 38, 0.07);
+      color: var(--card-feedback-err-ink, #b91c1c);
+      background: var(--card-feedback-err-bg, rgba(220, 38, 38, 0.07));
     }
 
     .dock-feedback a {
-      color: var(--accent);
+      color: var(--card-accent, var(--accent));
       text-decoration: none;
       font-weight: 500;
       margin-left: 6px;
@@ -860,12 +871,15 @@
 
       .share-card {
         width: 100%;
-        padding: 22px 18px 20px;
         border-radius: 20px;
       }
 
-      .action-dock {
-        width: 100%;
+      .card-body {
+        padding: 22px 18px 20px;
+      }
+
+      .card-footer {
+        padding: 16px 18px 20px;
       }
 
       .quote-text {
@@ -882,13 +896,7 @@
       }
 
       .card-colophon {
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .action-dock {
-        padding: 18px 18px 20px;
-        border-radius: 18px;
+        gap: 10px;
       }
 
       .dock-actions {
@@ -953,87 +961,69 @@
     </div>
 
     <article class="share-card" id="share-card" data-paper="studio" aria-live="polite">
-      <header class="card-masthead" id="card-masthead">
-        <span class="card-meta-left" id="card-meta-left">语点书摘</span>
-        <span class="card-meta-right" id="card-meta-right">NO. 042 · 深夜拾词</span>
-      </header>
+      <div class="card-body">
+        <header class="card-masthead" id="card-masthead">
+          <span class="card-meta-left" id="card-meta-left">语点书摘</span>
+          <span class="card-meta-right" id="card-meta-right">NO. 042 · 深夜拾词</span>
+        </header>
 
-      <section class="quote-block hidden" id="quote-block">
-        <p class="quote-text" id="quote-text"></p>
-        <div class="quote-editorial-src hidden" id="quote-editorial-src"></div>
-      </section>
+        <section class="quote-block hidden" id="quote-block">
+          <p class="quote-text" id="quote-text"></p>
+          <div class="quote-editorial-src hidden" id="quote-editorial-src"></div>
+        </section>
 
-      <hr class="card-rule hidden" id="quote-rule" />
+        <hr class="card-rule hidden" id="quote-rule" />
 
-      <section class="term-section">
-        <div class="term-head">
-          <div class="term-title-wrap">
-            <div class="term-line">
-              <h1 class="term-word" id="term-word">ephemeral</h1>
-              <span class="term-ipa hidden" id="term-ipa"></span>
-              <span class="term-pos hidden" id="term-pos"></span>
+        <section class="term-section">
+          <div class="term-head">
+            <div class="term-title-wrap">
+              <div class="term-line">
+                <h1 class="term-word" id="term-word">ephemeral</h1>
+                <span class="term-ipa hidden" id="term-ipa"></span>
+                <span class="term-pos hidden" id="term-pos"></span>
+              </div>
+            </div>
+            <button type="button" class="speak-btn" id="speak-btn" title="朗读英文发音" aria-label="朗读英文发音">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 7.5H6.8L11.2 4V16L6.8 12.5H3.5C2.95 12.5 2.5 12.05 2.5 11.5V8.5C2.5 7.95 2.95 7.5 3.5 7.5Z" />
+                <path d="M14.2 7.2C15.1 8.1 15.6 9 15.6 10C15.6 11 15.1 11.9 14.2 12.8" />
+                <path d="M16.4 5C17.8 6.4 18.5 8.1 18.5 10C18.5 11.9 17.8 13.6 16.4 15" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="meaning-stack">
+            <div id="ctx-block" class="hidden">
+              <div class="ctx-kicker">当前语境</div>
+              <p class="ctx-body" id="ctx-body"></p>
+            </div>
+            <p class="gloss-line hidden" id="gloss-line"></p>
+            <p class="mnemonic-line hidden" id="mnemonic-line">
+              <span class="mnemonic-tag">记忆钩子</span><span id="mnemonic-text"></span>
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="card-footer" id="action-dock" aria-label="收词操作">
+        <div class="card-colophon">
+          <div class="colophon-left">
+            <div id="colophon-badge"></div>
+            <div class="colophon-text">
+              <span class="colophon-title" id="colophon-title">语点 · Sema</span>
+              <span class="colophon-sub" id="colophon-sub">懂语境，更记得住 · usesema.com</span>
             </div>
           </div>
-          <button type="button" class="speak-btn" id="speak-btn" title="朗读英文发音" aria-label="朗读英文发音">
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3.5 7.5H6.8L11.2 4V16L6.8 12.5H3.5C2.95 12.5 2.5 12.05 2.5 11.5V8.5C2.5 7.95 2.95 7.5 3.5 7.5Z" />
-              <path d="M14.2 7.2C15.1 8.1 15.6 9 15.6 10C15.6 11 15.1 11.9 14.2 12.8" />
-              <path d="M16.4 5C17.8 6.4 18.5 8.1 18.5 10C18.5 11.9 17.8 13.6 16.4 15" />
-            </svg>
-          </button>
-        </div>
-
-        <div class="meaning-stack">
-          <div id="ctx-block" class="hidden">
-            <div class="ctx-kicker">当前语境</div>
-            <p class="ctx-body" id="ctx-body"></p>
-          </div>
-          <p class="gloss-line hidden" id="gloss-line"></p>
-          <p class="mnemonic-line hidden" id="mnemonic-line">
-            <span class="mnemonic-tag">记忆钩子</span><span id="mnemonic-text"></span>
-          </p>
-        </div>
-      </section>
-
-      <footer class="card-colophon">
-        <div class="colophon-left">
-          <div id="colophon-badge"></div>
-          <div class="colophon-text">
-            <span class="colophon-title" id="colophon-title">语点 · Sema</span>
-            <span class="colophon-sub" id="colophon-sub">懂语境，更记得住 · usesema.com</span>
+          <div class="colophon-status">
+            <span id="dock-ext-pill" class="ext-pill hidden">已连接本地扩展</span>
+            <span id="dock-local-caption" class="dock-caption-badge">免登录 · 纯本地词海</span>
           </div>
         </div>
-        <a id="card-source-link" class="source-link hidden" href="#" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+        <p class="dock-desc" id="dock-desc"></p>
+        <div class="dock-actions" id="dock-actions"></div>
+        <div class="dock-feedback hidden" id="dock-feedback" role="status"></div>
       </footer>
     </article>
-
-    <section class="action-dock" id="action-dock" aria-label="收词操作">
-      <div class="dock-top">
-        <div class="dock-brand">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="sema-dock-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#2297FF" />
-                <stop offset="100%" stop-color="#0A6CFF" />
-              </linearGradient>
-              <clipPath id="sema-dock-clip"><rect x="2" y="2" width="124" height="124" rx="28" /></clipPath>
-            </defs>
-            <g clip-path="url(#sema-dock-clip)">
-              <rect x="2" y="2" width="124" height="124" fill="url(#sema-dock-ocean)" />
-              <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
-              <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
-              <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
-            </g>
-          </svg>
-          <span>语点 · Sema</span>
-        </div>
-        <span id="dock-ext-pill" class="ext-pill hidden">已连接本地扩展</span>
-        <span id="dock-local-caption" class="dock-caption-badge">免登录 · 纯本地词海</span>
-      </div>
-      <p class="dock-desc" id="dock-desc"></p>
-      <div class="dock-actions" id="dock-actions"></div>
-      <div class="dock-feedback hidden" id="dock-feedback" role="status"></div>
-    </section>
 
     <section class="error-card hidden" id="error-card">
       <h1>无法解析这张语境书摘</h1>
@@ -1689,15 +1679,6 @@
             : '懂语境，更记得住 · usesema.com';
         }
 
-        var sourceLinkEl = document.getElementById('card-source-link');
-        if (payload.srcUrl) {
-          sourceLinkEl.href = payload.srcUrl;
-          sourceLinkEl.classList.remove('hidden');
-        } else {
-          sourceLinkEl.removeAttribute('href');
-          sourceLinkEl.classList.add('hidden');
-        }
-
         renderActionDock();
       }
 
@@ -1785,6 +1766,7 @@
 
           if (payload.srcUrl) {
             var srcBtn1 = document.createElement('a');
+            srcBtn1.id = 'card-source-link';
             srcBtn1.className = 'btn-secondary';
             srcBtn1.href = payload.srcUrl;
             srcBtn1.target = '_blank';
@@ -1830,6 +1812,7 @@
 
           if (payload.srcUrl) {
             var srcBtnMobile = document.createElement('a');
+            srcBtnMobile.id = 'card-source-link';
             srcBtnMobile.className = 'btn-secondary';
             srcBtnMobile.href = payload.srcUrl;
             srcBtnMobile.target = '_blank';
@@ -1839,7 +1822,7 @@
           }
         } else {
           // State 2: Desktop without Sema extension
-          dockDesc.textContent = '无需注册或登录账号。免费安装 Sema Chrome 扩展后，此词将自动导入成为你的本地词海。';
+          dockDesc.textContent = '无需注册登录，免费安装 Sema Chrome 扩展后，此词将自动收入你的本地词海。';
 
           var installBtn = document.createElement('button');
           installBtn.type = 'button';
@@ -1863,6 +1846,7 @@
 
           if (payload.srcUrl) {
             var srcBtn2 = document.createElement('a');
+            srcBtn2.id = 'card-source-link';
             srcBtn2.className = 'btn-secondary';
             srcBtn2.href = payload.srcUrl;
             srcBtn2.target = '_blank';
