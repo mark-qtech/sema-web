@@ -213,7 +213,7 @@
     <div class="hero-inner">
       <div class="eyebrow">隐私政策 · Privacy Policy</div>
       <h1>您的阅读数据，只属于您自己。</h1>
-      <p class="meta">Local-First · Zero Telemetry · Canonical: usesema.com · Effective: 2026-12-01</p>
+      <p class="meta">Local-First · Zero Telemetry · Canonical: usesema.com · Effective: 2026-12-02</p>
     </div>
   </section>
 
@@ -223,7 +223,8 @@
       <p><strong>语点 · Sema</strong> 坚持「纯本地优先、零追踪」原则：</p>
       <ul>
         <li><strong>按需处理：</strong>仅在您主动划词、按住快捷键悬停查词或点击收藏时处理选中单词与所在句，绝不采集浏览历史或注入统计/广告脚本。</li>
-        <li><strong>本地储存：</strong>词海（生词库）、API Key、偏好设置与离线词包全部储存在您设备本地的 <code>chrome.storage.local</code> 和 <code>IndexedDB</code> 中（若本机开启伴生服务则仅就近同步至 <code>127.0.0.1:18960</code>），开发者服务器不保存任何用户数据。</li>
+        <li><strong>本地储存：</strong>词海（生词库）、API Key、偏好设置、可选署名与离线词包全部储存在您设备本地的 <code>chrome.storage.local</code> 和 <code>IndexedDB</code> 中（若本机开启伴生服务则仅就近同步至 <code>127.0.0.1:18960</code>），绝不上传您的个人词库或浏览记录。</li>
+        <li><strong>可选书摘卡片分享：</strong>仅当您主动点击词卡「分享」并复制链接或图片时，扩展才会将当前单张书摘内容（单词/短语、释义、原句、来源标题与网址、纸韵样式及您可选填写的展示署名，上限 2KB，不含账号或设备标识）发送至 <code>https://usesema.com/api/share</code> 生成公开短链（<code>usesema.com/c/...</code>）；当好友打开该短链并在扩展内点击「收入我的词海」时，卡片数据仅写入其本机浏览器本地词海。</li>
         <li><strong>第三方请求：</strong>按需调用有道词典 / Google Translate 获取基础释义与读音，并在您自填 API Key 后直连您所选的 Gemini / DeepSeek / OpenAI / OpenRouter 等接口。</li>
         <li><strong>数据自主权：</strong>可随时在侧边栏删除生词、导出 Markdown，或卸载扩展一键清空全部本地数据。</li>
         <li><strong>联系我们：</strong>如对本隐私政策或数据处理有任何疑问，请发送邮件至 <a href="mailto:support@usesema.com">support@usesema.com</a>。</li>
@@ -234,11 +235,11 @@
 
     <section class="block">
       <h2>1. Data Processed Only on User Action</h2>
-      <p>Sema does <strong>not</strong> track browsing history, run background telemetry/analytics, or display ads. Text is processed strictly when you select words/passages or hold your chosen shortcut key (<code>Alt</code>, <code>Control</code>, or <code>Shift</code>) to request a definition, pronunciation, or save a wordbook entry:</p>
+      <p>Sema does <strong>not</strong> track browsing history, run background telemetry/analytics, or display ads. Text is processed strictly when you select words/passages, hold your chosen shortcut key (<code>Alt</code>, <code>Control</code>, or <code>Shift</code>), or explicitly click Share:</p>
       <ul>
         <li><strong>Selected / Hovered Text &amp; Immediate Context Sentence:</strong> Used solely to provide real-time definitions, translations, and contextual explanations.</li>
         <li><strong>Saved Vocabulary Items:</strong> Stored locally when you collect a word, along with the source sentence, page title, and URL for context review.</li>
-        <li><strong>User API Keys &amp; Preferences:</strong> Stored locally in your browser so Sema can authenticate with the AI model provider you configure.</li>
+        <li><strong>User API Keys &amp; Preferences:</strong> Stored locally in your browser so Sema can authenticate with the AI model provider you configure and remember your display preferences (including an optional local signature for shared excerpt cards).</li>
       </ul>
 
       <h2>2. Local-First Storage</h2>
@@ -248,11 +249,12 @@
       <ul>
         <li><strong>Dictionary &amp; Pronunciation:</strong> <code>dict.youdao.com</code>, <code>m.youdao.com</code>, and <code>translate.googleapis.com</code> for instant glosses, IPA phonetics, fast translation, and audio pronunciation.</li>
         <li><strong>User-Configured AI Providers:</strong> <code>generativelanguage.googleapis.com</code>, <code>api.deepseek.com</code>, <code>api.openai.com</code>, <code>openrouter.ai</code>, or your custom OpenAI-compatible Base URL only when you provide your own API key and request contextual AI comprehension or word enrichment.</li>
+        <li><strong>Optional Excerpt Card Short Links (<code>usesema.com</code>):</strong> Only when you explicitly open the Share Studio for a word or phrase, Sema sends that single excerpt card’s content (term, definition, context sentence, optional source title/URL, paper style, and any display signature you choose to enter — strictly capped at 2 KB with no account ID, cookies, or tracking identifiers) to <code>https://usesema.com/api/share</code> to create a shareable link (<code>https://usesema.com/c/&lt;id&gt;</code>). If offline or unavailable, Sema falls back to a self-contained URL hash. On <code>usesema.com</code> share pages, the extension listens only for your explicit click to save a shared card into your local wordbook.</li>
         <li><strong>Offline Lexicon Packs:</strong> Extracted and mounted locally inside the extension without external network calls.</li>
       </ul>
 
       <h2>4. Zero Sale or Unrelated Sharing</h2>
-      <p>Sema operates no developer collection server. We never collect, sell, rent, or transfer user data to third parties or advertisers.</p>
+      <p>Sema operates no user-account tracking or analytics collection server. We never collect, sell, rent, or transfer user data to third parties or advertisers.</p>
 
       <h2>5. Deletion &amp; Control</h2>
       <p>You can delete saved entries or export Markdown anytime in the Sema Side Panel, or remove the extension in <code>chrome://extensions/</code> to wipe all local browser storage.</p>
