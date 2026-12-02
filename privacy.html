@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>隐私政策 · Privacy Policy — 语点 · Sema</title>
-  <meta name="description" content="语点 · Sema 隐私政策：纯本地优先储存，零追踪、零广告、绝不收集浏览历史或出售用户数据。" />
+  <meta name="description" content="语点 · Sema 隐私政策：纯本地优先储存，100% 本地 WebAssembly 离线框选识图，零追踪、零广告、绝不收集浏览历史或上传截图。" />
   <meta property="og:site_name" content="语点 Sema" />
   <meta property="og:title" content="隐私政策 · Privacy Policy — 语点 · Sema" />
-  <meta property="og:description" content="语点 · Sema 隐私政策：纯本地优先储存，零追踪、零广告、绝不收集浏览历史或出售用户数据。" />
+  <meta property="og:description" content="语点 · Sema 隐私政策：纯本地优先储存，100% 本地 WebAssembly 离线框选识图，零追踪、零广告、绝不收集浏览历史或上传截图。" />
   <meta property="og:url" content="https://usesema.com/privacy" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -200,8 +200,8 @@
         <span>语点 Sema</span>
       </a>
       <div class="nav-links">
-        <a class="nav-link hide-sm" href="./index.html#stage">交互体验</a>
-        <a class="nav-link hide-sm" href="./index.html#bento">设计细节</a>
+        <a class="nav-link hide-sm" href="./index.html#context-memory">语境与记忆</a>
+        <a class="nav-link hide-sm" href="./index.html#region-ocr">框选识图</a>
         <a class="nav-link" href="./support.html">使用帮助</a>
         <a class="nav-link active" href="./privacy.html">隐私政策</a>
         <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer">添加至 Chrome</a>
@@ -213,20 +213,28 @@
     <div class="hero-inner">
       <div class="eyebrow">隐私政策 · Privacy Policy</div>
       <h1>您的阅读数据，只属于您自己。</h1>
-      <p class="meta">Local-First · Zero Telemetry · Canonical: usesema.com · Effective: 2026-12-02</p>
+      <p class="meta">Local-First · Zero Telemetry · v1.3.0 · Canonical: usesema.com · Last Updated: 2026-12-03</p>
     </div>
   </section>
 
   <main class="content">
     <section class="block" lang="zh-CN">
       <h2>简体中文版说明</h2>
-      <p><strong>语点 · Sema</strong> 坚持「纯本地优先、零追踪」原则：</p>
+      <p><strong>语点 · Sema</strong> 坚持「纯本地优先、零追踪、零截图上传」原则：</p>
       <ul>
-        <li><strong>按需处理：</strong>仅在您主动划词、按住快捷键悬停查词或点击收藏时处理选中单词与所在句，绝不采集浏览历史或注入统计/广告脚本。</li>
-        <li><strong>本地储存：</strong>词海（生词库）、API Key、偏好设置、可选署名与离线词包全部储存在您设备本地的 <code>chrome.storage.local</code> 和 <code>IndexedDB</code> 中（若本机开启伴生服务则仅就近同步至 <code>127.0.0.1:18960</code>），绝不上传您的个人词库或浏览记录。</li>
-        <li><strong>可选书摘卡片分享：</strong>仅当您主动点击词卡「分享」并复制链接或图片时，扩展才会将当前单张书摘内容（单词/短语、释义、原句、来源标题与网址、纸韵样式及您可选填写的展示署名，上限 2KB，不含账号或设备标识）发送至 <code>https://usesema.com/api/share</code> 生成公开短链（<code>usesema.com/c/...</code>）；当好友打开该短链并在扩展内点击「收入我的词海」时，卡片数据仅写入其本机浏览器本地词海。</li>
-        <li><strong>第三方请求：</strong>按需调用有道词典 / Google Translate 获取基础释义与读音，并在您自填 API Key 后直连您所选的 Gemini / DeepSeek / OpenAI / OpenRouter 等接口。</li>
-        <li><strong>数据自主权：</strong>可随时在侧边栏删除生词、导出 Markdown，或卸载扩展一键清空全部本地数据。</li>
+        <li><strong>按需处理：</strong>仅在您主动划词、按住快捷键（<code>Option / Alt</code>、<code>Control</code> 或 <code>Shift</code>）悬停查词、主动触发框选识图，或主动点击收藏/分享时处理当前文本或选定区域；绝不采集浏览历史、绝不后台静默截屏，也不注入任何统计或广告脚本。</li>
+        <li><strong>100% 本地离线框选识图（v1.3）：</strong>仅在您明确触发手势（网页内按住 <code>⌥ Option</code> 左键拖框，或在原生 Chrome PDF 中按下快捷键 <code>Alt+Shift+S</code>）时，扩展才会调用 <code>captureVisibleTab</code> 截取当前可视视口并裁切您框选的局部区域。裁切图像完全在浏览器 <code>offscreen</code> 离屏文档内的本地 WebAssembly 沙盒（<code>PP-OCRv6_tiny</code> 模型，含本地低对比度 PDF 水印滤除）中完成文字识别；<strong>截图与裁切图像绝不上传至任何服务器、绝不记录日志、绝不写入本地持久化存储</strong>，在关闭词卡或识图视图后立即从内存销毁。</li>
+        <li><strong>浏览器权限说明（v1.3）：</strong>
+          <ul>
+            <li><code>&lt;all_urls&gt;</code> 与 <code>activeTab</code>：仅用于在您主动查词或触发框选识图时读取当前选区，或对当前可见标签页（含网页图片、视频帧及原生 Chrome PDF）执行一次性局部截图裁切；扩展不会在后台扫描、记录或上报您浏览的任何页面。</li>
+            <li><code>wasm-unsafe-eval</code>（CSP）：仅用于离线编译并运行扩展内置的本地 WebAssembly 文字识别引擎（<code>PP-OCRv6_tiny</code>），不加载或执行任何远程脚本。</li>
+            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>：分别用于本地保存词库/各平台独立密钥/偏好设置、展示侧边栏词海与语义星图，以及在离屏沙盒内运行本地朗读与离线 OCR。</li>
+          </ul>
+        </li>
+        <li><strong>本地储存与独立 API 密钥：</strong>词海（生词库）、各服务商独立保存的 API Key（DeepSeek / Gemini / OpenAI / OpenRouter / Custom Base URL）、偏好设置、可选署名与 8 语种离线词包全部储存在您设备本地的 <code>chrome.storage.local</code> 和 <code>IndexedDB</code> 中；扩展在 Chrome 内完全独立运行，无需安装任何本地服务（仅当您自行在本机运行可选桌面伴生服务时才就近同步至 <code>127.0.0.1:18960</code>），绝不上传您的个人词库或浏览记录。</li>
+        <li><strong>可选书摘卡片分享：</strong>仅当您主动点击词卡「分享」并复制链接或图片时，扩展才会将当前单张书摘的纯文本内容（单词/短语、释义、原句、来源标题与网址、纸韵样式及您可选填写的展示署名，上限 2KB，不含截图、账号或设备标识）发送至 <code>https://usesema.com/api/share</code> 生成公开短链（<code>usesema.com/c/...</code>）；当好友打开该短链并在扩展内点击「收入我的词海」时，卡片数据仅写入其本机浏览器本地词海。</li>
+        <li><strong>第三方请求：</strong>按需调用有道词典 / Google Translate 获取基础释义与读音，并在您自填 API Key 后仅发送待查询文本与当前语境句（绝不含截图或图像）直连您所选的 DeepSeek / Gemini / OpenAI / OpenRouter 或自定义 OpenAI 兼容接口。</li>
+        <li><strong>数据自主权：</strong>可随时在侧边栏删除生词、清除单个服务商密钥、导出 Markdown，或卸载扩展一键清空全部本地数据。</li>
         <li><strong>联系我们：</strong>如对本隐私政策或数据处理有任何疑问，请发送邮件至 <a href="mailto:support@usesema.com">support@usesema.com</a>。</li>
       </ul>
     </section>
@@ -234,32 +242,46 @@
     <hr />
 
     <section class="block">
-      <h2>1. Data Processed Only on User Action</h2>
-      <p>Sema does <strong>not</strong> track browsing history, run background telemetry/analytics, or display ads. Text is processed strictly when you select words/passages, hold your chosen shortcut key (<code>Alt</code>, <code>Control</code>, or <code>Shift</code>), or explicitly click Share:</p>
+      <h2>1. Data Processed Only on Explicit User Action</h2>
+      <p>Sema does <strong>not</strong> track browsing history, run background telemetry/analytics, capture screens in the background, or display ads. Content is processed strictly when you select words/passages, hold your chosen modifier key (<code>Option / Alt</code>, <code>Control</code>, or <code>Shift</code>), explicitly trigger Region OCR (<code>⌥ Option + drag</code> or <code>Alt+Shift+S</code>), or click Share:</p>
       <ul>
         <li><strong>Selected / Hovered Text &amp; Immediate Context Sentence:</strong> Used solely to provide real-time definitions, translations, and contextual explanations.</li>
         <li><strong>Saved Vocabulary Items:</strong> Stored locally when you collect a word, along with the source sentence, page title, and URL for context review.</li>
-        <li><strong>User API Keys &amp; Preferences:</strong> Stored locally in your browser so Sema can authenticate with the AI model provider you configure and remember your display preferences (including an optional local signature for shared excerpt cards).</li>
+        <li><strong>Per-Provider User API Keys &amp; Preferences:</strong> Stored independently and strictly locally in your browser for each provider you choose to configure (DeepSeek, Gemini, OpenAI, OpenRouter, or Custom OpenAI-compatible Base URL), along with your display preferences and optional local signature for shared excerpt cards.</li>
       </ul>
 
-      <h2>2. Local-First Storage</h2>
-      <p>All saved words, preferences, API keys, and caches reside strictly on your own device via <code>chrome.storage.local</code> and browser <code>IndexedDB</code> (plus optional synchronization to <code>http://127.0.0.1:18960</code> only if you explicitly run Sema’s local desktop companion server).</p>
+      <h2>2. Offline Region OCR &amp; Screenshot Handling (v1.3)</h2>
+      <ul>
+        <li><strong>Explicit User Gesture Only:</strong> Viewport capture via Chrome’s <code>captureVisibleTab</code> API is triggered <strong>only</strong> upon your explicit gesture — holding <code>⌥ Option + left-click drag</code> on a web page or pressing <code>Alt+Shift+S</code> on a native Chrome PDF tab. Sema never captures screenshots automatically or in the background.</li>
+        <li><strong>100% Local WebAssembly Sandbox:</strong> The cropped image region is decoded and recognized entirely on-device inside an isolated Chrome <code>offscreen</code> WebAssembly sandbox powered by the bundled <code>PP-OCRv6_tiny</code> model (including local low-contrast PDF watermark suppression).</li>
+        <li><strong>Never Uploaded, Never Logged, Immediately Discarded:</strong> Screenshots and cropped images are <strong>never</strong> uploaded to any remote server (neither <code>usesema.com</code> nor any dictionary or AI provider), <strong>never</strong> logged, and <strong>never</strong> written to <code>chrome.storage.local</code> or <code>IndexedDB</code>. Image buffers are discarded from memory immediately upon closing the lookup card or PDF capture view. Only the recognized text (when you request a lookup or AI insight) is processed like normal selected text.</li>
+      </ul>
 
-      <h2>3. External Services Contacted at Your Request</h2>
+      <h2>3. Extension Permissions &amp; CSP Disclosures (v1.3)</h2>
+      <ul>
+        <li><strong><code>&lt;all_urls&gt;</code> &amp; <code>activeTab</code>:</strong> Requested solely so Sema can render on-demand lookup cards across websites and perform user-initiated <code>captureVisibleTab</code> region crops on the active tab (including web images, video frames, and Chrome’s built-in PDF viewer). Sema never monitors tabs in the background or collects browsing history.</li>
+        <li><strong><code>wasm-unsafe-eval</code> (CSP):</strong> Required exclusively to compile and execute the bundled offline WebAssembly OCR engine (<code>PP-OCRv6_tiny</code>) inside extension pages. Sema executes zero remotely hosted code.</li>
+        <li><strong><code>storage</code>, <code>sidePanel</code> &amp; <code>offscreen</code>:</strong> Used respectively to store local vocabulary, per-provider API keys, and preferences; to display the Word Ocean and Semantic Constellation Side Panel; and to run local audio playback and the offline WASM OCR sandbox.</li>
+      </ul>
+
+      <h2>4. Local-First Storage</h2>
+      <p>All saved words, preferences, per-provider API keys, and caches reside strictly on your own device via <code>chrome.storage.local</code> and browser <code>IndexedDB</code>. Sema operates completely standalone inside Chrome with no local server required (optional localhost synchronization to <code>http://127.0.0.1:18960</code> occurs only if you explicitly run a self-hosted companion service).</p>
+
+      <h2>5. External Services Contacted at Your Request</h2>
       <ul>
         <li><strong>Dictionary &amp; Pronunciation:</strong> <code>dict.youdao.com</code>, <code>m.youdao.com</code>, and <code>translate.googleapis.com</code> for instant glosses, IPA phonetics, fast translation, and audio pronunciation.</li>
-        <li><strong>User-Configured AI Providers:</strong> <code>generativelanguage.googleapis.com</code>, <code>api.deepseek.com</code>, <code>api.openai.com</code>, <code>openrouter.ai</code>, or your custom OpenAI-compatible Base URL only when you provide your own API key and request contextual AI comprehension or word enrichment.</li>
-        <li><strong>Optional Excerpt Card Short Links (<code>usesema.com</code>):</strong> Only when you explicitly open the Share Studio for a word or phrase, Sema sends that single excerpt card’s content (term, definition, context sentence, optional source title/URL, paper style, and any display signature you choose to enter — strictly capped at 2 KB with no account ID, cookies, or tracking identifiers) to <code>https://usesema.com/api/share</code> to create a shareable link (<code>https://usesema.com/c/&lt;id&gt;</code>). If offline or unavailable, Sema falls back to a self-contained URL hash. On <code>usesema.com</code> share pages, the extension listens only for your explicit click to save a shared card into your local wordbook.</li>
-        <li><strong>Offline Lexicon Packs:</strong> Extracted and mounted locally inside the extension without external network calls.</li>
+        <li><strong>User-Configured AI Providers (BYOK):</strong> <code>api.deepseek.com</code>, <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>openrouter.ai</code>, or your custom OpenAI-compatible Base URL only when you provide your own API key and request contextual AI comprehension or word enrichment (text only — screenshots are never transmitted).</li>
+        <li><strong>Optional Excerpt Card Short Links (<code>usesema.com</code>):</strong> Only when you explicitly open Share Studio for a word or phrase, Sema sends that single text excerpt card’s content (term, definition, context sentence, optional source title/URL, paper style, and any display signature you choose to enter — strictly capped at 2 KB with no screenshots, account ID, cookies, or tracking identifiers) to <code>https://usesema.com/api/share</code> to create a shareable link (<code>https://usesema.com/c/&lt;id&gt;</code>). If offline or unavailable, Sema falls back to a self-contained URL hash. On <code>usesema.com</code> share pages, the extension listens only for your explicit click to save a shared card into your local wordbook.</li>
+        <li><strong>Offline Lexicon Packs &amp; Offline OCR Model:</strong> Bundled and executed 100% locally inside the extension with zero external network calls.</li>
       </ul>
 
-      <h2>4. Zero Sale or Unrelated Sharing</h2>
+      <h2>6. Zero Sale or Unrelated Sharing</h2>
       <p>Sema operates no user-account tracking or analytics collection server. We never collect, sell, rent, or transfer user data to third parties or advertisers.</p>
 
-      <h2>5. Deletion &amp; Control</h2>
-      <p>You can delete saved entries or export Markdown anytime in the Sema Side Panel, or remove the extension in <code>chrome://extensions/</code> to wipe all local browser storage.</p>
+      <h2>7. Deletion &amp; Control</h2>
+      <p>You can delete saved entries, clear any provider API key, or export Markdown anytime in the Sema Side Panel, or remove the extension in <code>chrome://extensions/</code> to wipe all local browser storage.</p>
 
-      <h2>6. Contact</h2>
+      <h2>8. Contact</h2>
       <p>If you have any questions about this Privacy Policy or how Sema handles data, please contact us at <a href="mailto:support@usesema.com">support@usesema.com</a>.</p>
     </section>
   </main>

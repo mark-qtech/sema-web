@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>使用帮助 · Support — 语点 · Sema</title>
-  <meta name="description" content="使用帮助与常见问题：按住快捷键指词即译、自带模型密钥语境精讲、多语言离线词库及纯本地数据存储。" />
+  <meta name="description" content="语点 Sema v1.3 使用帮助与常见问题：按住 Option 悬停查词与离线拖框识图、原生 Chrome PDF 自动去水印、多模型独立密钥、离线词库与纯本地数据存储。" />
   <meta property="og:site_name" content="语点 Sema" />
   <meta property="og:title" content="使用帮助 · Support — 语点 · Sema" />
-  <meta property="og:description" content="使用帮助与常见问题：按住快捷键指词即译、自带模型密钥语境精讲、多语言离线词库及纯本地数据存储。" />
+  <meta property="og:description" content="语点 Sema v1.3 使用帮助与常见问题：按住 Option 悬停查词与离线拖框识图、原生 Chrome PDF 自动去水印、多模型独立密钥、离线词库与纯本地数据存储。" />
   <meta property="og:url" content="https://usesema.com/support" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -244,8 +244,8 @@
         <span>语点 Sema</span>
       </a>
       <div class="nav-links">
-        <a class="nav-link hide-sm" href="./index.html#stage">交互体验</a>
-        <a class="nav-link hide-sm" href="./index.html#bento">设计细节</a>
+        <a class="nav-link hide-sm" href="./index.html#context-memory">语境与记忆</a>
+        <a class="nav-link hide-sm" href="./index.html#region-ocr">框选识图</a>
         <a class="nav-link active" href="./support.html">使用帮助</a>
         <a class="nav-link" href="./privacy.html">隐私政策</a>
         <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer">添加至 Chrome</a>
@@ -255,39 +255,49 @@
 
   <section class="hero-band">
     <div class="hero-inner">
-      <div class="eyebrow">使用帮助 · Support</div>
+      <div class="eyebrow">使用帮助 · Support · v1.3</div>
       <h1>安装即用，专注阅读。</h1>
-      <p class="lead">全部能力运行在 Chrome 浏览器内部，无需额外安装桌面客户端或后台服务。</p>
+      <p class="lead">全部能力（含 0.2ms 离线词库与本地 WebAssembly 框选识图）均运行在 Chrome 浏览器内部，无需额外安装桌面客户端或本地服务。</p>
     </div>
   </section>
 
   <main class="content">
     <article class="faq-item">
       <div class="faq-num">01</div>
-      <h2>如何指词即译与四级划词？ / Hold-to-Peek &amp; 4-Level Selection</h2>
-      <p>在任意网页按住 <code>Option / Alt</code> 键并将光标移向陌生英文单词，释义与音标会随之轻柔浮现，松手自动隐去（移入卡片可固定以便点读或点击<code>词海 ›</code> 直达侧边栏条目；在偏好设置中可切换为 <code>Control</code> 或 <code>Shift</code>）。直接划选文本则可按选区长度自动适配 <strong>单词（词性 + 语境 + 记忆方法）</strong>、<strong>短语翻译（语境 + 固定搭配）</strong>、<strong>整句翻译（固定搭配）</strong> 与 <strong>段落翻译（语境摘要）</strong> 四种卡片，并支持沉浸跟随、浅色与深色三种主题。</p>
-      <p>Hold <code>Option / Alt</code> (customizable to <code>Control</code> or <code>Shift</code> in Side Panel Preferences) to peek words, or move into the card to pin and open it in Word Ocean. Selecting text automatically adapts between Word, Phrase, Sentence, and Paragraph cards with optional <code>Immersive</code>, <code>Light</code>, or <code>Dark</code> card themes.</p>
+      <h2>如何指词即译、四级划词与拖框离线识图？ / Hover-Peek, Selection &amp; Offline Region OCR</h2>
+      <p>在任意网页按住 <code>⌥ Option</code>（Windows 为 <code>Alt</code>，可在侧边栏偏好设置中切换为 <code>Control</code> 或 <code>Shift</code>）并将光标移向陌生英文单词，释义与音标会在 0.2ms 内轻柔浮现，松手自动隐去（移入卡片可固定点读或直达词海）。直接划选文本可按长度自动适配 <strong>单词（词性 + 语境 + 记忆方法）</strong>、<strong>短语（语境 + 固定搭配）</strong>、<strong>整句（固定搭配）</strong> 与 <strong>段落（语境摘要）</strong> 四种卡片，并支持沉浸跟随、浅色与深色三种主题。</p>
+      <p><strong>离线框选识图（v1.3）：</strong>面对图片、幻灯片、架构图或视频帧中无法选中的文字，只需按住 <code>⌥ Option</code> + <strong>鼠标左键拖框</strong>即可调用内置 WebAssembly 本地 <code>PP-OCRv6</code> 引擎离线识字，直出语境词卡，并支持点击卡片上的<strong>一键复制</strong>按钮直接复制识别出的原文。截图仅在本地离屏沙盒处理，绝不上传服务器，关闭词卡即销毁。</p>
+      <p>Hold <code>⌥ Option / Alt</code> (customizable to <code>Control</code> or <code>Shift</code>) to hover-peek words in 0.2ms, or select text for adaptive Word, Phrase, Sentence, and Paragraph cards. To read text inside images, slides, or paused video frames, hold <code>⌥ Option</code> + <strong>left-click drag</strong> for 100% local WASM (<code>PP-OCRv6</code>) OCR with instant translation and <strong>1-tap copy</strong> of the recognized text — screenshots never leave your device.</p>
     </article>
 
     <article class="faq-item">
       <div class="faq-num">02</div>
-      <h2>如何开启 AI 语境精讲？ / Contextual AI Analysis</h2>
-      <p>基础词典释义与词根记忆在本地 0.2ms 内即可呈现；语境上下文、固定搭配与语境摘要采用单次稳定绘制设计，避免阅读中途文字跳变。开箱即内置本地与快速兜底解析；若在侧边栏偏好设置中填入自有 Gemini、DeepSeek、OpenAI、OpenRouter 或兼容 Custom Base URL API Key，即可解锁深度上下文语境推理与语义聚类分析，并配备超时自动熔断保护。</p>
-      <p>Core glosses and morphological hooks render in 0.2ms, while contextual meanings, collocations, and summaries paint in a single stable pass with no mid-read text jumping. Works out of the box with fast fallback, and unlocks deeper contextual analysis when you bring your own Gemini, DeepSeek, OpenAI, OpenRouter, or custom OpenAI-compatible API key.</p>
+      <h2>如何在 Chrome 原生 PDF 中识图并自动去水印？ / Native Chrome PDF OCR &amp; Watermark Suppression</h2>
+      <p>在 Chrome 内置 PDF 查看器（包括在线 <code>.pdf</code> 论文或本地打开的 PDF 文档）中，浏览器会限制普通网页划词脚本注入。此时只需按下全局快捷键 <code>Alt+Shift+S</code>（可在 <code>chrome://extensions/shortcuts</code> 自定义），即可瞬间打开框选识图视图；拖框识别后支持一键复制原文、点读与收藏，按 <code>Esc</code> 即可返回原 PDF 页面。</p>
+      <p><strong>内置自动 PDF 去水印：</strong>针对带有斜向浅灰姓名、工号或「机密 / Confidential」水印的 PDF 文档，本地 OCR 引擎内置双层对比度与置信度过滤机制，能够自动忽略低对比度水印噪点，精准提取清晰正文；若您刻意框选浅灰色 UI 标签文字，也会自动回退原图识别，避免漏字。</p>
+      <p>Inside Chrome’s native PDF viewer (online or local PDFs), press <code>Alt+Shift+S</code> (customizable at <code>chrome://extensions/shortcuts</code>) to launch the instant Region OCR view — drag to recognize, 1-tap copy, or translate, then press <code>Esc</code> to return. Built-in <strong>automatic PDF watermark suppression</strong> filters out faint diagonal watermarks while preserving clean body text, with automatic raw-image fallback when intentionally cropping low-contrast UI labels.</p>
     </article>
 
     <article class="faq-item">
       <div class="faq-num">03</div>
+      <h2>如何配置 AI 语境精讲与多服务商独立密钥？ / Contextual AI &amp; Per-Provider API Keys</h2>
+      <p>离线词典释义、词根记忆与本地框选识图均开箱即用，无需配置密钥。若在侧边栏「偏好设置」中填入您自己的 API Key，即可解锁深度上下文语境推理、长段提炼与语义聚类分析，并内置超时自动熔断保护。</p>
+      <p><strong>各平台独立保存 API Key：</strong>语点为 <strong>DeepSeek</strong>、<strong>Gemini</strong>、<strong>OpenAI</strong>、<strong>OpenRouter</strong> 以及 <strong>Custom Base URL</strong> 分别独立保存对应的 API Key 与模型设置，随时切换服务商也不会互相覆盖；全部密钥均严格保存在您本机浏览器的 <code>chrome.storage.local</code> 中，请求时直连对应服务商接口。</p>
+      <p>Offline lookup, morphological hooks, and local WASM OCR work out of the box with no API key required. To unlock deep contextual comprehension and paragraph summaries, configure your own key in Side Panel Preferences. Sema stores an <strong>independent API key per provider</strong> (<strong>DeepSeek</strong>, <strong>Gemini</strong>, <strong>OpenAI</strong>, <strong>OpenRouter</strong>, and <strong>Custom</strong> OpenAI-compatible Base URL) strictly in local browser storage so switching providers never overwrites saved keys.</p>
+    </article>
+
+    <article class="faq-item">
+      <div class="faq-num">04</div>
       <h2>如何使用多语言离线词库？ / Offline Lexicon Packs</h2>
       <p>扩展内置英汉等 8 大语种离线词包（共收录 32.7 万余词条）：英汉词库默认即开即用，在侧边栏「语言与离线词库」中可一键热挂载繁体中文、英语、日语、韩语、西班牙语、法语或德语离线词包，无需外网下载，纯离线环境下依然 0.2ms 瞬查。</p>
       <p>8 compressed offline lexicon packs (327k+ entries total across Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, and German) are bundled inside the extension. EN→ZH-CN is enabled by default, and additional packs mount locally in Side Panel Preferences with zero external network downloads.</p>
     </article>
 
     <article class="faq-item">
-      <div class="faq-num">04</div>
-      <h2>数据、侧边栏与导出保存在哪里？ / Side Panel, Storage &amp; Export</h2>
-      <p>侧边栏提供「词卡」「词海」与「星图」三视图。所有收藏的生词、语境例句、记忆方法、偏好设置与 API Key 均严格保存在您设备的 <code>chrome.storage.local</code> 与 <code>IndexedDB</code> 中，并可随时在侧边栏一键导出为整洁的 <code>sema-vocab-YYYY-MM-DD.md</code> Markdown 笔记。</p>
-      <p>Explore saved entries in the Side Panel's Card, Ocean, and Constellation tabs. All words, notes, preferences, and API keys stay strictly inside local browser storage, with one-click export to clean <code>sema-vocab-YYYY-MM-DD.md</code> Markdown anytime.</p>
+      <div class="faq-num">05</div>
+      <h2>词海、语义星图、书摘工坊与数据保存在哪里？ / Word Ocean, Galaxy, Share Studio &amp; Local Storage</h2>
+      <p>侧边栏提供「词卡」「词海」与「星图」三视图；点击词卡「分享」还可打开书摘分享工坊，生成纸韵卡片图片或可选公开短链（<code>usesema.com/c/...</code>）。所有收藏的生词、语境例句、记忆方法、偏好设置与各平台 API Key 均严格保存在您设备的 <code>chrome.storage.local</code> 与 <code>IndexedDB</code> 中，无需任何本地后台服务，并可随时一键导出为整洁的 <code>sema-vocab-YYYY-MM-DD.md</code> Markdown 笔记。</p>
+      <p>Explore saved entries across the Side Panel’s Card, Word Ocean, and Semantic Constellation views, or open Share Studio to generate paper-styled excerpt cards and optional short links (<code>usesema.com/c/...</code>). All vocabulary, preferences, and API keys stay strictly inside local browser storage with no local server required, and export cleanly to <code>sema-vocab-YYYY-MM-DD.md</code> Markdown anytime.</p>
     </article>
 
     <div class="contact-card">
