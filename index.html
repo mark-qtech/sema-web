@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>语点 Sema — 懂语境，更记得住。</title>
-  <meta name="description" content="语点 Sema v1.3：按住 Option 轻扫外文或拖框离线识图（本地 WASM PP-OCRv6），0.2ms 瞬出释义，AI 点破语境与记忆法，原生 PDF 自动去水印，查过的词自然汇成语义星群。" />
+  <meta name="description" content="语点 Sema v1.4：沉浸式英文视频双语字幕（支持 YouTube、Netflix、Bilibili、Coursera、Udemy、Vimeo 与本地视频及免费离线语音包）、按住 Option 悬停查词与离线拖框识图，0.2ms 瞬出释义，AI 点破语境与记忆法。" />
   <meta property="og:site_name" content="语点 Sema" />
   <meta property="og:title" content="语点 Sema — 懂语境，更记得住。" />
-  <meta property="og:description" content="按住 Option 轻扫查词或拖框离线识图，0.2ms 瞬出本意，AI 点破当前语境与记忆法，支持原生 PDF 自动去水印与一键复制。" />
+  <meta property="og:description" content="英文视频自动无框双语字幕与悬停柔和暂停查词，网页按住 Option 轻扫查词或拖框离线识图，0.2ms 瞬出本意，查过的词自然汇成语义星群。" />
   <meta property="og:url" content="https://usesema.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="语点 Sema — 懂语境，更记得住。" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="语点 Sema — 懂语境，更记得住。" />
-  <meta name="twitter:description" content="按住 Option 轻扫查词或拖框离线识图，0.2ms 瞬出本意，AI 点破当前语境与记忆法，支持原生 PDF 自动去水印与一键复制。" />
+  <meta name="twitter:description" content="英文视频自动无框双语字幕与悬停柔和暂停查词，网页按住 Option 轻扫查词或拖框离线识图，0.2ms 瞬出本意，查过的词自然汇成语义星群。" />
   <meta name="twitter:image" content="https://usesema.com/og-image.png" />
   <link rel="canonical" href="https://usesema.com/" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
@@ -85,13 +85,15 @@
       font-weight: 600;
       font-size: 14.5px;
       letter-spacing: -0.015em;
+      white-space: nowrap;
     }
     .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; }
-    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
     .nav-link {
       text-decoration: none;
       color: var(--muted);
       font-size: 12.5px;
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
     .nav-link:hover { color: var(--ink); }
@@ -130,11 +132,12 @@
       padding: 0 24px;
     }
     .chapter {
-      padding: 112px 0;
+      padding: 108px 0;
+      scroll-margin-top: 48px;
     }
     .chapter-head {
-      max-width: 720px;
-      margin: 0 auto 52px;
+      max-width: 740px;
+      margin: 0 auto 48px;
       text-align: center;
     }
     .eyebrow {
@@ -153,8 +156,8 @@
       margin-bottom: 14px;
     }
     .chapter-sub {
-      font-size: 17.5px;
-      line-height: 1.58;
+      font-size: 17.25px;
+      line-height: 1.6;
       color: var(--muted);
       letter-spacing: -0.01em;
     }
@@ -186,10 +189,10 @@
       margin-bottom: 18px;
     }
     .hero-sub {
-      font-size: clamp(17px, 2vw, 20px);
-      line-height: 1.56;
+      font-size: clamp(17px, 2vw, 19.5px);
+      line-height: 1.58;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto 30px;
       letter-spacing: -0.01em;
     }
@@ -267,12 +270,21 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      gap: 10px;
       border-bottom: 1px solid var(--line-soft);
       background: rgba(255, 255, 255, 0.94);
     }
     .dots { display: flex; gap: 7px; }
     .dots span { width: 10px; height: 10px; border-radius: 50%; background: #d2d2d7; }
-    .win-url { font-size: 12px; color: var(--caption); font-weight: 500; }
+    .win-url {
+      font-size: 12px;
+      color: var(--caption);
+      font-weight: 500;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .mod-indicator {
       justify-self: end;
       font-size: 11.5px;
@@ -494,6 +506,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 11.5px;
       color: var(--caption);
     }
@@ -510,6 +523,7 @@
       padding: 3px 8px;
       border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.14s ease;
     }
     .sc-collect:hover { background: var(--accent-soft); }
@@ -520,7 +534,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(0, 0, 0, 0.05);
+      background: rgba(0, 0, 0, 0.055);
       padding: 4px;
       border-radius: 980px;
       flex-wrap: wrap;
@@ -529,7 +543,10 @@
     .pill-bar-center {
       display: flex;
       justify-content: center;
-      margin-bottom: 36px;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
     }
     .seg-btn {
       appearance: none;
@@ -550,7 +567,351 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
-    /* Chapter 1 — Traditional vs Sema Context + Memory Comparison */
+    /* Chapter 01 — Immersive Cinema Video Subtitles (v1.4) */
+    .video-stage {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      border: 1px solid rgba(0, 0, 0, 0.055);
+      box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.08);
+    }
+    .cinema-shell {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      background: #0d1320;
+      box-shadow: 0 18px 40px -16px rgba(10, 20, 40, 0.24);
+    }
+    .cinema-top {
+      height: 38px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .hero-stage-grid > *,
+    .video-stage > *,
+    .compare-grid > *,
+    .ocr-stage > *,
+    .summary-stage > *,
+    .dual-grid > *,
+    .const-grid > * {
+      min-width: 0;
+    }
+    .cinema-sites {
+      font-weight: 500;
+      min-width: 0;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cinema-mode-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 980px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cinema-screen {
+      position: relative;
+      min-height: 286px;
+      padding: 18px 22px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: background 0.28s ease;
+    }
+    .cinema-screen.is-dark {
+      background:
+        radial-gradient(circle at 22% 24%, rgba(56, 152, 255, 0.24), transparent 52%),
+        radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.16), transparent 46%),
+        linear-gradient(160deg, #0b101b 0%, #131c2e 56%, #0c1220 100%);
+      color: #f8fafc;
+    }
+    .cinema-screen.is-bright {
+      background: linear-gradient(155deg, #f8fafc 0%, #edf2f7 100%);
+      color: #1e293b;
+    }
+    .cinema-hud {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cinema-pause-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 980px;
+      background: rgba(15, 23, 42, 0.56);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .cinema-screen.is-bright .cinema-pause-pill {
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+    }
+    .cinema-pause-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+    .cinema-hint-chip {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.72;
+    }
+    .cinema-visual {
+      position: relative;
+      z-index: 1;
+      margin: 14px 0 18px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cinema-stage-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.54;
+      margin-bottom: 6px;
+    }
+    .cinema-stage-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      opacity: 0.9;
+    }
+    .cinema-slide-bars {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 340px;
+    }
+    .cinema-slide-card {
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .cinema-screen.is-dark .cinema-slide-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: rgba(248, 250, 252, 0.72);
+    }
+    .cinema-screen.is-bright .cinema-slide-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      color: #475569;
+    }
+    .cinema-slide-card strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .cinema-screen.is-dark .cinema-slide-card strong { color: #e2e8f0; }
+    .cinema-screen.is-bright .cinema-slide-card strong { color: #0f172a; }
+
+    /* Borderless Cinema Subtitles + Smart Adaptive Backdrop */
+    .cinema-sub-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .cinema-sub-box {
+      max-width: 96%;
+      padding: 6px 10px;
+      border-radius: 14px;
+      transition: background-color 0.24s ease, border-color 0.24s ease, padding 0.24s ease, box-shadow 0.24s ease;
+    }
+    .cinema-sub-box.has-backdrop {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 11px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+    }
+    .sub-line-primary {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 1px 2px rgba(0, 0, 0, 0.9);
+      letter-spacing: -0.01em;
+    }
+    .sub-line-secondary {
+      margin-top: 4px;
+      font-size: 13.75px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(241, 245, 249, 0.88);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.68), 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+    .vid-w {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      text-shadow: inherit;
+      padding: 0 3px 1px;
+      border-radius: 5px;
+      border-bottom: 1.5px dotted rgba(125, 211, 252, 0.85);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .vid-w:hover, .vid-w.active {
+      background: rgba(56, 189, 248, 0.32);
+      border-bottom: 1.5px solid #38bdf8;
+    }
+
+    /* Authentic Player Control Strip with Sema Water Droplet */
+    .cinema-controls {
+      position: relative;
+      z-index: 3;
+    }
+    .cinema-scrub {
+      height: 3.5px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      margin-bottom: 9px;
+    }
+    .cinema-screen.is-bright .cinema-scrub { background: rgba(15, 23, 42, 0.14); }
+    .cinema-scrub-fill {
+      width: 34%;
+      height: 100%;
+      background: #0a84ff;
+      border-radius: 980px;
+    }
+    .cinema-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cinema-bar-left, .cinema-bar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cinema-time { opacity: 0.78; }
+    .cinema-cc-muted {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      opacity: 0.38;
+      letter-spacing: 0.03em;
+    }
+    .cinema-droplet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px 3px 7px;
+      border-radius: 980px;
+      background: rgba(0, 113, 227, 0.22);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+    .cinema-screen.is-bright .cinema-droplet-btn {
+      background: rgba(0, 113, 227, 0.1);
+      color: #0071e3;
+      border-color: rgba(0, 113, 227, 0.22);
+    }
+    .video-word-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--caption);
+    }
+    .video-word-chips {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .video-word-chip {
+      appearance: none;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .video-word-chip:hover { border-color: rgba(0, 113, 227, 0.35); color: var(--accent); }
+    .video-word-chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.055);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    .pillar-card strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .pillar-card span {
+      font-size: 13.25px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    /* Chapter 02 — Traditional vs Sema Context + Memory Comparison (on band-white) */
     .compare-grid {
       display: grid;
       grid-template-columns: 1fr 1.12fr;
@@ -566,12 +927,12 @@
       gap: 20px;
     }
     .compare-panel.old {
-      background: rgba(255, 255, 255, 0.66);
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, 0.05);
     }
     .compare-panel.sema {
       background: #ffffff;
-      border: 1px solid rgba(0, 113, 227, 0.14);
+      border: 1px solid rgba(0, 113, 227, 0.16);
       box-shadow: 0 24px 52px -18px rgba(0, 113, 227, 0.12);
     }
     .panel-tag {
@@ -590,7 +951,8 @@
       line-height: 1.72;
       color: var(--secondary);
       padding: 14px 16px;
-      background: var(--surface);
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
       border-radius: 14px;
       margin-bottom: 18px;
     }
@@ -647,16 +1009,17 @@
       margin-bottom: 2px;
     }
 
-    /* Chapter 2 — Offline Region OCR Stage */
+    /* Chapter 03 — Offline Region OCR Stage (on band-gray) */
     .ocr-stage {
-      background: var(--surface);
+      background: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 36px;
+      padding: 34px;
       display: grid;
       grid-template-columns: 1.06fr 0.94fr;
       gap: 32px;
       align-items: center;
-      border: 1px solid rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.055);
+      box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.07);
     }
     .ocr-viewport {
       border-radius: 20px;
@@ -682,6 +1045,10 @@
       align-items: center;
       gap: 8px;
       font-weight: 500;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .ocr-vp-pill {
       font-size: 11px;
@@ -853,32 +1220,8 @@
       color: var(--secondary);
       border: 1px solid rgba(0, 0, 0, 0.045);
     }
-    .ocr-pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 20px;
-    }
-    .ocr-pillar {
-      background: var(--surface);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      border-radius: 18px;
-      padding: 18px 20px;
-    }
-    .ocr-pillar strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .ocr-pillar span {
-      font-size: 13px;
-      line-height: 1.56;
-      color: var(--muted);
-    }
 
-    /* Chapter 4 — Paragraph Summary Stage */
+    /* Chapter 04 — Paragraph Summary Stage (on band-white) */
     .summary-stage {
       background: var(--surface);
       border-radius: var(--radius-xl);
@@ -923,9 +1266,11 @@
       color: var(--caption);
       display: flex;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Chapter 3 — 0.2ms Speed + Shortcut & 3-Zone Ambience */
+    /* Chapter 05 — 0.2ms Speed + Shortcut & 3-Zone Ambience (on band-gray) */
     .dual-grid {
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
@@ -972,7 +1317,6 @@
     }
     .bar-fill-fast { width: 6%; min-width: 14px; height: 100%; border-radius: 980px; background: var(--accent); }
     .bar-fill-slow { width: 84%; height: 100%; border-radius: 980px; background: #d2d2d7; }
-
     .studio-card h3 {
       font-size: 22px;
       font-weight: 700;
@@ -1057,6 +1401,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 8px;
       margin-bottom: 5px;
     }
     .amb-card-term { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
@@ -1073,13 +1418,12 @@
     .theme-warm .amb-card-ctx strong { color: #1a62b3; }
     .theme-light .amb-card-ctx strong { color: #0066cc; }
 
-    /* Chapter 5 — Constellation */
+    /* Chapter 06 — Pure Vocab Stage, Constellation & Share Studio (on band-white) */
     .const-shell {
-      background: #ffffff;
+      background: var(--surface);
       border-radius: 30px;
-      padding: 44px;
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 20px 48px -22px rgba(0, 0, 0, 0.08);
+      padding: 40px;
+      border: 1px solid rgba(0, 0, 0, 0.055);
     }
     .const-top {
       display: flex;
@@ -1100,13 +1444,13 @@
       height: 360px;
       border-radius: 18px;
       border: 1px solid rgba(0, 0, 0, 0.07);
-      background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+      background: #ffffff;
       overflow: hidden;
     }
     #constellation-canvas { width: 100%; height: 100%; display: block; }
     .insp-card {
       border-radius: 18px;
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid rgba(0, 0, 0, 0.06);
       padding: 24px;
       display: flex;
@@ -1141,6 +1485,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       color: var(--caption);
     }
@@ -1157,31 +1502,31 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .speak-pill:hover { background: var(--surface-hover); color: var(--accent); }
 
-    /* Quiet Spec Strip + Closing */
+    /* Quiet Spec Strip + Closing (on band-gray) */
     .spec-strip {
       max-width: 1060px;
       margin: 0 auto;
-      padding: 40px 24px;
+      padding: 44px 24px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
-      border-top: 1px solid var(--line-soft);
-      border-bottom: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line);
     }
     .spec-item strong {
       display: block;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
-    .spec-item span { font-size: 12.5px; color: var(--muted); }
+    .spec-item span { font-size: 12.5px; color: var(--muted); line-height: 1.5; display: block; }
     .closing {
-      padding: 84px 24px 92px;
+      padding: 80px 24px 88px;
       text-align: center;
     }
     .closing h2 {
@@ -1206,20 +1551,34 @@
     footer a:hover { color: var(--ink); }
 
     @media (max-width: 900px) {
-      .hero-stage-grid, .compare-grid, .ocr-stage, .ocr-pillars, .summary-stage, .dual-grid, .const-grid { grid-template-columns: 1fr; }
+      .hero-stage-grid, .video-stage, .compare-grid, .ocr-stage, .pillars-grid, .summary-stage, .dual-grid, .const-grid { grid-template-columns: 1fr; }
       .hero-stage-grid { padding: 24px; gap: 24px; }
-      .chapter { padding: 78px 0; }
+      .chapter { padding: 76px 0; }
       .const-shell { padding: 28px 20px; }
       .spec-strip { grid-template-columns: repeat(2, 1fr); }
       .nav-link.hide-sm { display: none; }
     }
     @media (max-width: 560px) {
+      .nav { padding: 0 14px; gap: 8px; }
+      .brand { font-size: 13.5px; gap: 6px; }
+      .brand svg { width: 22px; height: 22px; }
+      .nav-links { gap: 10px; }
+      .nav-link { font-size: 12px; }
+      .nav-cta { font-size: 11.5px; padding: 5px 11px; }
+      .container { padding: 0 16px; }
       .sema-win-notes { grid-template-columns: 1fr; }
-      .ocr-stage, .summary-stage { padding: 20px; }
-      .compare-panel { padding: 22px; }
-      .studio-card { padding: 24px 20px; }
+      .video-stage, .ocr-stage, .summary-stage { padding: 18px; }
+      .cinema-screen { padding: 14px 14px 12px; min-height: 260px; }
+      .cinema-stage-title { font-size: 16px; }
+      .sub-line-primary { font-size: 15.5px; }
+      .sub-line-secondary { font-size: 13px; }
+      .cinema-slide-bars { grid-template-columns: repeat(2, 1fr); }
+      .cinema-slide-bars .cinema-slide-card:last-child { display: none; }
+      .compare-panel { padding: 20px; }
+      .studio-card { padding: 22px 18px; }
       .win-bar { grid-template-columns: auto 1fr; }
       .mod-indicator { display: none; }
+      .spec-strip { grid-template-columns: 1fr; gap: 18px; }
     }
   </style>
 </head>
@@ -1234,10 +1593,10 @@
         <span>语点 Sema</span>
       </a>
       <div class="nav-links">
+        <a class="nav-link hide-sm" href="#video-subtitles" data-i18n="navVideo">视频字幕</a>
         <a class="nav-link hide-sm" href="#context-memory" data-i18n="navCtx">语境与记忆</a>
         <a class="nav-link hide-sm" href="#region-ocr" data-i18n="navOcr">框选识图</a>
         <a class="nav-link hide-sm" href="#speed-flow" data-i18n="navSpeed">速度与手感</a>
-        <a class="nav-link hide-sm" href="#summary" data-i18n="navSum">段落摘要</a>
         <a class="nav-link hide-sm" href="#constellation" data-i18n="navMap">语义星图</a>
         <a class="nav-link" href="./support.html" data-i18n="navSupport">使用帮助</a>
         <button class="lang-toggle" id="lang-btn" type="button">EN</button>
@@ -1257,14 +1616,14 @@
               <rect width="128" height="128" fill="url(#a-hero)"/><path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFF"/><path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF"/><path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF"/>
             </svg>
           </div>
-          <div class="eyebrow" data-i18n="heroEyebrow">语点 · Sema · v1.3</div>
+          <div class="eyebrow" data-i18n="heroEyebrow">语点 · Sema · v1.4</div>
           <h1 class="hero-title display" data-i18n="heroTitle">懂语境，更记得住。</h1>
-          <p class="hero-sub" id="hero-sub">按住 <span class="kbd-inline">⌥ Option</span> 轻扫外文或拖框识图，本地词库 0.2ms 瞬出释义，AI 点破当前语境与记忆法，松手即归于宁静。</p>
+          <p class="hero-sub" id="hero-sub">英文视频自动铺开透明无框双语字幕，网页按住 <span class="kbd-inline">⌥ Option</span> 轻扫查词或拖框识图——本地词库 0.2ms 瞬出释义，AI 点破语境与记忆法，松手归于宁静。</p>
           <div class="hero-actions">
             <a class="pill-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="heroCta">免费添加至 Chrome</a>
-            <a class="link-cta" href="#context-memory" data-i18n="heroMore">了解为什么更好用 →</a>
+            <a class="link-cta" href="#video-subtitles" data-i18n="heroMore">探索 v1.4 影院字幕 →</a>
           </div>
-          <div class="hero-caption" data-i18n="heroCap">v1.3 · Chrome · Edge · Arc · 完全免费 · 纯本地隐私存储</div>
+          <div class="hero-caption" data-i18n="heroCap">v1.4 · Chrome · Edge · Arc · 完全免费 · 纯本地隐私存储</div>
         </div>
 
         <div class="hero-stage">
@@ -1289,13 +1648,103 @@
       </div>
     </section>
 
-    <!-- CHAPTER 1: CONTEXT + MEMORY -->
-    <section class="chapter band-gray" id="context-memory">
+    <!-- CHAPTER 01: IMMERSIVE CINEMA VIDEO SUBTITLES (v1.4) -->
+    <section class="chapter band-gray" id="video-subtitles">
       <div class="container">
         <header class="chapter-head">
-          <div class="eyebrow" data-i18n="c1Eye">01 · 语境上下文 × 记忆方法</div>
+          <div class="eyebrow" data-i18n="cVidEye">01 · 沉浸式影院视频字幕 · v1.4 全新升级</div>
+          <h2 class="chapter-title display" data-i18n="cVidTitle">看原版视频，双语字幕静静浮现。</h2>
+          <p class="chapter-sub" data-i18n="cVidSub">在 YouTube、Netflix、Bilibili、Coursera、Udemy、Vimeo 与本地视频中，英文影片自动铺开透明无框双语字幕，中文视频则悄然隐形。按住 ⌥ Option 移向字幕单词或短语即可柔和暂停查词，一键收入词海与星图；无字幕英文视频还可按需下载约 30 MB 免费离线语音包，纯本地实时听译。</p>
+        </header>
+
+        <div class="pill-bar-center">
+          <div class="pill-bar" id="video-layout-pills" role="group" aria-label="Subtitle Style">
+            <button class="seg-btn active" type="button" data-vid-layout="bilingual" data-i18n="vidLayBi">双语</button>
+            <button class="seg-btn" type="button" data-vid-layout="zh-primary" data-i18n="vidLayZhP">译为主</button>
+            <button class="seg-btn" type="button" data-vid-layout="zh-only" data-i18n="vidLayZhO">仅译文</button>
+            <button class="seg-btn" type="button" data-vid-layout="en-only" data-i18n="vidLayEnO">仅英文</button>
+          </div>
+          <div class="pill-bar" id="video-scene-pills" role="group" aria-label="Scene Brightness">
+            <button class="seg-btn active" type="button" data-vid-scene="dark" data-i18n="vidSceneDark">暗场无框</button>
+            <button class="seg-btn" type="button" data-vid-scene="bright" data-i18n="vidSceneBright">亮底护眼</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div>
+            <div class="cinema-shell">
+              <div class="cinema-top">
+                <span class="cinema-sites" data-i18n="vidSites">YouTube · Netflix · Bilibili · Coursera · Udemy · Vimeo · 本地视频</span>
+                <span class="cinema-mode-pill" id="vid-mode-pill">暗场无框呼吸</span>
+              </div>
+              <div class="cinema-screen is-dark" id="cinema-screen">
+                <div class="cinema-hud">
+                  <span class="cinema-pause-pill"><span class="cinema-pause-dot"></span><span id="vid-pause-txt">已柔和暂停 · 松开 ⌥ 续播</span></span>
+                  <span class="cinema-hint-chip" data-i18n="vidTapHint">点击或悬停字幕单词预览查词</span>
+                </div>
+
+                <div class="cinema-visual" id="cinema-visual"></div>
+
+                <div class="cinema-sub-stage">
+                  <div class="cinema-sub-box" id="cinema-sub-box"></div>
+                </div>
+
+                <div class="cinema-controls">
+                  <div class="cinema-scrub"><div class="cinema-scrub-fill"></div></div>
+                  <div class="cinema-bar-row">
+                    <span class="cinema-bar-left">
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>
+                      <span class="cinema-time">12:48 / 38:15</span>
+                    </span>
+                    <span class="cinema-bar-right">
+                      <span class="cinema-cc-muted">CC</span>
+                      <span class="cinema-droplet-btn">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5C12 2.5 5.5 10.2 5.5 15C5.5 18.6 8.4 21.5 12 21.5C15.6 21.5 18.5 18.6 18.5 15C18.5 10.2 12 2.5 12 2.5Z"/></svg>
+                        <span>Sema</span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="video-word-bar">
+              <span data-i18n="vidWordPick">切换台词生词预览：</span>
+              <div class="video-word-chips" id="vid-word-chips">
+                <button type="button" class="video-word-chip" data-vid-word="resilient">resilient</button>
+                <button type="button" class="video-word-chip active" data-vid-word="paradigm">paradigm</button>
+                <button type="button" class="video-word-chip" data-vid-word="distill">distill</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sema-card" id="video-card" aria-live="polite"></aside>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <strong data-i18n="vidP1Title">4 种字幕样式 × 智能明暗底影</strong>
+            <span data-i18n="vidP1Desc">支持双语、译为主、仅译文、仅英文随时切换；暗场透明无框，遇到亮底课件自动浮出柔和磨砂暗底，中文视频保持隐形零打扰。</span>
+          </div>
+          <div class="pillar-card">
+            <strong data-i18n="vidP2Title">悬停柔和暂停，查词直通词海</strong>
+            <span data-i18n="vidP2Desc">按住 ⌥ Option 悬停字幕单词或拖选短语，视频柔和暂停并弹出语境词卡；收藏时自动记下视频时间点，松手无缝续播。</span>
+          </div>
+          <div class="pillar-card">
+            <strong data-i18n="vidP3Title">约 30 MB 免费本地离线语音包</strong>
+            <span data-i18n="vidP3Desc">无字幕英文视频与本地影片可按需下载免费离线语音包，语音全程在浏览器本机离线识别，绝不上传服务器，随时一键删除。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: CONTEXT + MEMORY -->
+    <section class="chapter band-white" id="context-memory">
+      <div class="container">
+        <header class="chapter-head">
+          <div class="eyebrow" data-i18n="c1Eye">02 · 语境上下文 × 记忆方法</div>
           <h2 class="chapter-title display" data-i18n="c1Title">不止查字典，更懂这一句。</h2>
-          <p class="chapter-sub" data-i18n="c1Sub">同一个词在不同文章里意思天差地别。语点不仅告诉你词典本意，还直接说清它在当前句子里指什么，再配一句过目不忘的记忆法。</p>
+          <p class="chapter-sub" data-i18n="c1Sub">同一个词在不同文章和影片里意思天差地别。语点不仅告诉你词典本意，还直接说清它在当前句子里指什么，再配一句过目不忘的记忆法。</p>
         </header>
 
         <div class="pill-bar-center">
@@ -1334,19 +1783,19 @@
       </div>
     </section>
 
-    <!-- CHAPTER 2: OFFLINE REGION OCR (v1.3) -->
-    <section class="chapter band-white" id="region-ocr">
+    <!-- CHAPTER 03: OFFLINE REGION OCR & PDF -->
+    <section class="chapter band-gray" id="region-ocr">
       <div class="container">
         <header class="chapter-head">
-          <div class="eyebrow" data-i18n="cOcrEye">02 · 离线框选识图 · v1.3 新特性</div>
+          <div class="eyebrow" data-i18n="cOcrEye">03 · 离线框选识图与 PDF</div>
           <h2 class="chapter-title display" data-i18n="cOcrTitle">图文与 PDF，框一下就懂。</h2>
-          <p class="chapter-sub" data-i18n="cOcrSub">按住 ⌥ Option 左键拖框，内置 WebAssembly 本地 PP-OCRv6 引擎毫秒离线识字，直出语境词卡与一键复制；原生 Chrome PDF 按 Alt+Shift+S 即可框选，并自动滤除水印干扰。</p>
+          <p class="chapter-sub" data-i18n="cOcrSub">按住 ⌥ Option 左键拖框，内置本地离线识图引擎毫秒识字，直出语境词卡与一键复制；原生 Chrome PDF 按 Alt+Shift+S 即可框选，并自动滤除水印干扰。</p>
         </header>
 
         <div class="pill-bar-center">
           <div class="pill-bar" id="ocr-pills">
             <button class="seg-btn active" type="button" data-ocr="slide" data-i18n="ocrTabSlide">幻灯片 / 图片</button>
-            <button class="seg-btn" type="button" data-ocr="video" data-i18n="ocrTabVideo">视频帧 / 字幕</button>
+            <button class="seg-btn" type="button" data-ocr="video" data-i18n="ocrTabVideo">视频画面 / 字幕</button>
             <button class="seg-btn" type="button" data-ocr="pdf" data-i18n="ocrTabPdf">原生 PDF · 自动去水印</button>
           </div>
         </div>
@@ -1356,16 +1805,16 @@
           <div class="sema-card" id="ocr-card" aria-live="polite"></div>
         </div>
 
-        <div class="ocr-pillars">
-          <div class="ocr-pillar">
-            <strong data-i18n="ocrP1Title">100% 本地 WASM (PP-OCRv6)</strong>
-            <span data-i18n="ocrP1Desc">裁切图像仅在浏览器离屏沙盒识字，绝不上传任何服务器，关闭词卡立即销毁。</span>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <strong data-i18n="ocrP1Title">100% 本地离线识字</strong>
+            <span data-i18n="ocrP1Desc">裁切图像仅在浏览器本机离线识字，绝不上传任何服务器，关闭词卡立即从内存销毁。</span>
           </div>
-          <div class="ocr-pillar">
+          <div class="pillar-card">
             <strong data-i18n="ocrP2Title">一键复制不可选文字</strong>
-            <span data-i18n="ocrP2Desc">架构图、PPT 截图与视频字幕中的英文，拖框识字后即可直译并一键复制原文。</span>
+            <span data-i18n="ocrP2Desc">架构图、PPT 截图与视频画面中的英文，拖框识字后即可直译并一键复制原文。</span>
           </div>
-          <div class="ocr-pillar">
+          <div class="pillar-card">
             <strong data-i18n="ocrP3Title">原生 PDF + 自动水印滤除</strong>
             <span data-i18n="ocrP3Desc">Chrome 原生 PDF 按 Alt+Shift+S 即刻识图，自动过滤浅色斜向水印，只保留清晰正文。</span>
           </div>
@@ -1373,11 +1822,41 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: 0.2ms LOCAL + SHORTCUT & 3-ZONE AMBIENCE -->
+    <!-- CHAPTER 04: PARAGRAPH SUMMARY -->
+    <section class="chapter band-white" id="summary">
+      <div class="container">
+        <header class="chapter-head">
+          <div class="eyebrow" data-i18n="c2Eye">04 · 段落摘要</div>
+          <h2 class="chapter-title display" data-i18n="c2Title">拒绝长篇大论，三秒抓重点。</h2>
+          <p class="chapter-sub" data-i18n="c2Sub">面对密密麻麻的英文技术文档与外刊长段，划选即得自然译文与高度凝练的「语境摘要」——一眼看清核心结论，再决定是否细读。</p>
+        </header>
+
+        <div class="pill-bar-center">
+          <div class="pill-bar" id="para-pills">
+            <button class="seg-btn active" type="button" data-para="p1" data-i18n="p1Btn">AI 工程博客长段</button>
+            <button class="seg-btn" type="button" data-para="p2" data-i18n="p2Btn">产品设计论文节选</button>
+          </div>
+        </div>
+
+        <div class="summary-stage">
+          <div class="raw-para-box">
+            <div class="raw-para-label" id="para-kicker"></div>
+            <p class="raw-para-text"><span class="raw-para-sel" id="para-source"></span></p>
+            <div class="raw-para-foot">
+              <span id="para-meta"></span>
+              <span data-i18n="paraSelected">已划选整段 · 自动触发段落卡</span>
+            </div>
+          </div>
+          <div class="sema-card" id="para-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: 0.2ms LOCAL + SHORTCUT & 3-ZONE AMBIENCE -->
     <section class="chapter band-gray" id="speed-flow">
       <div class="container">
         <header class="chapter-head">
-          <div class="eyebrow" data-i18n="c3Eye">03 · 0.2ms 本地词库 × 丝滑快捷键</div>
+          <div class="eyebrow" data-i18n="c3Eye">05 · 0.2ms 本地词库 × 丝滑快捷键</div>
           <h2 class="chapter-title display" data-i18n="c3Title">快到像本能，轻到不打扰。</h2>
           <p class="chapter-sub" data-i18n="c3Sub">本地词库毫秒出词、快捷键松手即隐、卡片随页面浅白、暖纸、暗夜自然贴合——这就是语点对极简克制的回答。</p>
         </header>
@@ -1432,50 +1911,20 @@
             </div>
             <div>
               <h3 class="display" data-i18n="sCard2Title">丝滑快捷键，融入每一页</h3>
-              <p class="desc" data-i18n="sCard2Desc">自由选择触发键，按住轻扫查词、按住拖框识图、松手即隐；独立 Shadow DOM 隔离排版，卡片色调自动贴合页面背景。</p>
+              <p class="desc" data-i18n="sCard2Desc">自由选择触发键，按住轻扫查词、按住拖框识图、松手即隐；独立样式隔离不改写原网页排版，卡片色调自动贴合页面背景。</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 4: PARAGRAPH SUMMARY -->
-    <section class="chapter band-white" id="summary">
+    <!-- CHAPTER 06: PURE VOCAB STAGE, WORD OCEAN, CONSTELLATION & SHARE STUDIO -->
+    <section class="chapter band-white" id="constellation">
       <div class="container">
         <header class="chapter-head">
-          <div class="eyebrow" data-i18n="c2Eye">04 · 段落摘要</div>
-          <h2 class="chapter-title display" data-i18n="c2Title">拒绝长篇大论，三秒抓重点。</h2>
-          <p class="chapter-sub" data-i18n="c2Sub">面对密密麻麻的英文技术文档与外刊长段，划选即得自然译文与高度凝练的「语境摘要」——一眼看清核心结论，再决定是否细读。</p>
-        </header>
-
-        <div class="pill-bar-center">
-          <div class="pill-bar" id="para-pills">
-            <button class="seg-btn active" type="button" data-para="p1" data-i18n="p1Btn">AI 工程博客长段</button>
-            <button class="seg-btn" type="button" data-para="p2" data-i18n="p2Btn">产品设计论文节选</button>
-          </div>
-        </div>
-
-        <div class="summary-stage">
-          <div class="raw-para-box">
-            <div class="raw-para-label" id="para-kicker"></div>
-            <p class="raw-para-text"><span class="raw-para-sel" id="para-source"></span></p>
-            <div class="raw-para-foot">
-              <span id="para-meta"></span>
-              <span data-i18n="paraSelected">已划选整段 · 自动触发段落卡</span>
-            </div>
-          </div>
-          <div class="sema-card" id="para-card"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 5: WORD OCEAN, CONSTELLATION & SHARE STUDIO -->
-    <section class="chapter band-gray" id="constellation">
-      <div class="container">
-        <header class="chapter-head">
-          <div class="eyebrow" data-i18n="c4Eye">05 · 词海、语义星图与书摘工坊</div>
+          <div class="eyebrow" data-i18n="c4Eye">06 · 纯净词卡舞台、词海、星图与书摘工坊</div>
           <h2 class="chapter-title display" data-i18n="c4Title">查过的词，汇成你的星群。</h2>
-          <p class="chapter-sub" data-i18n="c4Sub">生词不再沉睡在枯燥列表里。每收入词海的一个词，都会按语义自动落位成群，还可随时打开书摘分享工坊，生成纸韵卡片或分享短链。</p>
+          <p class="chapter-sub" data-i18n="c4Sub">侧边栏前台只保留纯净无打扰的「词卡」「词海」与「星图」三视图——无论来自网页、PDF 还是视频字幕（附带回跳时间点），每个生词都按语义自动落位成群，还可随时打开书摘分享工坊，生成纸韵卡片或分享短链。</p>
         </header>
 
         <div class="const-shell">
@@ -1501,8 +1950,8 @@
                 <div class="insp-hook" id="insp-hook"></div>
               </div>
               <div class="insp-foot">
-                <span data-i18n="inspHint">支持语义星图漫游与书摘分享工坊</span>
-                <button class="speak-pill" id="insp-speak" type="button" style="background:#ffffff;">🔊 <span data-i18n="inspSpeak">朗读</span></button>
+                <span data-i18n="inspHint">支持视频时间点回跳与书摘分享工坊</span>
+                <button class="speak-pill" id="insp-speak" type="button">🔊 <span data-i18n="inspSpeak">朗读</span></button>
               </div>
             </aside>
           </div>
@@ -1511,16 +1960,16 @@
     </section>
 
     <!-- QUIET SPECS + CLOSING -->
-    <section class="band-white">
+    <section class="band-gray">
       <div class="spec-strip">
-        <div class="spec-item"><strong data-i18n="sp1Num">本地 WASM 识图</strong><span data-i18n="sp1Desc">PP-OCRv6 拖框识字 · PDF 去水印 · 一键复制</span></div>
-        <div class="spec-item"><strong data-i18n="sp2Num">32.7 万+ 离线词库</strong><span data-i18n="sp2Desc">8 语种 0.2ms 瞬查 · 4 级自适应词卡</span></div>
-        <div class="spec-item"><strong data-i18n="sp3Num">多模型独立密钥</strong><span data-i18n="sp3Desc">DeepSeek · Gemini · OpenAI · Custom，各自本地独立保存</span></div>
-        <div class="spec-item"><strong data-i18n="sp4Num">词海 · 星图 · 书摘</strong><span data-i18n="sp4Desc">纯本地零追踪 · 书摘分享工坊 · 一键导出 Markdown</span></div>
+        <div class="spec-item"><strong data-i18n="sp1Num">影院双语字幕</strong><span data-i18n="sp1Desc">4 种样式 · 悬停暂停查词 · 约 30 MB 免费离线语音包</span></div>
+        <div class="spec-item"><strong data-i18n="sp2Num">32.7 万+ 离线词库</strong><span data-i18n="sp2Desc">8 语种 0.2ms 瞬查 · 4 级自适应语境词卡</span></div>
+        <div class="spec-item"><strong data-i18n="sp3Num">离线框选识图</strong><span data-i18n="sp3Desc">图片、幻灯片与原生 PDF 自动去水印 · 一键复制</span></div>
+        <div class="spec-item"><strong data-i18n="sp4Num">纯净词海 · 星图 · 书摘</strong><span data-i18n="sp4Desc">多模型独立密钥 · 纯本地零追踪 · 一键导出 Markdown</span></div>
       </div>
 
       <div class="closing">
-        <h2 class="display" data-i18n="closeTitle">准备好了，让外文阅读回归心流。</h2>
+        <h2 class="display" data-i18n="closeTitle">准备好了，让英文阅读与观影回归心流。</h2>
         <a class="pill-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="heroCta">免费添加至 Chrome</a>
       </div>
     </section>
@@ -1538,93 +1987,154 @@
 
   <script>
     (function () {
-      var lang = 'zh';
+      function getInitialLang() {
+        try {
+          var q = new URLSearchParams(window.location.search).get('lang');
+          if (q === 'en' || q === 'zh') return q;
+          var saved = window.localStorage.getItem('semaWebLang');
+          if (saved === 'en' || saved === 'zh') return saved;
+        } catch (e) {}
+        return 'zh';
+      }
+
+      var lang = getInitialLang();
       var activeKeyName = '⌥ Option';
 
       var I18N = {
         zh: {
-          navCtx: '语境与记忆', navOcr: '框选识图', navSpeed: '速度与手感', navSum: '段落摘要', navMap: '语义星图', navSupport: '使用帮助', navCta: '添加至 Chrome',
-          heroEyebrow: '语点 · Sema · v1.3', heroTitle: '懂语境，更记得住。',
-          heroSubHtml: '按住 <span class="kbd-inline">⌥ Option</span> 轻扫外文或拖框识图，本地词库 0.2ms 瞬出释义，AI 点破当前语境与记忆法，松手即归于宁静。',
-          heroCta: '免费添加至 Chrome', heroMore: '了解为什么更好用 →', heroCap: 'v1.3 · Chrome · Edge · Arc · 完全免费 · 纯本地隐私存储',
+          navVideo: '视频字幕', navCtx: '语境与记忆', navOcr: '框选识图', navSpeed: '速度与手感', navMap: '语义星图', navSupport: '使用帮助', navCta: '添加至 Chrome',
+          heroEyebrow: '语点 · Sema · v1.4', heroTitle: '懂语境，更记得住。',
+          heroSubHtml: '英文视频自动铺开透明无框双语字幕，网页按住 <span class="kbd-inline">⌥ Option</span> 轻扫查词或拖框识图——本地词库 0.2ms 瞬出释义，AI 点破语境与记忆法，松手归于宁静。',
+          heroCta: '免费添加至 Chrome', heroMore: '探索 v1.4 影院字幕 →', heroCap: 'v1.4 · Chrome · Edge · Arc · 完全免费 · 纯本地隐私存储',
           modIdle: '⌥ Option 轻扫试玩', modDown: '⌥ Option 已按下',
           stageHint: '悬停或点击上方蓝虚线单词预览词卡；按住键盘 ⌥ Option 键可感受真实扩展触发手感。',
-          c1Eye: '01 · 语境上下文 × 记忆方法', c1Title: '不止查字典，更懂这一句。',
-          c1Sub: '同一个词在不同文章里意思天差地别。语点不仅告诉你词典本意，还直接说清它在当前句子里指什么，再配一句过目不忘的记忆法。',
+          cVidEye: '01 · 沉浸式影院视频字幕 · v1.4 全新升级', cVidTitle: '看原版视频，双语字幕静静浮现。',
+          cVidSub: '在 YouTube、Netflix、Bilibili、Coursera、Udemy、Vimeo 与本地视频中，英文影片自动铺开透明无框双语字幕，中文视频则悄然隐形。按住 ⌥ Option 移向字幕单词或短语即可柔和暂停查词，一键收入词海与星图；无字幕英文视频还可按需下载约 30 MB 免费离线语音包，纯本地实时听译。',
+          vidLayBi: '双语', vidLayZhP: '译为主', vidLayZhO: '仅译文', vidLayEnO: '仅英文',
+          vidSceneDark: '暗场无框', vidSceneBright: '亮底护眼',
+          vidSites: 'YouTube · Netflix · Bilibili · Coursera · Udemy · Vimeo · 本地视频',
+          vidModeDark: '暗场无框呼吸', vidModeBright: '智能磨砂暗底',
+          vidPause: '已柔和暂停 · 松开 ⌥ 续播', vidTapHint: '点击或悬停字幕单词预览查词',
+          vidWordPick: '切换台词生词预览：',
+          vidCollectAt: '💧 收入词海 @12:48', vidCollectedAt: '✓ 已收入词海 @12:48',
+          vidP1Title: '4 种字幕样式 × 智能明暗底影', vidP1Desc: '支持双语、译为主、仅译文、仅英文随时切换；暗场透明无框，遇到亮底课件自动浮出柔和磨砂暗底，中文视频保持隐形零打扰。',
+          vidP2Title: '悬停柔和暂停，查词直通词海', vidP2Desc: '按住 ⌥ Option 悬停字幕单词或拖选短语，视频柔和暂停并弹出语境词卡；收藏时自动记下视频时间点，松手无缝续播。',
+          vidP3Title: '约 30 MB 免费本地离线语音包', vidP3Desc: '无字幕英文视频与本地影片可按需下载免费离线语音包，语音全程在浏览器本机离线识别，绝不上传服务器，随时一键删除。',
+          c1Eye: '02 · 语境上下文 × 记忆方法', c1Title: '不止查字典，更懂这一句。',
+          c1Sub: '同一个词在不同文章和影片里意思天差地别。语点不仅告诉你词典本意，还直接说清它在当前句子里指什么，再配一句过目不忘的记忆法。',
           oldTag: '传统词典查词 · 脱离语境', semaTag: '✦ 语点 · Sema — 语境精讲 + 一眼记忆法',
           win1Title: '语境上下文', win1Desc: '跳过生硬套译，直接点破词在当前句子的真实落点。',
           win2Title: '记忆方法', win2Desc: '一句词源或画面联想，看完脑子里立刻留下钩子。',
-          cOcrEye: '02 · 离线框选识图 · v1.3 新特性', cOcrTitle: '图文与 PDF，框一下就懂。',
-          cOcrSub: '按住 ⌥ Option 左键拖框，内置 WebAssembly 本地 PP-OCRv6 引擎毫秒离线识字，直出语境词卡与一键复制；原生 Chrome PDF 按 Alt+Shift+S 即可框选，并自动滤除水印干扰。',
-          ocrTabSlide: '幻灯片 / 图片', ocrTabVideo: '视频帧 / 字幕', ocrTabPdf: '原生 PDF · 自动去水印',
-          ocrP1Title: '100% 本地 WASM (PP-OCRv6)', ocrP1Desc: '裁切图像仅在浏览器离屏沙盒识字，绝不上传任何服务器，关闭词卡立即销毁。',
-          ocrP2Title: '一键复制不可选文字', ocrP2Desc: '架构图、PPT 截图与视频字幕中的英文，拖框识字后即可直译并一键复制原文。',
+          cOcrEye: '03 · 离线框选识图与 PDF', cOcrTitle: '图文与 PDF，框一下就懂。',
+          cOcrSub: '按住 ⌥ Option 左键拖框，内置本地离线识图引擎毫秒识字，直出语境词卡与一键复制；原生 Chrome PDF 按 Alt+Shift+S 即可框选，并自动滤除水印干扰。',
+          ocrTabSlide: '幻灯片 / 图片', ocrTabVideo: '视频画面 / 字幕', ocrTabPdf: '原生 PDF · 自动去水印',
+          ocrP1Title: '100% 本地离线识字', ocrP1Desc: '裁切图像仅在浏览器本机离线识字，绝不上传任何服务器，关闭词卡立即从内存销毁。',
+          ocrP2Title: '一键复制不可选文字', ocrP2Desc: '架构图、PPT 截图与视频画面中的英文，拖框识字后即可直译并一键复制原文。',
           ocrP3Title: '原生 PDF + 自动水印滤除', ocrP3Desc: 'Chrome 原生 PDF 按 Alt+Shift+S 即刻识图，自动过滤浅色斜向水印，只保留清晰正文。',
-          ocrCopy: '复制文本', ocrCopied: '✓ 已复制', ocrRawLabel: '本地识别原文', ocrTransLabel: '语境直译', ocrFoot: '本地 WASM (PP-OCRv6) · 截图不上传', ocrDiscard: '关闭即销毁',
+          ocrCopy: '复制文本', ocrCopied: '✓ 已复制', ocrRawLabel: '本地识别原文', ocrTransLabel: '语境直译', ocrFoot: '本地离线识图 · 截图不上传', ocrDiscard: '关闭即销毁',
           c2Eye: '04 · 段落摘要', c2Title: '拒绝长篇大论，三秒抓重点。',
           c2Sub: '面对密密麻麻的英文技术文档与外刊长段，划选即得自然译文与高度凝练的「语境摘要」——一眼看清核心结论，再决定是否细读。',
           p1Btn: 'AI 工程博客长段', p2Btn: '产品设计论文节选', paraSelected: '已划选整段 · 自动触发段落卡',
-          c3Eye: '03 · 0.2ms 本地词库 × 丝滑快捷键', c3Title: '快到像本能，轻到不打扰。',
+          c3Eye: '05 · 0.2ms 本地词库 × 丝滑快捷键', c3Title: '快到像本能，轻到不打扰。',
           c3Sub: '本地词库毫秒出词、快捷键松手即隐、卡片随页面浅白、暖纸、暗夜自然贴合——这就是语点对极简克制的回答。',
           fastLabel: '语点本地离线词库', fastVal: '0.2 ms · 断网即查', slowLabel: '传统云端划词插件', slowVal: '600 – 1200 ms · 等待转圈',
           sCard1Title: '本地词库，毫秒级响应', sCard1Desc: '内置 32.7 万余离线词条，无需等待网络往返。手指按下快捷键的瞬间，音标与核心释义已稳稳落在光标旁。',
           ambLight: '纯白', ambWarm: '暖纸', ambDark: '暗夜',
-          sCard2Title: '丝滑快捷键，融入每一页', sCard2Desc: '自由选择触发键，按住轻扫查词、按住拖框识图、松手即隐；独立 Shadow DOM 隔离排版，卡片色调自动贴合页面背景。',
-          c4Eye: '05 · 词海、语义星图与书摘工坊', c4Title: '查过的词，汇成你的星群。',
-          c4Sub: '生词不再沉睡在枯燥列表里。每收入词海的一个词，都会按语义自动落位成群，还可随时打开书摘分享工坊，生成纸韵卡片或分享短链。',
+          sCard2Title: '丝滑快捷键，融入每一页', sCard2Desc: '自由选择触发键，按住轻扫查词、按住拖框识图、松手即隐；独立样式隔离不改写原网页排版，卡片色调自动贴合页面背景。',
+          c4Eye: '06 · 纯净词卡舞台、词海、星图与书摘工坊', c4Title: '查过的词，汇成你的星群。',
+          c4Sub: '侧边栏前台只保留纯净无打扰的「词卡」「词海」与「星图」三视图——无论来自网页、PDF 还是视频字幕（附带回跳时间点），每个生词都按语义自动落位成群，还可随时打开书摘分享工坊，生成纸韵卡片或分享短链。',
           clAll: '全部', clSys: '系统工程', clCog: '认知语感', clAcad: '学术表达', clFlow: '阅读心流',
-          inspHint: '支持语义星图漫游与书摘分享工坊', inspSpeak: '朗读',
-          sp1Num: '本地 WASM 识图', sp1Desc: 'PP-OCRv6 拖框识字 · PDF 去水印 · 一键复制',
-          sp2Num: '32.7 万+ 离线词库', sp2Desc: '8 语种 0.2ms 瞬查 · 4 级自适应词卡',
-          sp3Num: '多模型独立密钥', sp3Desc: 'DeepSeek · Gemini · OpenAI · Custom，各自本地独立保存',
-          sp4Num: '词海 · 星图 · 书摘', sp4Desc: '纯本地零追踪 · 书摘分享工坊 · 一键导出 Markdown',
-          closeTitle: '准备好了，让外文阅读回归心流。',
+          inspHint: '支持视频时间点回跳与书摘分享工坊', inspSpeak: '朗读',
+          sp1Num: '影院双语字幕', sp1Desc: '4 种样式 · 悬停暂停查词 · 约 30 MB 免费离线语音包',
+          sp2Num: '32.7 万+ 离线词库', sp2Desc: '8 语种 0.2ms 瞬查 · 4 级自适应语境词卡',
+          sp3Num: '离线框选识图', sp3Desc: '图片、幻灯片与原生 PDF 自动去水印 · 一键复制',
+          sp4Num: '纯净词海 · 星图 · 书摘', sp4Desc: '多模型独立密钥 · 纯本地零追踪 · 一键导出 Markdown',
+          closeTitle: '准备好了，让英文阅读与观影回归心流。',
           footSupport: '使用帮助', footPrivacy: '隐私政策', footContact: '联系我们', footStore: 'Chrome 应用商店',
           ctxTag: '语境上下文', hookTag: '记忆方法', localMeta: '0.2ms 本地词库',
           collectIdle: '💧 收入词海', collectSaved: '✓ 已收入词海', semaBadge: '一扫即懂 · 一眼记住',
           paraTitle: '段落翻译', sumTag: '语境摘要'
         },
         en: {
-          navCtx: 'Context', navOcr: 'Region OCR', navSpeed: 'Speed', navSum: 'Summary', navMap: 'Constellation', navSupport: 'Support', navCta: 'Add to Chrome',
-          heroEyebrow: 'Sema · Contextual Lexicon · v1.3', heroTitle: 'Read in context. Remember at a glance.',
-          heroSubHtml: 'Hold <span class="kbd-inline">⌥ Option</span> to sweep words or drag-capture any image — 0.2ms local lookup, sharp contextual meaning, and offline WASM OCR that vanish on release.',
-          heroCta: 'Add to Chrome — Free', heroMore: 'See why it feels different →', heroCap: 'v1.3 · Chrome · Edge · Arc · Free · 100% Local-First Privacy',
+          navVideo: 'Subtitles', navCtx: 'Context', navOcr: 'Region OCR', navSpeed: 'Speed', navMap: 'Constellation', navSupport: 'Support', navCta: 'Add to Chrome',
+          heroEyebrow: 'Sema · Contextual Lexicon · v1.4', heroTitle: 'Read in context. Remember at a glance.',
+          heroSubHtml: 'Cinema-grade bilingual subtitles on English videos, plus hold <span class="kbd-inline">⌥ Option</span> on any webpage to sweep words or drag-capture images — 0.2ms local lookup, sharp contextual meaning, and calm flow.',
+          heroCta: 'Add to Chrome — Free', heroMore: 'Explore v1.4 Video Subtitles →', heroCap: 'v1.4 · Chrome · Edge · Arc · Free · 100% Local-First Privacy',
           modIdle: '⌥ Option to Peek', modDown: '⌥ Option Held',
           stageHint: 'Hover or click dotted words above to preview; hold physical ⌥ Option to feel the native gesture.',
-          c1Eye: '01 · In-Context Meaning × Memory Hooks', c1Title: 'Beyond definitions. Built for this sentence.',
-          c1Sub: 'Polysemous words shift meaning across domains. Sema pairs core dictionary sense with what the word means right here — plus a one-line hook that sticks.',
+          cVidEye: '01 · Cinema Video Subtitles · New in v1.4', cVidTitle: 'Watch in English. Subtitles that stay out of your way.',
+          cVidSub: 'Borderless, transparent bilingual subtitles appear automatically on English videos across YouTube, Netflix, Bilibili, Coursera, Udemy, Vimeo, and local files — while staying invisible on native-language videos. Hold ⌥ Option over any word or phrase to gently pause and save straight to Word Ocean & Constellation, or add the free ~30 MB offline voice pack for uncaptioned videos.',
+          vidLayBi: 'Dual', vidLayZhP: 'Tr First', vidLayZhO: 'Tr Only', vidLayEnO: 'EN Only',
+          vidSceneDark: 'Dark Scene', vidSceneBright: 'Bright Slide',
+          vidSites: 'YouTube · Netflix · Bilibili · Coursera · Udemy · Vimeo · Local Videos',
+          vidModeDark: 'Borderless Cinema', vidModeBright: 'Smart Frosted Backdrop',
+          vidPause: 'Paused · Release ⌥ to resume', vidTapHint: 'Click or hover any subtitle word',
+          vidWordPick: 'Preview subtitle words:',
+          vidCollectAt: '💧 Collect @12:48', vidCollectedAt: '✓ Saved @12:48',
+          vidP1Title: '4 Styles × Smart Adaptive Backdrop', vidP1Desc: 'Switch between Dual, Tr First, Tr Only, and EN Only anytime. Borderless on dark cinema frames, frosted dark glass on bright slides, and hidden on native videos.',
+          vidP2Title: 'Hover Soft-Pause into Word Ocean', vidP2Desc: 'Hold ⌥ Option to hover a word or sweep a phrase — playback gently pauses for instant context lookup, saves with the video timestamp, and resumes on release.',
+          vidP3Title: 'Free ~30 MB Offline Voice Pack', vidP3Desc: 'Download the optional free ~30 MB voice pack once for uncaptioned English videos or local files — processed 100% on your device with zero audio uploads, removable anytime.',
+          c1Eye: '02 · In-Context Meaning × Memory Hooks', c1Title: 'Beyond definitions. Built for this sentence.',
+          c1Sub: 'Polysemous words shift meaning across articles and talks. Sema pairs core dictionary sense with what the word means right here — plus a one-line hook that sticks.',
           oldTag: 'Traditional Dictionary · Out of Context', semaTag: '✦ Sema — Contextual Sense + Instant Hook',
           win1Title: 'Contextual Meaning', win1Desc: 'Skips literal mismatches and pinpoints exact intent in this sentence.',
           win2Title: 'Memory Hook', win2Desc: 'Concise etymology or visual imagery so the word stays in mind.',
-          cOcrEye: '02 · Offline Region OCR · New in v1.3', cOcrTitle: 'Drag any image, slide, or PDF.',
-          cOcrSub: 'Hold ⌥ Option and drag over any image, slide, or video frame — local WASM PP-OCRv6 recognizes text offline with 1-tap copy and instant lookup. Press Alt+Shift+S on native Chrome PDFs with automatic watermark suppression.',
+          cOcrEye: '03 · Offline Region OCR & PDF', cOcrTitle: 'Drag any image, slide, or PDF.',
+          cOcrSub: 'Hold ⌥ Option and drag over any image, slide, or video frame — built-in on-device OCR recognizes text offline with 1-tap copy and instant lookup. Press Alt+Shift+S on native Chrome PDFs with automatic watermark suppression.',
           ocrTabSlide: 'Slide / Image', ocrTabVideo: 'Video Frame', ocrTabPdf: 'Native PDF · De-watermark',
-          ocrP1Title: '100% Local WASM (PP-OCRv6)', ocrP1Desc: 'Cropped regions stay inside an offscreen WebAssembly sandbox — never uploaded, discarded on close.',
+          ocrP1Title: '100% On-Device Offline OCR', ocrP1Desc: 'Cropped regions are recognized entirely locally inside Chrome — never uploaded and immediately discarded on close.',
           ocrP2Title: '1-Tap Copy Unselectable Text', ocrP2Desc: 'Extract and copy text directly from architecture diagrams, slides, and paused video frames.',
           ocrP3Title: 'Native PDF + Watermark Suppression', ocrP3Desc: 'Press Alt+Shift+S in Chrome’s PDF viewer; faint diagonal watermarks are filtered out automatically.',
-          ocrCopy: 'Copy text', ocrCopied: '✓ Copied', ocrRawLabel: 'Recognized Locally', ocrTransLabel: 'In-Context Translation', ocrFoot: 'Local WASM (PP-OCRv6) · Zero Upload', ocrDiscard: 'Discarded on close',
+          ocrCopy: 'Copy text', ocrCopied: '✓ Copied', ocrRawLabel: 'Recognized Locally', ocrTransLabel: 'In-Context Translation', ocrFoot: 'On-Device Offline OCR · Zero Upload', ocrDiscard: 'Discarded on close',
           c2Eye: '04 · Paragraph Summary', c2Title: 'Skip the wall of text. Grasp the point in seconds.',
           c2Sub: 'Select any dense paragraph in docs or essays to get a clean translation alongside a distilled 1-line takeaway and key bullets.',
           p1Btn: 'AI Engineering Blog', p2Btn: 'Design Systems Paper', paraSelected: 'Full paragraph selected · Auto summary card',
-          c3Eye: '03 · 0.2ms Offline Lexicon × Tactile Shortcut', c3Title: 'Fast as reflex. Quiet by design.',
+          c3Eye: '05 · 0.2ms Offline Lexicon × Tactile Shortcut', c3Title: 'Fast as reflex. Quiet by design.',
           c3Sub: 'Sub-millisecond local lookup, release-to-vanish modifiers, and clean glass cards that adapt naturally to Light, Warm Paper, and Dark pages.',
           fastLabel: 'Sema Local Offline Lexicon', fastVal: '0.2 ms · Works Offline', slowLabel: 'Cloud-Only Lookup Extensions', slowVal: '600 – 1200 ms · Spinner Lag',
           sCard1Title: 'Local Lexicon, 0.2ms Response', sCard1Desc: '327,000+ offline entries bundled locally — phonetics and core sense appear beside your cursor with zero network wait.',
           ambLight: 'Light', ambWarm: 'Warm', ambDark: 'Dark',
-          sCard2Title: 'Fluid Modifier Key, Zero Clutter', sCard2Desc: 'Pick Option, Control, or Shift to hover-peek or drag-capture OCR — isolated inside Shadow DOM so layouts never shift.',
-          c4Eye: '05 · Word Ocean, Galaxy & Share Studio', c4Title: 'Every lookup gathers into your constellation.',
-          c4Sub: 'Collected words never rot in a flat list — they gather in Word Ocean, cluster automatically into an interactive semantic galaxy, and turn into paper-styled excerpt cards in Share Studio.',
+          sCard2Title: 'Fluid Modifier Key, Zero Clutter', sCard2Desc: 'Pick Option, Control, or Shift to hover-peek or drag-capture OCR — cleanly isolated so webpage layouts never shift.',
+          c4Eye: '06 · Distraction-Free Vocab Stage, Ocean & Galaxy', c4Title: 'Every lookup gathers into your constellation.',
+          c4Sub: 'Your Side Panel stays a calm, distraction-free stage focused strictly on Vocab Card, Word Ocean, and Semantic Constellation. Words saved from articles, PDFs, or videos (with jump-back timestamps) cluster automatically — and turn into paper-styled cards in Share Studio.',
           clAll: 'All', clSys: 'Systems', clCog: 'Cognition', clAcad: 'Academic', clFlow: 'Reading Flow',
-          inspHint: 'Semantic galaxy & Share Studio cards', inspSpeak: 'Speak',
-          sp1Num: 'Offline WASM OCR', sp1Desc: 'PP-OCRv6 region OCR · PDF de-watermark · 1-tap copy',
-          sp2Num: '327k+ Offline Lexicon', sp2Desc: '8 languages at 0.2ms · 4-level adaptive cards',
-          sp3Num: 'Per-Provider API Keys', sp3Desc: 'DeepSeek · Gemini · OpenAI · Custom stored locally',
-          sp4Num: 'Ocean · Galaxy · Share', sp4Desc: 'Zero telemetry · Share Studio · 1-click Markdown',
-          closeTitle: 'Ready to read in unbroken flow?',
+          inspHint: 'Video timestamps & Share Studio cards', inspSpeak: 'Speak',
+          sp1Num: 'Cinema Subtitles', sp1Desc: '4 styles · Hover soft-pause · Free ~30 MB offline voice pack',
+          sp2Num: '327k+ Offline Lexicon', sp2Desc: '8 languages in 0.2ms · 4-level adaptive cards',
+          sp3Num: 'Offline Region OCR', sp3Desc: 'Images, slides & native PDF de-watermark · 1-tap copy',
+          sp4Num: 'Pure Ocean · Galaxy · Share', sp4Desc: 'Per-provider keys · Zero tracking · 1-click Markdown',
+          closeTitle: 'Ready to read and watch in unbroken flow?',
           footSupport: 'Support', footPrivacy: 'Privacy', footContact: 'Contact', footStore: 'Chrome Web Store',
           ctxTag: 'In Context', hookTag: 'Memory Hook', localMeta: '0.2ms Local Lexicon',
           collectIdle: '💧 Save to Ocean', collectSaved: '✓ Saved', semaBadge: 'Understand & Remember',
           paraTitle: 'Paragraph', sumTag: 'Key Takeaway'
+        }
+      };
+
+      var VIDEO_WORDS = {
+        resilient: {
+          word: 'resilient', ipa: 'UK /rɪˈzɪl.jənt/ · US /rɪˈzɪl.jənt/', pos: 'adj.',
+          gloss: '有韧性的；稳健抗压的', glossEn: 'able to recover quickly; robust under stress',
+          ctx: '指面对复杂变化与故障仍能保持稳定的<span class="kw">稳健系统能力</span>。',
+          ctxEn: 'Describes a <span class="kw">robust design</span> that keeps working smoothly when conditions shift.',
+          hook: '<strong>re-</strong>（回）+ <strong>salire</strong>（跳）→ 受压后迅速回弹 → 稳健有韧性',
+          hookEn: '<strong>re-</strong> (back) + <strong>salire</strong> (leap) → springing back under load'
+        },
+        paradigm: {
+          word: 'paradigm', ipa: 'UK /ˈpær.ə.daɪm/ · US /ˈper.ə.daɪm/', pos: 'n.',
+          gloss: '范式；思维与方法典范', glossEn: 'typical pattern, model, or mental framework',
+          ctx: '指团队用来拆解工程问题的一套底层<span class="kw">共识范式与方法论</span>。',
+          ctxEn: 'Refers to the foundational <span class="kw">working model</span> guiding how a team solves problems.',
+          hook: '<strong>para-</strong>（并列展示）+ <strong>deigma</strong>（样本）→ 摆在旁边的标准样板 → 范式',
+          hookEn: '<strong>para-</strong> (beside) + <strong>deigma</strong> (sample) → model held up as a pattern'
+        },
+        distill: {
+          word: 'distill', ipa: 'UK /dɪˈstɪl/ · US /dɪˈstɪl/', pos: 'v.',
+          gloss: '提炼；萃取核心精华', glossEn: 'extract the essential meaning or core signal',
+          ctx: '指从海量杂乱反馈中过滤干扰、萃取出关键的<span class="kw">核心信号</span>。',
+          ctxEn: 'Means filtering away noise to <span class="kw">extract</span> the few signals that truly matter.',
+          hook: '<strong>de-</strong>（向下）+ <strong>stilla</strong>（水滴）→ 蒸馏凝结出最纯净的一滴 → 提炼精华',
+          hookEn: '<strong>de-</strong> (down) + <strong>stilla</strong> (drop) → condensing down to pure drops'
         }
       };
 
@@ -1728,7 +2238,7 @@
         { word: 'harness', ipa: '/ˈhɑːr.nɪs/', gloss: 'n. 控制底座；运行框架', glossEn: 'n. Execution control framework', cluster: '系统工程', x: 0.22, y: 0.27, hook: '<strong>马具挽具</strong> → 驾驭系统稳定出力的运行控制底座。', hookEn: '<strong>Horse harness</strong> → software control layer.' },
         { word: 'guardrails', ipa: '/ˈɡɑːrd.reɪlz/', gloss: 'n. 安全护栏；边界约束', glossEn: 'n. Protective safety boundaries', cluster: '系统工程', x: 0.14, y: 0.43, hook: '<strong>guard</strong>（守护）+ <strong>rail</strong>（栏杆）→ 保护专注的稳定边界。', hookEn: '<strong>guard + rail</strong> → dependable boundary.' },
         { word: 'latency', ipa: '/ˈleɪ.tən.si/', gloss: 'n. 响应延迟', glossEn: 'n. Response time delay', cluster: '系统工程', x: 0.31, y: 0.18, hook: '<strong>lat-</strong>（潜伏隐藏）→ 请求发出到返回间的等待耗时。', hookEn: '<strong>lat-</strong> (hidden) → interval before response.' },
-        { word: 'sandbox', ipa: '/ˈsænd.bɑːks/', gloss: 'n. 隔离沙盒', glossEn: 'n. Isolated execution boundary', cluster: '系统工程', x: 0.30, y: 0.41, hook: '<strong>sand</strong> + <strong>box</strong> → 互不干扰的安全隔离区。', hookEn: '<strong>sand + box</strong> → Shadow DOM style isolation.' },
+        { word: 'sandbox', ipa: '/ˈsænd.bɑːks/', gloss: 'n. 隔离沙盒', glossEn: 'n. Isolated execution boundary', cluster: '系统工程', x: 0.30, y: 0.41, hook: '<strong>sand</strong> + <strong>box</strong> → 互不干扰的安全隔离区。', hookEn: '<strong>sand + box</strong> → clean isolated boundary.' },
         { word: 'ephemeral', ipa: '/ɪˈfem.ɚ.əl/', gloss: 'adj. 短暂的；瞬息即逝的', glossEn: 'adj. Fleeting; short-lived', cluster: '认知语感', x: 0.72, y: 0.24, hook: '<strong>e-</strong>（出）+ <strong>hemera</strong>（一天）→ 只存在一天的 → 转瞬即逝。', hookEn: '<strong>e-</strong> (out) + <strong>hemera</strong> (day) → lasting a day.' },
         { word: 'serendipity', ipa: '/ˌser.ənˈdɪp.ə.t̬i/', gloss: 'n. 不期而遇的惊喜', glossEn: 'n. Unexpected fortunate discovery', cluster: '认知语感', x: 0.84, y: 0.35, hook: '源自《锡兰三王子》童话——凭<strong>洞察力</strong>偶得珍宝的好运。', hookEn: 'Three Princes of Serendip — lucky insight.' },
         { word: 'nuance', ipa: '/ˈnuː.ɑːns/', gloss: 'n. 细微语义差别', glossEn: 'n. Subtle shade of meaning', cluster: '认知语感', x: 0.62, y: 0.36, hook: '法语 <strong>nues</strong>（薄云）→ 词义间如薄云明暗般的微妙差别。', hookEn: 'French <strong>nues</strong> (clouds) → subtle shading.' },
@@ -1749,8 +2259,8 @@
         slide: {
           barZh: 'Keynote Slide · ⌥ Option + 左键拖框',
           barEn: 'Keynote Slide · ⌥ Option + Drag',
-          pillZh: '100% 本地 WASM',
-          pillEn: '100% Local WASM',
+          pillZh: '100% 本地离线',
+          pillEn: '100% On-Device',
           tagZh: '⌥ Option 拖框识图',
           tagEn: '⌥ Option Region Crop',
           kicker: 'SYSTEM ARCHITECTURE · SLIDE 12',
@@ -1758,8 +2268,8 @@
           raw: 'Ephemeral sandboxes isolate tool execution without persisting transient state.',
           titleZh: '框选识图 · 整句翻译',
           titleEn: 'Region OCR · Sentence',
-          metaZh: '10 词 · 48ms 本地识别',
-          metaEn: '10 words · 48ms local OCR',
+          metaZh: '10 词 · 本地离线识别',
+          metaEn: '10 words · Local offline OCR',
           transZh: '临时沙盒将工具执行过程彻底隔离，且不持久化任何瞬态数据。',
           transEn: 'Short-lived sandboxes cleanly isolate each tool call without saving transient state.',
           noteZh: '自动提取幻灯片截图中的 <span class="kw">不可选中文本</span>，直出释义并支持一键复制原文。',
@@ -1768,7 +2278,7 @@
         video: {
           barZh: 'Tech Talk · 14:22 · ⌥ Option + 左键拖框',
           barEn: 'Tech Talk · 14:22 · ⌥ Option + Drag',
-          pillZh: '视频帧离线识字',
+          pillZh: '视频画面离线识字',
           pillEn: 'Offline Video Frame OCR',
           tagZh: '⌥ Option 拖框识图',
           tagEn: '⌥ Option Region Crop',
@@ -1777,12 +2287,12 @@
           raw: 'Fine-grained rubrics ameliorate grading drift across model upgrades.',
           titleZh: '框选识图 · 整句翻译',
           titleEn: 'Region OCR · Sentence',
-          metaZh: '9 词 · 52ms 本地识别',
-          metaEn: '9 words · 52ms local OCR',
+          metaZh: '9 词 · 本地离线识别',
+          metaEn: '9 words · Local offline OCR',
           transZh: '细粒度评分准则能够有效缓解模型升级带来的打分漂移。',
           transEn: 'Explicit fine-grained rubrics reduce scoring drift when upgrading underlying models.',
-          noteZh: '暂停视频即可拖框识别字幕或演示代码，重点术语 <span class="kw">rubrics / ameliorate</span> 一眼看透。',
-          noteEn: 'Pause any talk to capture subtitles or slides — decode terms like <span class="kw">rubrics & ameliorate</span> instantly.'
+          noteZh: '暂停视频即可拖框识别硬编码字幕或演示代码，重点术语 <span class="kw">rubrics / ameliorate</span> 一眼看透。',
+          noteEn: 'Pause any talk to capture burned-in captions or slides — decode terms like <span class="kw">rubrics & ameliorate</span> instantly.'
         },
         pdf: {
           barZh: 'Chrome 原生 PDF · Alt+Shift+S',
@@ -1800,13 +2310,16 @@
           metaEn: 'Watermark filtered · Clean body',
           transZh: '涉及安全性、可用性与保密性准则——截至 2026 年 6 月 30 日',
           transEn: 'Covers Security, Availability, and Confidentiality criteria — as of June 30, 2026.',
-          noteZh: '内置双层去水印算法，自动忽略斜向浅灰 <span class="kw">CONFIDENTIAL · DRAFT</span> 水印，仅保留清晰正文。',
-          noteEn: 'Dual-layer suppression strips faint diagonal <span class="kw">CONFIDENTIAL · DRAFT</span> watermarks automatically.'
+          noteZh: '内置低对比度去水印滤除，自动忽略斜向浅灰 <span class="kw">CONFIDENTIAL · DRAFT</span> 水印，仅保留清晰正文。',
+          noteEn: 'Automatic watermark suppression strips faint diagonal <span class="kw">CONFIDENTIAL · DRAFT</span> watermarks cleanly.'
         }
       };
 
       var collected = {};
       var heroWord = 'harness';
+      var vidLayout = 'bilingual';
+      var vidScene = 'dark';
+      var vidWord = 'paradigm';
       var cmpWord = 'harness';
       var activeOcr = 'slide';
       var ocrCopiedTimer = null;
@@ -1833,10 +2346,14 @@
         return '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M12 5.5a3.5 3.5 0 0 1 0 5"/></svg>';
       }
 
-      function renderWordCardHtml(w, withCollect) {
+      function renderWordCardHtml(w, opts) {
         var isZh = lang === 'zh';
         var tr = t();
         var isSaved = Boolean(collected[w.word]);
+        var metaText = (opts && opts.meta) ? opts.meta : tr.localMeta;
+        var collectIdle = (opts && opts.collectIdle) ? opts.collectIdle : tr.collectIdle;
+        var collectSaved = (opts && opts.collectSaved) ? opts.collectSaved : tr.collectSaved;
+        var withCollect = Boolean(opts && opts.withCollect);
         return (
           '<div class="sc-head">' +
             '<div><div class="sc-term">' + w.word + '</div><div class="sc-ipa">' + w.ipa + '</div></div>' +
@@ -1849,9 +2366,9 @@
             '<div class="sc-hook-wrap"><div class="sc-eyebrow muted">' + tr.hookTag + '</div><div class="sc-hook">' + (isZh ? w.hook : w.hookEn) + '</div></div>' +
           '</div>' +
           '<div class="sc-foot">' +
-            '<span>' + tr.localMeta + '</span>' +
+            '<span>' + metaText + '</span>' +
             (withCollect
-              ? '<button type="button" class="sc-collect' + (isSaved ? ' saved' : '') + '" data-collect="' + w.word + '">' + (isSaved ? tr.collectSaved : tr.collectIdle) + '</button>'
+              ? '<button type="button" class="sc-collect' + (isSaved ? ' saved' : '') + '" data-collect="' + w.word + '">' + (isSaved ? collectSaved : collectIdle) + '</button>'
               : '<span style="color:var(--accent);font-weight:600;">' + tr.semaBadge + '</span>') +
           '</div>'
         );
@@ -1861,10 +2378,82 @@
         var el = document.getElementById('hero-card');
         var w = WORDS[heroWord];
         el.classList.add('switching');
-        el.innerHTML = renderWordCardHtml(w, true);
+        el.innerHTML = renderWordCardHtml(w, { withCollect: true });
         setTimeout(function () { el.classList.remove('switching'); }, 80);
         document.querySelectorAll('[data-hero-word]').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-hero-word') === heroWord);
+        });
+      }
+
+      function buildVidWordBtn(w) {
+        return '<button type="button" class="vid-w' + (vidWord === w ? ' active' : '') + '" data-vid-word="' + w + '">' + w + '</button>';
+      }
+
+      function renderVideoShowcase() {
+        var tr = t();
+        var screen = document.getElementById('cinema-screen');
+        var visual = document.getElementById('cinema-visual');
+        var subBox = document.getElementById('cinema-sub-box');
+        var modePill = document.getElementById('vid-mode-pill');
+        var pauseTxt = document.getElementById('vid-pause-txt');
+
+        screen.className = 'cinema-screen ' + (vidScene === 'bright' ? 'is-bright' : 'is-dark');
+        modePill.textContent = vidScene === 'bright' ? tr.vidModeBright : tr.vidModeDark;
+        pauseTxt.textContent = tr.vidPause;
+
+        if (vidScene === 'bright') {
+          visual.innerHTML =
+            '<div class="cinema-stage-kicker">STANFORD LECTURE · SLIDE 18</div>' +
+            '<div class="cinema-stage-title display">Designing Systems That Age Gracefully</div>' +
+            '<div class="cinema-slide-bars">' +
+              '<div class="cinema-slide-card"><strong>Signal</strong>Clear mental model</div>' +
+              '<div class="cinema-slide-card"><strong>Resilience</strong>Calm failure bounds</div>' +
+              '<div class="cinema-slide-card"><strong>Focus</strong>Zero visual noise</div>' +
+            '</div>';
+        } else {
+          visual.innerHTML =
+            '<div class="cinema-stage-kicker">KEYNOTE TALK · 4K CINEMA</div>' +
+            '<div class="cinema-stage-title display">Clarity Over Noise in Modern Engineering</div>' +
+            '<div class="cinema-slide-bars">' +
+              '<div class="cinema-slide-card"><strong>01 · Paradigm</strong>Shared engineering intuition</div>' +
+              '<div class="cinema-slide-card"><strong>02 · Distill</strong>Keep what truly matters</div>' +
+              '<div class="cinema-slide-card"><strong>03 · Flow</strong>Never break concentration</div>' +
+            '</div>';
+        }
+
+        var enLine = 'A ' + buildVidWordBtn('resilient') + ' ' + buildVidWordBtn('paradigm') + ' helps teams ' + buildVidWordBtn('distill') + ' signal from noise.';
+        var zhLine = '稳健的范式能帮助团队从噪声中提炼出真正的信号。';
+
+        subBox.className = 'cinema-sub-box' + (vidScene === 'bright' ? ' has-backdrop' : '');
+        if (vidLayout === 'bilingual') {
+          subBox.innerHTML = '<div class="sub-line-primary">' + enLine + '</div><div class="sub-line-secondary">' + zhLine + '</div>';
+        } else if (vidLayout === 'zh-primary') {
+          subBox.innerHTML = '<div class="sub-line-primary">' + zhLine + '</div><div class="sub-line-secondary">' + enLine + '</div>';
+        } else if (vidLayout === 'zh-only') {
+          subBox.innerHTML = '<div class="sub-line-primary">' + zhLine + '</div>';
+        } else {
+          subBox.innerHTML = '<div class="sub-line-primary">' + enLine + '</div>';
+        }
+
+        var vw = VIDEO_WORDS[vidWord];
+        var vCard = document.getElementById('video-card');
+        vCard.classList.add('switching');
+        vCard.innerHTML = renderWordCardHtml(vw, {
+          withCollect: true,
+          meta: 'YouTube · 12:48',
+          collectIdle: tr.vidCollectAt,
+          collectSaved: tr.vidCollectedAt
+        });
+        setTimeout(function () { vCard.classList.remove('switching'); }, 80);
+
+        document.querySelectorAll('#video-layout-pills .seg-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-vid-layout') === vidLayout);
+        });
+        document.querySelectorAll('#video-scene-pills .seg-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-vid-scene') === vidScene);
+        });
+        document.querySelectorAll('#vid-word-chips .video-word-chip').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-vid-word') === vidWord);
         });
       }
 
@@ -1875,7 +2464,7 @@
         document.getElementById('cmp-old-word').textContent = w.word;
         document.getElementById('cmp-old-lines').innerHTML = isZh ? w.oldLines : w.oldLinesEn;
         document.getElementById('cmp-old-pain').textContent = isZh ? w.oldPain : w.oldPainEn;
-        document.getElementById('cmp-sema-card').innerHTML = renderWordCardHtml(w, false);
+        document.getElementById('cmp-sema-card').innerHTML = renderWordCardHtml(w, { withCollect: false });
         document.querySelectorAll('#cmp-pills .seg-btn').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-cmp') === cmpWord);
         });
@@ -2026,6 +2615,7 @@
           if (tr[k]) el.textContent = tr[k];
         });
         renderHeroCard();
+        renderVideoShowcase();
         renderCompare();
         renderOcr();
         renderPara();
@@ -2037,12 +2627,19 @@
 
       document.getElementById('lang-btn').addEventListener('click', function () {
         lang = lang === 'zh' ? 'en' : 'zh';
+        try { window.localStorage.setItem('semaWebLang', lang); } catch (e) {}
         applyLang();
       });
 
       document.addEventListener('click', function (e) {
         var sp = e.target.closest('[data-speak]');
         if (sp) { speak(sp.getAttribute('data-speak')); return; }
+        var vwBtn = e.target.closest('[data-vid-word]');
+        if (vwBtn) {
+          vidWord = vwBtn.getAttribute('data-vid-word');
+          renderVideoShowcase();
+          return;
+        }
         var cp = e.target.closest('[data-copy-ocr]');
         if (cp) {
           var txt = cp.getAttribute('data-copy-ocr') || '';
@@ -2065,8 +2662,34 @@
           var key = col.getAttribute('data-collect');
           collected[key] = !collected[key];
           renderHeroCard();
+          renderVideoShowcase();
           drawConstellation();
         }
+      });
+
+      document.getElementById('cinema-sub-box').addEventListener('mouseover', function (e) {
+        var vwBtn = e.target.closest('[data-vid-word]');
+        if (vwBtn) {
+          var nextW = vwBtn.getAttribute('data-vid-word');
+          if (nextW && nextW !== vidWord) {
+            vidWord = nextW;
+            renderVideoShowcase();
+          }
+        }
+      });
+
+      document.querySelectorAll('#video-layout-pills .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          vidLayout = btn.getAttribute('data-vid-layout');
+          renderVideoShowcase();
+        });
+      });
+
+      document.querySelectorAll('#video-scene-pills .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          vidScene = btn.getAttribute('data-vid-scene');
+          renderVideoShowcase();
+        });
       });
 
       document.querySelectorAll('[data-hero-word]').forEach(function (btn) {
