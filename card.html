@@ -20,7 +20,8 @@
   <meta name="twitter:image" content="https://usesema.com/og-image.png" />
   <link rel="canonical" href="https://usesema.com/card" />
   <!--SEMA_HEAD_META_END-->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='16' y1='0' x2='112' y2='128' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%232297FF'/%3E%3Cstop offset='100%25' stop-color='%230A6CFF'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect x='2' y='2' width='124' height='124' rx='28'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='2' width='124' height='124' fill='url(%23g)'/%3E%3Cpath d='M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z' fill='%23FFFFFF'/%3E%3Cpath d='M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z' fill='%23BCE1FF'/%3E%3Cpath d='M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z' fill='%23E6F3FF'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <!--SEMA_INJECTED_DATA-->
   <style>
@@ -1069,6 +1070,16 @@
         ) {
           return true;
         }
+        if (host.indexOf(':') !== -1) {
+          if (
+            host.indexOf('fc') === 0 ||
+            host.indexOf('fd') === 0 ||
+            host.indexOf('fe80:') === 0 ||
+            host.indexOf('::ffff:') === 0
+          ) {
+            return true;
+          }
+        }
         var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
         if (m) {
           var a = Number(m[1]);
@@ -1077,6 +1088,7 @@
           if (a === 169 && b === 254) return true;
           if (a === 192 && b === 168) return true;
           if (a === 172 && b >= 16 && b <= 31) return true;
+          if (a === 100 && b >= 64 && b <= 127) return true;
         }
         return false;
       }
@@ -1088,6 +1100,7 @@
         try {
           var parsed = new URL(trimmed);
           if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+          if (parsed.username || parsed.password) return '';
           if (isDisallowedHost(parsed.hostname)) return '';
           return parsed.toString().slice(0, 400);
         } catch (e) {
@@ -1166,13 +1179,38 @@
         return bytes;
       }
 
-      async function decompressDeflateRaw(bytes) {
+      async function decompressDeflateRaw(bytes, maxOutBytes) {
         if (typeof DecompressionStream === 'undefined') return null;
+        var limit = typeof maxOutBytes === 'number' && maxOutBytes > 0 ? maxOutBytes : 8192;
         try {
           var ds = new DecompressionStream('deflate-raw');
           var stream = new Blob([bytes]).stream().pipeThrough(ds);
-          var buf = await new Response(stream).arrayBuffer();
-          return new Uint8Array(buf);
+          var reader = stream.getReader();
+          var chunks = [];
+          var total = 0;
+          try {
+            while (true) {
+              var step = await reader.read();
+              if (step.done) break;
+              var val = step.value;
+              if (!val || !val.byteLength) continue;
+              total += val.byteLength;
+              if (total > limit) {
+                try { await reader.cancel(); } catch (ignore) {}
+                return null;
+              }
+              chunks.push(val);
+            }
+          } finally {
+            reader.releaseLock();
+          }
+          var merged = new Uint8Array(total);
+          var offset = 0;
+          for (var i = 0; i < chunks.length; i++) {
+            merged.set(chunks[i], offset);
+            offset += chunks[i].byteLength;
+          }
+          return merged;
         } catch (e) {
           return null;
         }

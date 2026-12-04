@@ -2,18 +2,33 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+/
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/support
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/privacy
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/card
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 /*.html
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 /favicon.svg
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /favicon.ico
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /apple-touch-icon.png
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000
 
 /og-image.png
   Cache-Control: public, max-age=604800

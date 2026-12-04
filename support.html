@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>使用帮助 · Support — 语点 · Sema</title>
-  <meta name="description" content="语点 Sema v1.4 使用帮助与常见问题：沉浸式视频双语字幕、约 30 MB 免费离线语音包、悬停柔和暂停查词、离线框选识图与原生 PDF 去水印、DeepSeek/Gemini/OpenAI 模型配置。" />
-  <meta property="og:site_name" content="语点 Sema" />
+  <meta name="description" content="语点 · Sema 使用帮助与常见问题：全网视频双语字幕、一键零权限本地语音听译（约 26 MB 本地模型）、悬停柔和暂停查词、PDF 与图片离线识词、多模型 BYOK 配置。" />
+  <meta property="og:site_name" content="语点 · Sema" />
   <meta property="og:title" content="使用帮助 · Support — 语点 · Sema" />
-  <meta property="og:description" content="语点 Sema v1.4 使用帮助与常见问题：沉浸式视频双语字幕、约 30 MB 免费离线语音包、悬停柔和暂停查词、离线框选识图与原生 PDF 去水印、多模型独立密钥配置。" />
+  <meta property="og:description" content="全网视频双语字幕、一键零权限本地语音听译、0.2ms 离线词库与 PDF/图片离线识词使用指南。" />
   <meta property="og:url" content="https://usesema.com/support" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -20,19 +20,26 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f5f5f7;
-      --ink: #1d1d1f;
-      --muted: #6e6e73;
-      --caption: #86868b;
+      --studio: #f7f8fa;
+      --studio-2: #f1f3f6;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #5b6370;
+      --caption: #7c8492;
       --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --accent-soft: rgba(0, 113, 227, 0.09);
-      --line: rgba(0, 0, 0, 0.08);
+      --accent-hover: #0062c8;
+      --accent-soft: #eef4ff;
+      --accent-ink: #1d5fd6;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-soft: rgba(15, 23, 42, 0.055);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.72;
@@ -42,18 +49,19 @@
     html[data-lang="zh"] .lang-en { display: none; }
     html[data-lang="en"] .lang-zh { display: none; }
 
+    /* Shared 52px Frosted Sticky Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      height: 48px;
-      background: rgba(255, 255, 255, 0.82);
+      z-index: 50;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid var(--line-soft);
     }
     .nav {
-      max-width: 1060px;
+      max-width: 1080px;
       height: 100%;
       margin: 0 auto;
       padding: 0 24px;
@@ -72,17 +80,14 @@
       font-size: 14.5px;
       letter-spacing: -0.015em;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
+    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; box-shadow: 0 1px 2px rgba(10, 108, 255, 0.18); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
     .nav-link {
       text-decoration: none;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
       transition: color 0.15s ease;
@@ -90,137 +95,145 @@
     .nav-link:hover, .nav-link.active { color: var(--ink); }
     .lang-toggle {
       appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--studio);
+      color: var(--ink-2);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 500;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
       cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-      transition: color 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .lang-toggle:hover { color: var(--ink); }
+    .lang-toggle:hover { background: var(--studio-2); border-color: rgba(15, 23, 42, 0.14); }
     .nav-cta {
       text-decoration: none;
       background: var(--accent);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 980px;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
       transition: background-color 0.15s ease;
     }
     .nav-cta:hover { background: var(--accent-hover); }
 
+    /* Hero Band */
     .hero-band {
-      background: var(--bg);
-      padding: 72px 24px 44px;
-      border-bottom: 1px solid var(--line);
+      background: var(--studio);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 64px 24px 44px;
     }
-    .hero-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
     .eyebrow {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--accent);
+      letter-spacing: 0.02em;
       margin-bottom: 10px;
     }
     h1 {
-      font-size: clamp(32px, 4.5vw, 44px);
+      font-size: clamp(30px, 4.2vw, 42px);
       font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
+      line-height: 1.14;
+      letter-spacing: -0.032em;
       margin-bottom: 14px;
+      color: var(--ink);
     }
     .lead {
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 650px;
       margin-bottom: 24px;
     }
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .quick-pill {
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 500;
-      color: var(--ink);
-      background: var(--surface);
+      color: var(--ink-2);
+      background: #ffffff;
+      border: 1px solid var(--line);
       padding: 6px 14px;
-      border-radius: 980px;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      border-radius: 999px;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
     .quick-pill:hover {
+      border-color: rgba(0, 113, 227, 0.35);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
+    /* FAQ Content */
     .content {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px 24px 96px;
+      padding: 20px 24px 92px;
     }
     .faq-item {
       padding: 32px 0;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 64px;
+      border-bottom: 1px solid var(--line-soft);
+      scroll-margin-top: 68px;
     }
     .faq-meta {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .faq-num {
       font-size: 12px;
       font-weight: 600;
       color: var(--caption);
       letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
     }
     .faq-tag {
       font-size: 11px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-ink);
       background: var(--accent-soft);
-      padding: 1px 9px;
-      border-radius: 980px;
+      padding: 2px 9px;
+      border-radius: 999px;
     }
     .faq-item h2 {
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       color: var(--ink);
-      line-height: 1.35;
+      line-height: 1.38;
     }
     .faq-item p {
       font-size: 15px;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 11px;
       overflow-wrap: break-word;
     }
     .faq-item p:last-child { margin-bottom: 0; }
     .faq-item strong { color: var(--ink); font-weight: 600; }
     code {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-family: var(--font-mono);
       font-size: 12.5px;
-      background: var(--surface);
+      background: var(--studio);
+      border: 1px solid var(--line-soft);
       color: var(--ink);
-      padding: 2px 7px;
+      padding: 1.5px 6.5px;
       border-radius: 6px;
       word-break: break-word;
     }
 
     .contact-card {
       margin-top: 40px;
-      background: var(--surface);
+      background: var(--studio);
+      border: 1px solid var(--line);
       border-radius: 22px;
       padding: 28px 30px;
       display: flex;
@@ -229,64 +242,59 @@
       gap: 20px;
       flex-wrap: wrap;
     }
-    .contact-card h3 {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 4px;
-    }
-    .contact-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .contact-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .contact-card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 4px; color: var(--ink); }
+    .contact-card p { font-size: 13.5px; color: var(--muted); }
+    .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .pill-btn {
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      padding: 9px 18px;
-      border-radius: 980px;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 999px;
       background: var(--accent);
       color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.15s ease;
     }
     .pill-btn:hover { background: var(--accent-hover); }
     .pill-btn.secondary {
       background: #ffffff;
       color: var(--ink);
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--line);
     }
+    .pill-btn.secondary:hover { background: var(--studio-2); }
 
     footer {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 22px 24px 40px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
+      border-top: 1px solid var(--line-soft);
+      padding: 24px 0 36px;
+      font-size: 12.5px;
       color: var(--caption);
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
-    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
-    footer a:hover { color: var(--ink); }
+    .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
 
-    @media (max-width: 780px) {
-      .nav-links .nav-link.hide-sm { display: none; }
-      .nav { padding: 0 14px; gap: 8px; }
-      .brand { font-size: 13.5px; gap: 6px; }
-      .brand svg { width: 22px; height: 22px; }
-      .nav-links { gap: 8px; }
-      .nav-link { font-size: 12px; }
-      .lang-toggle { padding: 4px 3px; font-size: 11.5px; }
-      .nav-cta { font-size: 11.5px; padding: 5px 10px; }
-      .hero-band { padding: 48px 18px 36px; }
-      .content { padding: 12px 18px 72px; }
+    @media (max-width: 720px) {
+      .nav, .footer-inner { padding: 0 16px; }
+      .hide-sm { display: none; }
+      .nav-right { gap: 10px; }
+      .nav-cta { padding: 0 11px; font-size: 12px; }
+      .hero-band { padding: 44px 16px 34px; }
+      .content { padding: 12px 16px 68px; }
       .contact-card { padding: 22px 18px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -294,7 +302,7 @@
   <header class="topbar">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="./index.html">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="sup-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#2297FF" />
@@ -309,31 +317,29 @@
             <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
           </g>
         </svg>
-        <span>语点 Sema</span>
+        <span data-i18n="brandName">语点 · Sema</span>
       </a>
-      <div class="nav-links">
-        <a class="nav-link hide-sm" href="./index.html#video-subtitles" data-i18n="navVideo">视频字幕</a>
-        <a class="nav-link hide-sm" href="./index.html#context-memory" data-i18n="navCtx">语境与记忆</a>
-        <a class="nav-link hide-sm" href="./index.html#region-ocr" data-i18n="navOcr">框选识图</a>
-        <a class="nav-link active" href="./support.html" data-i18n="navSupport">使用帮助</a>
-        <a class="nav-link" href="./privacy.html" data-i18n="navPrivacy">隐私政策</a>
-        <button class="lang-toggle" id="lang-btn" type="button">EN</button>
-        <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="navCta">添加至 Chrome</a>
+      <div class="nav-right">
+        <a class="nav-link hide-sm" href="./index.html#capabilities" data-i18n="navCap">核心能力</a>
+        <a class="nav-link hide-sm" href="./index.html#philosophy" data-i18n="navPhil">隐私理念</a>
+        <a class="nav-link active" href="./support.html" data-i18n="navHelp">使用帮助</a>
+        <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch language">中 / EN</button>
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noopener noreferrer" data-i18n="navCta">添加到 Chrome</a>
       </div>
     </nav>
   </header>
 
   <section class="hero-band">
     <div class="hero-inner">
-      <div class="eyebrow" data-i18n="eyebrow">使用帮助 · Support · v1.4</div>
+      <div class="eyebrow" data-i18n="eyebrow">使用帮助 · Support</div>
       <h1 data-i18n="heroTitle">安装即用，专注阅读与观影。</h1>
-      <p class="lead" data-i18n="heroLead">从英文视频双语字幕、约 30 MB 免费离线语音包，到 0.2ms 离线词库与本地框选识图，全部能力均运行在 Chrome 浏览器内，无需额外安装桌面客户端。</p>
+      <p class="lead" data-i18n="heroLead">从全网视频双语字幕、一键零权限「语音听译」，到 0.2ms 本地词库与 PDF/图片离线识词，全部能力运行在 Chrome 内，无需桌面客户端。</p>
       <div class="quick-nav">
         <a class="quick-pill" href="#faq-video-auto" data-i18n="qVideo">视频双语字幕</a>
-        <a class="quick-pill" href="#faq-droplet" data-i18n="qDroplet">播放器水滴控制</a>
-        <a class="quick-pill" href="#faq-voice-pack" data-i18n="qVoice">离线语音包</a>
-        <a class="quick-pill" href="#faq-web-ocr" data-i18n="qOcr">网页与 PDF 识图</a>
-        <a class="quick-pill" href="#faq-models" data-i18n="qModels">模型与刷新排查</a>
+        <a class="quick-pill" href="#faq-droplet" data-i18n="qDroplet">水滴控制与样式</a>
+        <a class="quick-pill" href="#faq-voice" data-i18n="qVoice">一键语音听译</a>
+        <a class="quick-pill" href="#faq-web-ocr" data-i18n="qOcr">网页与 PDF 识词</a>
+        <a class="quick-pill" href="#faq-models" data-i18n="qModels">AI 模型与排查</a>
       </div>
     </div>
   </section>
@@ -342,198 +348,145 @@
     <article class="faq-item" id="faq-video-auto">
       <div class="faq-meta">
         <span class="faq-num">01</span>
-        <span class="faq-tag" data-i18n="tagV14">v1.4 视频字幕</span>
+        <span class="faq-tag" data-i18n="tagVideo">视频字幕</span>
       </div>
       <div class="lang-zh">
-        <h2>英文视频双语字幕如何自动工作？为什么看中文视频时不会弹出？</h2>
-        <p>打开 <strong>YouTube、Netflix、Bilibili、Coursera、Udemy、Vimeo</strong>、TED 或浏览器内播放的本地英文视频时，语点会自动识别英文字幕轨道，并在画面底部铺开透明无框的双语字幕，全程无需手动点击。</p>
-        <p><strong>中文视频自动隐形：</strong>当您观看原生中文视频（或与目标语言一致的视频）时，语点会保持完全隐形——画面中不会弹出字幕，也不会多出任何按钮，日常刷视频零打扰。</p>
-        <p><strong>为什么 YouTube 原生字幕框被隐藏了？</strong>为了避免原平台黑底字幕与语点透明双语字幕重叠遮挡画面，语点在启用双语字幕时会自动隐藏播放器原生字幕视觉层（不关闭字幕数据加载）。只要您在水滴菜单中选择「仅本次隐藏」或「在本站禁用」，原平台字幕会立刻恢复显示。</p>
+        <h2>全网英文视频双语字幕如何工作？没有英文字幕时会打扰吗？</h2>
+        <p>打开 <strong>YouTube、Bilibili、TED、Vimeo、Netflix、Coursera、Udemy</strong> 及任意 HTML5 网页或本地英文视频时，语点会自动检测已有的英文字幕轨道，在画面底部铺开透明无框的双语字幕，无需繁琐配置。</p>
+        <p><strong>无英文字幕时静默待命，并支持按站禁用：</strong>无论在 YouTube 还是 B 站（包括中文标题的英文教程视频），<code>💧 Sema</code> 水滴胶囊都会稳定待命，方便随时点开菜单或开启「语音听译」。当视频没有激活的英文字幕轨时，水滴保持空心静默态、绝不弹出字幕遮挡画面；若某个站点不需要，可在菜单中一键选择「本站禁用」。</p>
+        <p><strong>原平台黑底字幕：</strong>启用语点双语字幕时，会自动隐藏原播放器自带的字幕视觉层以避免重叠；在菜单中关闭「Sema 字幕」或点击「本站禁用」后，原平台字幕会立刻恢复。</p>
       </div>
       <div class="lang-en">
-        <h2>How do bilingual video subtitles work automatically (and stay hidden on native videos)?</h2>
-        <p>When you open an English video on <strong>YouTube, Netflix, Bilibili, Coursera, Udemy, Vimeo</strong>, TED, or a local video file in Chrome, Sema automatically detects the English caption track and displays borderless, transparent bilingual subtitles — no setup needed.</p>
-        <p><strong>Invisible on native-language videos:</strong> When watching videos already in your native language (such as Chinese videos when your target language is Chinese), Sema stays completely hidden — not even a button appears — so everyday watching stays clutter-free.</p>
-        <p><strong>Why are YouTube’s native captions hidden cleanly?</strong> To prevent overlapping double captions and heavy opaque boxes, Sema cleanly hides the native caption visual layer while keeping caption data active underneath. Choose “Hide Once” or “Disable on This Site” from the droplet button and native captions return immediately.</p>
+        <h2>How do bilingual video subtitles work — and stay quiet when no English track is active?</h2>
+        <p>Open an English video on <strong>YouTube, Bilibili, TED, Vimeo, Netflix, Coursera, Udemy</strong>, or any generic HTML5/local player in Chrome. Sema automatically detects the English caption track and renders borderless bilingual subtitles cleanly at the bottom of the frame.</p>
+        <p><strong>Quiet idle state &amp; per-site disable:</strong> On YouTube, Bilibili (including English-learning videos with Chinese titles), and generic HTML5 players, the <code>💧 Sema</code> pill stays predictably reachable whenever you want to open the menu or start Voice Subtitles. When no English caption track is active, it rests quietly as a hollow droplet with zero captions — and you can click “Disable Site” anytime.</p>
+        <p><strong>No overlapping captions:</strong> While Sema subtitles are active, native caption visuals are cleanly hidden to prevent double text. Toggle off Sema Subtitles or disable on the site and native captions return immediately.</p>
       </div>
     </article>
 
     <article class="faq-item" id="faq-droplet">
       <div class="faq-meta">
         <span class="faq-num">02</span>
-        <span class="faq-tag" data-i18n="tagV14">v1.4 视频字幕</span>
+        <span class="faq-tag" data-i18n="tagVideo">视频字幕</span>
       </div>
       <div class="lang-zh">
-        <h2>如何用播放器里的水滴按钮调整字幕样式、字号、位置与智能底影？</h2>
-        <p>当英文视频启用语点字幕后，播放器控制栏内（或通用视频右下角）会出现一枚克制的 <strong>Sema 水滴按钮</strong>。点击它即可就地调节：</p>
-        <p><strong>4 种字幕样式：</strong>一键切换 <strong>双语</strong>（英文在上、译文在下）、<strong>译为主</strong>（译文醒目在上、英文在下方辅助）、<strong>仅译文</strong> 或 <strong>仅英文</strong>，也可在侧边栏「偏好设置 → 视频字幕」中设定全局默认样式。</p>
-        <p><strong>字号、垂直高度与护眼阅读：</strong>可自由滑动调节字号，或直接按住字幕向上/向下拖动微调垂直位置（双击即可重置默认高度）；默认开启<strong>智能明暗底影</strong>——暗色电影画面保持纯无框透明，遇到浅色白底 PPT 课件时自动浮出柔和磨砂暗底。开启<strong>译文柔焦盲听</strong>还可将中文译文柔雾化，按住查词键瞬间清雾对照。</p>
-        <p>如需临时清屏，点击「仅本次隐藏」；若某个网站不想使用视频字幕，点击「在本站禁用视频翻译」即可，日后随时可在设置中恢复。</p>
+        <h2>如何通过播放器里的「💧 Sema」水滴胶囊调整字幕样式与交互？</h2>
+        <p>在 YouTube、B 站等主流播放器中，<code>💧 Sema</code> 胶囊自然融入控制栏；在 TED、Vimeo、博客内嵌播放器及任意通用网页视频上，它会轻巧地停留在视频<strong>右上角</strong>，光标移开后自动淡出。</p>
+        <p>点击水滴胶囊即可展开单层磨砂控制菜单：一键开关 <strong>Sema 字幕</strong>、切换 <strong>双语 / 译为主 / 仅译文 / 仅英文</strong> 四种布局、开启 <strong>译文柔焦</strong>（盲听防剧透，按住查词键瞬间清雾）、开关 <strong>智能底影</strong>（暗场无框、白底课件自动浮出柔和磨砂暗底），以及调节字号、拖动高度、本次隐藏或本站禁用。</p>
+        <p><strong>悬停柔和暂停查词：</strong>按住 <code>⌥ Option</code>（Windows 为 <code>Alt</code>，可在设置中改选 <code>Control</code> / <code>Shift</code>）移向字幕单词或横拖连续短语，视频自动柔和暂停并弹出语境词卡；收入词海时自动附带精确时间戳（如 <code>@12:48</code>），松手即无缝续播。</p>
       </div>
       <div class="lang-en">
-        <h2>How do I adjust subtitle style, size, position, and smart backdrop via the droplet button?</h2>
-        <p>Whenever Sema subtitles are active on a video, a subtle <strong>Sema water-droplet button</strong> appears inside the player control bar (or gently at the bottom-right on generic video players). Click it to customize on the spot:</p>
-        <p><strong>4 subtitle styles:</strong> Switch instantly between <strong>Dual</strong> (English above, translation below), <strong>Tr First</strong> (translation highlighted above, English below), <strong>Tr Only</strong>, or <strong>EN Only</strong>. You can also set your default style in Side Panel → Preferences → Video Subtitles.</p>
-        <p><strong>Size, height &amp; readability:</strong> Adjust font size with the slider, or drag subtitles vertically to your favorite height (double-click to reset). <strong>Smart Adaptive Backdrop</strong> is on by default — keeping subtitles borderless over dark scenes while softly lifting a frosted dark backdrop over bright white slides. You can also toggle <strong>Blind-Listening Soft Blur</strong> to gently blur translations until you hold your lookup key.</p>
-        <p>Need a clean screen for one video? Click “Hide Once.” To turn off subtitles on an entire domain, click “Disable Video Translation on This Site” (re-enable anytime in Preferences).</p>
+        <h2>How do I use the 💧 Sema pill to customize subtitle style and hover lookup?</h2>
+        <p>On major players like YouTube and Bilibili, the <code>💧 Sema</code> pill sits natively inside the control bar; on TED, Vimeo, embedded players, and generic HTML5 video sites, a subtle <strong>top-right floating <code>💧 Sema</code> pill</strong> appears on hover and fades away during playback.</p>
+        <p>Click it to open the flat single-layer frosted menu: toggle <strong>Sema Subtitles</strong>, switch between <strong>Dual / Tr First / Tr Only / EN Only</strong>, enable <strong>Blur Translation</strong> for blind listening (hold your lookup key to reveal), toggle <strong>Auto Backdrop</strong> (borderless on dark scenes, soft glass over bright slides), adjust font size/height, or disable on the current site.</p>
+        <p><strong>Hover soft-pause lookup:</strong> Hold <code>⌥ Option</code> (<code>Alt</code> on Windows, or <code>Control</code>/<code>Shift</code>) and hover any subtitle word — or drag across a phrase — to softly pause playback and open the context card. Saving a word records its exact timestamp (e.g. <code>@12:48</code>) for 1-click jump-back, and releasing the key resumes playback smoothly.</p>
       </div>
     </article>
 
-    <article class="faq-item" id="faq-video-lookup">
+    <article class="faq-item" id="faq-voice">
       <div class="faq-meta">
         <span class="faq-num">03</span>
-        <span class="faq-tag" data-i18n="tagV14">v1.4 视频字幕</span>
+        <span class="faq-tag" data-i18n="tagVoice">一键语音听译</span>
       </div>
       <div class="lang-zh">
-        <h2>看视频时如何悬停查词与柔和暂停？</h2>
-        <p>听到或看到字幕里的陌生单词时，只需按住 <code>⌥ Option</code>（Windows 为 <code>Alt</code>，或在设置中自选的 <code>Control</code> / <code>Shift</code>）并将光标移到该单词上：视频会<strong>自动柔和暂停</strong>，屏幕顶部浮现轻巧提示，同时弹出语点原生的语境词卡（含音标、本意、结合当前台词的语境解读与记忆方法）。</p>
-        <p><strong>拖选短语：</strong>按住查词键并在字幕上横向轻拖连续多个单词，即可一次查清整组地道短语或固定搭配。</p>
-        <p><strong>带时间点收入词海：</strong>点击词卡上的「收入词海」，生词会连同当前原句与视频时间点（如 <code>@12:48</code>）一起沉淀到侧边栏的词卡、词海与语义星图，复习时可直达对应时刻；松开按键后，视频立即无缝续播。</p>
+        <h2>无字幕英文视频如何开启「语音听译」？需要弹权限窗口吗？</h2>
+        <p><strong>零权限弹窗，点一下即听声出字幕：</strong>遇到没有字幕轨的英文视频（如公开课、播客录屏、推文视频或本地影片）时，点击视频上的 <code>💧 Sema</code> 胶囊，直接打开菜单中的<strong>「语音听译」</strong>开关即可开始实时听译，胶囊上会亮起一枚柔和绿点提示正在听译。全程基于浏览器标准 <code>&lt;video&gt;.captureStream()</code> 本地音频流处理，<strong>无需任何浏览器权限弹窗、无需录屏权限、无需额外点击工具栏</strong>。</p>
+        <p><strong>首次自动准备约 26 MB 本地语音模型：</strong>安装扩展时绝不预占空间。仅在您首次点击开启「语音听译」时，扩展会从 <code>https://models.usesema.com</code>（若网络受限则自动回退公开开源镜像）直接下载约 <strong>26 MB</strong> 的轻量离线语音模型至本机浏览器存储中，完成后即自动开始听译。日后您随时可在「侧边栏 → 设置 → 视频字幕」中一键删除该本地模型以释放空间。</p>
+        <p><strong>纯本地隐私与加密流说明：</strong>语音识别默认 100% 运行在您设备的本地 WebAssembly 沙盒内，<strong>音频绝不上传至 Sema 服务器</strong>，停止后立即从内存释放。受浏览器内容保护机制限制，采用 DRM 加密的视频流（如部分 Netflix、Disney+、Apple TV+ 加密片源）不支持浏览器提取音频流，因此无法对其启用语音听译（常规字幕轨仍可正常使用）。</p>
       </div>
       <div class="lang-en">
-        <h2>How does hover-pause word and phrase lookup work on subtitles?</h2>
-        <p>Whenever an unfamiliar word appears in the subtitles, hold <code>⌥ Option</code> (<code>Alt</code> on Windows, or your chosen <code>Control</code> / <code>Shift</code> key) and hover over the word. Playback <strong>gently pauses</strong> and opens Sema’s contextual card with phonetics, core sense, meaning in that exact dialogue line, and a memory hook.</p>
-        <p><strong>Phrase sweep:</strong> Hold your modifier key and drag horizontally across consecutive words in the subtitle to look up an entire phrase or idiom at once.</p>
-        <p><strong>Save with video timestamp:</strong> Click “Collect” to save the word together with the sentence and exact timestamp (e.g. <code>@12:48</code>) into your Side Panel Vocab Card, Word Ocean, and Constellation so you can jump straight back to that moment later. Release the key and playback resumes smoothly.</p>
-      </div>
-    </article>
-
-    <article class="faq-item" id="faq-voice-pack">
-      <div class="faq-meta">
-        <span class="faq-num">04</span>
-        <span class="faq-tag" data-i18n="tagVoice">v1.4 离线语音</span>
-      </div>
-      <div class="lang-zh">
-        <h2>无字幕英文视频如何开启离线语音字幕？怎样授权标签页音频或删除语音包？</h2>
-        <p>遇到没有提供字幕轨的纯英文视频或本地影片时，可借助免费的<strong>离线语音包（约 30 MB）</strong>在浏览器本地实时听译生成双语字幕：</p>
-        <p><strong>下载与删除语音包：</strong>打开 Sema 侧边栏 → 右上角「设置」→「视频字幕」→ 点击「下载语音包」（仅需下载一次，校验后保存在本机浏览器本地存储中）。如果日后不再需要，在同一位置点击垃圾桶图标即可一键彻底删除，立即释放空间。</p>
-        <p><strong>授予当前标签页音频权限：</strong>在无字幕视频页点击水滴菜单中的「开启实时语音字幕」后，受 Chrome 安全机制要求，首次需要您明确授权读取当前视频标签页音频。若提示授权引导，只需点击浏览器右上角<strong>带蓝点的 Sema 图标</strong>（如被折叠，先点地址栏右侧拼图图标将 Sema 固定到工具栏）并确认授权，实时双语字幕即会自动开始。</p>
-        <p><strong>纯本地隐私保护：</strong>默认离线模式下，全部音频均在您的设备本地完成语音识别，绝不上传至任何 Sema 服务器。（如果您已在模型设置中配置了个人 Gemini API Key，也可在「视频字幕 → 高级选项」中按需切换为 Gemini 云端识别。）</p>
-      </div>
-      <div class="lang-en">
-        <h2>How do I caption uncaptioned English videos with the ~30 MB offline voice pack?</h2>
-        <p>For English videos or local files that don’t include subtitles, Sema offers a free, optional <strong>offline voice pack (~30 MB)</strong> that listens and generates bilingual subtitles right on your device:</p>
-        <p><strong>Download or delete anytime:</strong> Open the Sema Side Panel → Settings → Video Subtitles → click “Download Voice Pack.” It downloads once and stays in your local browser storage. To remove it and free space anytime, click the trash button in the same section.</p>
-        <p><strong>Granting tab audio permission:</strong> Start “Live Audio Captions” from the player’s Sema droplet menu. Chrome’s security rules require your explicit click to capture audio from the active video tab — if prompted, click the <strong>Sema icon with the blue dot</strong> at Chrome’s top-right toolbar (if hidden, click the puzzle icon next to the address bar to pin Sema) and confirm access. Subtitles start automatically right after.</p>
-        <p><strong>100% on-device by default:</strong> In default offline mode, all speech recognition runs locally inside your browser with zero audio uploaded to Sema servers. (If you have configured your own Gemini API key, an optional Gemini Cloud speech mode is also available under Video Subtitles → Advanced.)</p>
+        <h2>How does 1-click Voice Subtitles work on uncaptioned videos? Does it ask for permissions?</h2>
+        <p><strong>Zero permission popups — one click to listen:</strong> On any English video without captions (lectures, podcasts, embedded clips, or local videos), click the <code>💧 Sema</code> pill and toggle on <strong>Voice Subtitles</strong>. A subtle green dot lights up on the pill and live bilingual captions begin streaming. Powered by standard on-page <code>&lt;video&gt;.captureStream()</code> audio processing, there are <strong>no permission dialogs, no screen-recording prompts, and no toolbar steps</strong>.</p>
+        <p><strong>One-time ~26 MB local voice model on first click:</strong> Nothing extra is pre-downloaded on install. Only on the very first time you switch on Voice Subtitles does Sema download the optional <strong>~26 MB</strong> lightweight voice model directly from <code>https://models.usesema.com</code> (with public open-source mirror fallback) into local browser storage, then start captioning automatically. You can delete the local model anytime with one click in Side Panel → Settings → Video Subtitles.</p>
+        <p><strong>100% on-device privacy &amp; DRM note:</strong> Speech recognition runs entirely locally via WebAssembly inside your browser — <strong>audio is never sent to Sema servers</strong> and is released immediately when stopped. Due to browser media encryption rules, DRM-protected video streams (such as certain encrypted Netflix, Disney+, or Apple TV+ streams) do not allow audio capture via <code>captureStream()</code>, so Voice Subtitles is not supported on DRM-encrypted streams (regular subtitle tracks continue to work normally).</p>
       </div>
     </article>
 
     <article class="faq-item" id="faq-web-ocr">
       <div class="faq-meta">
-        <span class="faq-num">05</span>
+        <span class="faq-num">04</span>
+        <span class="faq-tag" data-i18n="tagOcr">网页与 PDF</span>
       </div>
       <div class="lang-zh">
-        <h2>网页悬停查词、四级划词与离线框选识图怎么用？</h2>
-        <p>在任意网页按住 <code>⌥ Option</code>（Windows 为 <code>Alt</code>，可在设置中切换为 <code>Control</code> 或 <code>Shift</code>）并将光标移向陌生英文单词，释义与音标会在 0.2ms 内轻柔浮现，松手自动隐去（移入卡片可固定点读或直达词海）。直接划选文本可按长度自动适配 <strong>单词（词性 + 语境 + 记忆方法）</strong>、<strong>短语（语境 + 固定搭配）</strong>、<strong>整句（固定搭配）</strong> 与 <strong>段落（语境摘要）</strong> 四种卡片，并支持沉浸跟随、浅色与深色三种主题。</p>
-        <p><strong>离线框选识图：</strong>面对图片、幻灯片、架构图或暂停视频画面中无法选中的文字，按住 <code>⌥ Option</code> + <strong>鼠标左键拖框</strong>即可调用内置本地离线识图引擎瞬间识字，直出语境词卡，并支持点击卡片上的<strong>一键复制</strong>按钮直接复制原文。截图完全在本机处理，绝不上传服务器，关闭词卡即销毁。</p>
+        <h2>网页悬停速查、图片拖框识词与 Chrome 原生 PDF 怎么用？</h2>
+        <p><strong>网页按住速查：</strong>在任意外文网页按住 <code>⌥ Option</code>（Windows 为 <code>Alt</code>）并将光标移到单词上，内置 32.7 万词本地词库在 <strong>0.2ms</strong> 内瞬出音标与释义，AI 流式补全当前语境、记忆方法与固定搭配；松手卡片即隐。直接划选文本可按长度自动适配单词、短语、整句与段落摘要四种卡片。</p>
+        <p><strong>网页图片与幻灯片离线识词：</strong>面对图片、架构图、PPT 或暂停画面中无法选中的文字，按住 <code>⌥ Option</code> + <strong>鼠标左键拖框</strong>，本地离线 WebAssembly 引擎瞬间识字查词，并支持一键复制原文。</p>
+        <p><strong>Chrome 原生 PDF 与自动去水印：</strong>在 Chrome 内置 PDF 查看器（在线或本地 <code>.pdf</code>）中，按下快捷键 <code>Alt+Shift+S</code>（可在 <code>chrome://extensions/shortcuts</code> 自定义）即可进入拖框识词视图，自动滤除斜向浅灰机密/姓名水印、只留清晰正文，按 <code>Esc</code> 即刻返回。全部截图仅在本机内存处理，关闭词卡立即销毁，绝不上传。</p>
       </div>
       <div class="lang-en">
-        <h2>How do hover-peek lookup, adaptive selection, and offline Region OCR work?</h2>
-        <p>Hold <code>⌥ Option / Alt</code> (customizable to <code>Control</code> or <code>Shift</code>) over any English word on a webpage to peek at phonetics and definitions in 0.2ms — release the key and the card vanishes cleanly. Highlight text directly for adaptive <strong>Word</strong>, <strong>Phrase</strong>, <strong>Sentence</strong>, and <strong>Paragraph Summary</strong> cards in Immersive, Light, or Dark themes.</p>
-        <p><strong>Offline Region OCR:</strong> To read unselectable text inside images, slides, architecture diagrams, or paused video frames, hold <code>⌥ Option</code> + <strong>left-click drag</strong>. Built-in on-device offline text recognition extracts the text instantly with <strong>1-tap copy</strong> and contextual translation — screenshots never leave your device and are discarded the moment you close the card.</p>
-      </div>
-    </article>
-
-    <article class="faq-item" id="faq-pdf">
-      <div class="faq-meta">
-        <span class="faq-num">06</span>
-      </div>
-      <div class="lang-zh">
-        <h2>如何在 Chrome 原生 PDF 中框选识图并自动去水印？</h2>
-        <p>在 Chrome 内置 PDF 查看器（包括在线 <code>.pdf</code> 论文或本地打开的 PDF 文档）中，浏览器会限制普通网页划词。此时只需按下全局快捷键 <code>Alt+Shift+S</code>（可在 <code>chrome://extensions/shortcuts</code> 自定义），即可瞬间打开框选识图视图；拖框识别后支持一键复制原文、点读与收藏，按 <code>Esc</code> 即可返回原 PDF 页面。</p>
-        <p><strong>自动 PDF 去水印：</strong>针对带有斜向浅灰姓名、工号或「机密 / Confidential」水印的 PDF 文档，本地离线识图内置低对比度水印过滤机制，可自动忽略浅色水印噪点、提取清晰正文；若您刻意框选浅灰色界面标签，也会自动回退原图识别，避免漏字。</p>
-      </div>
-      <div class="lang-en">
-        <h2>How do I capture text and suppress watermarks inside Chrome’s native PDF viewer?</h2>
-        <p>Chrome restricts standard webpage selection scripts inside its built-in PDF viewer (both online and local PDFs). Simply press <code>Alt+Shift+S</code> (customizable at <code>chrome://extensions/shortcuts</code>) to open the instant Region OCR view — drag to recognize, 1-tap copy, or translate, then press <code>Esc</code> to return.</p>
-        <p><strong>Automatic PDF watermark suppression:</strong> For documents covered in faint diagonal “Confidential” or employee-ID watermarks, Sema automatically filters low-contrast watermark noise to keep body text clean — while gracefully falling back to the original image if you intentionally crop light-gray UI labels.</p>
+        <h2>How do web hover peek, image OCR, and Chrome native PDF capture work?</h2>
+        <p><strong>Hold to peek on any webpage:</strong> Hold <code>⌥ Option</code> (<code>Alt</code> on Windows) over any word to surface phonetics and core meanings in <strong>0.2ms</strong> from the bundled 327k+ local lexicon, enriched smoothly with AI context, mnemonics, and collocations. Release the key and the card vanishes. Highlighting text adapts automatically across Word, Phrase, Sentence, and Paragraph Summary cards.</p>
+        <p><strong>Offline image &amp; slide OCR:</strong> For unselectable text inside web images, slides, diagrams, or paused frames, hold <code>⌥ Option</code> + <strong>left-click drag</strong>. On-device WebAssembly recognizes the text locally with instant translation and 1-tap copy.</p>
+        <p><strong>Chrome native PDF &amp; watermark filter:</strong> Inside Chrome’s built-in PDF viewer (online or local <code>.pdf</code>), press <code>Alt+Shift+S</code> (customizable at <code>chrome://extensions/shortcuts</code>) to drag-capture text. Low-contrast diagonal watermarks are automatically filtered out while keeping body text clean; press <code>Esc</code> to return. All crops stay strictly in local memory and are discarded on close.</p>
       </div>
     </article>
 
     <article class="faq-item" id="faq-models">
       <div class="faq-meta">
-        <span class="faq-num">07</span>
+        <span class="faq-num">05</span>
+        <span class="faq-tag" data-i18n="tagConfig">配置与排查</span>
       </div>
       <div class="lang-zh">
-        <h2>如何配置 DeepSeek / Gemini / OpenAI 模型？更新扩展后没生效怎么办？</h2>
-        <p>离线词典释义、本地框选识图以及基础/浏览器内置视频字幕翻译均开箱即用，无需密钥。如果您希望解锁更精准的深度语境解读、段落摘要以及更自然流畅的 AI 影院双语字幕，可打开侧边栏 → 右上角「设置」→「翻译模型」，选择 <strong>DeepSeek</strong>、<strong>Gemini</strong>、<strong>OpenAI</strong>、<strong>OpenRouter</strong> 或<strong>自定义 OpenAI 兼容接口</strong>并粘贴您的 API Key。</p>
-        <p><strong>各服务商独立保存：</strong>语点为每个服务商独立保存对应的 API Key 与模型名称，随时切换不会互相覆盖；全部密钥仅储存在您本机浏览器中，请求时直连对应服务商官方接口。</p>
-        <p><strong>扩展更新后排查（重要）：</strong>如果您刚刚安装了语点，或浏览器刚自动升级到 v1.4，对于升级前就已经打开的 YouTube 或外文网页标签页，请按 <code>⌘R</code>（Windows 按 <code>F5</code>）<strong>刷新一次当前标签页</strong>，新的字幕与查词脚本便会立即生效。</p>
+        <h2>需要自带 API Key 吗？更新扩展后旧标签页没反应怎么办？</h2>
+        <p><strong>开箱即用，按需自带 API Key（BYOK）：</strong>离线词库、本地 PDF/图片识词、浏览器内置或基础快速字幕翻译均开箱即用、零强制登录。若希望获得更细腻的当前语境精讲、段落摘要与影院级 AI 双语字幕，可在「侧边栏 → 设置 → 翻译模型」填入您自己的 API Key，支持 <strong>Gemini、OpenAI、DeepSeek</strong> 及 <strong>OpenRouter / Claude 兼容接口</strong>，每个服务商独立保存密钥、直连对应服务商官方地址。</p>
+        <p><strong>词海、星图与导出：</strong>所有生词（含原句与视频时间戳）均保存在浏览器本地存储中，侧边栏专注「词卡」「词海」「星图」三视图，支持生成纸韵书摘卡片或一键导出整洁的 <code>Markdown</code> 笔记。</p>
+        <p><strong>安装或更新后的小提示：</strong>Chrome 不会自动把新版本脚本注入到安装/更新前就已经打开的旧标签页。若某个已打开的 YouTube 或外文网页暂未响应，按 <code>⌘R</code>（Windows 按 <code>F5</code>）<strong>刷新一次该标签页</strong>即可立刻生效。</p>
       </div>
       <div class="lang-en">
-        <h2>How do I set up DeepSeek, Gemini, or OpenAI? What if subtitles or lookup don’t appear after updating?</h2>
-        <p>Offline dictionary lookup, local Region OCR, and basic or Chrome built-in subtitle translation work out of the box without any key. To unlock deeper contextual word insights, paragraph summaries, and smoother AI-polished video subtitles, open Side Panel → Settings → Translation Model, choose <strong>DeepSeek</strong>, <strong>Gemini</strong>, <strong>OpenAI</strong>, <strong>OpenRouter</strong>, or a <strong>Custom OpenAI-compatible</strong> endpoint, and enter your API key.</p>
-        <p><strong>Independent keys per provider:</strong> Sema saves a separate API key and model name for each provider strictly in local browser storage, so switching providers never overwrites your saved keys.</p>
-        <p><strong>After installing or updating Sema:</strong> Chrome doesn’t automatically re-attach updated scripts to tabs that were already open before the update. If subtitles or hover lookup don’t respond on an already-open YouTube or article tab, simply <strong>refresh that tab once</strong> (<code>⌘R</code> on Mac / <code>F5</code> on Windows) and everything will attach cleanly.</p>
-      </div>
-    </article>
-
-    <article class="faq-item" id="faq-storage">
-      <div class="faq-meta">
-        <span class="faq-num">08</span>
-      </div>
-      <div class="lang-zh">
-        <h2>多语言离线词库、纯净词卡舞台与数据保存在哪里？</h2>
-        <p><strong>8 大语种离线词库：</strong>扩展内置英汉等 8 种语言离线词包（共收录 32.7 万余词条），英汉词库默认即开即用；在侧边栏「设置 → 离线词库」中可一键启用繁体中文、英语、日语、韩语、西班牙语、法语或德语离线词包，纯离线环境下依然 0.2ms 瞬查。</p>
-        <p><strong>纯净无打扰的生词舞台：</strong>侧边栏前台只专注呈现「词卡」「词海」与「星图」三视图（所有视频设置与模型配置都收在设置页中，绝不打扰日常复习）；点击词卡「分享」还可打开书摘分享工坊，生成纸韵卡片图片或可选分享短链（<code>usesema.com/c/...</code>）。</p>
-        <p><strong>纯本地存储与导出：</strong>所有生词、视频时间点来源、偏好设置与各服务商密钥均严格保存在您设备的浏览器本地存储中，随时可一键导出为整洁的 <code>sema-vocab-YYYY-MM-DD.md</code> Markdown 笔记。</p>
-      </div>
-      <div class="lang-en">
-        <h2>Where are offline lexicons, saved words, and preferences stored?</h2>
-        <p><strong>8 bundled offline lexicon packs:</strong> 327k+ entries across Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, and German are bundled inside the extension. EN→ZH-CN is ready out of the box, and additional packs mount locally in Settings → Offline Lexicon with zero extra downloads.</p>
-        <p><strong>Pure distraction-free vocabulary stage:</strong> Your Side Panel front stage stays cleanly dedicated to <strong>Vocab Card</strong>, <strong>Word Ocean</strong>, and <strong>Semantic Constellation</strong> — video and model settings stay tucked away inside Settings so review remains calm and focused. Click “Share” on any card to open Share Studio for paper-styled images or optional short links (<code>usesema.com/c/...</code>).</p>
-        <p><strong>100% local storage &amp; Markdown export:</strong> All saved words, video timestamps, preferences, and API keys stay strictly inside local browser storage with one-click export to <code>sema-vocab-YYYY-MM-DD.md</code> anytime.</p>
+        <h2>Do I need an API key? What if an already-open tab doesn’t respond after updating?</h2>
+        <p><strong>Works out of the box, BYOK when you want deeper AI:</strong> Offline lookup, local PDF/image OCR, and fast/built-in subtitle translation work immediately with no account or key. For richer contextual nuance, paragraph summaries, and AI-polished subtitles, open Side Panel → Settings → Translation Model and paste your own API key for <strong>Gemini, OpenAI, DeepSeek</strong>, or any <strong>OpenAI-compatible endpoint (e.g., OpenRouter / Claude gateway)</strong>. Keys are stored independently per provider strictly in local browser storage.</p>
+        <p><strong>Word Ocean, Constellation &amp; Export:</strong> All collected words, original sentences, and video timestamps remain strictly local in your browser with calm Vocab Card, Word Ocean, and Constellation views — plus shareable paper cards and 1-click <code>Markdown</code> export.</p>
+        <p><strong>After installing or updating:</strong> Chrome does not retroactively attach updated content scripts to tabs that were open beforehand. Simply <strong>refresh the tab once</strong> (<code>⌘R</code> on Mac / <code>F5</code> on Windows) and Sema will attach immediately.</p>
       </div>
     </article>
 
     <div class="contact-card">
       <div>
-        <h3 data-i18n="contactTitle">需要帮助或反馈建议？</h3>
-        <p data-i18n="contactSub">欢迎附上您的 Chrome 版本、所看视频站点与复现步骤，直接邮件联系或提交反馈。</p>
+        <h3 data-i18n="contactTitle">还有疑问或产品建议？</h3>
+        <p data-i18n="contactSub">欢迎附上您的 Chrome 版本、访问页面与现象描述，直接邮件联系或提交 Issue。</p>
       </div>
       <div class="contact-actions">
         <a class="pill-btn" href="mailto:support@usesema.com" data-i18n="contactMail">邮件联系 support@usesema.com</a>
-        <a class="pill-btn secondary" href="https://github.com/mark-qtech/sema-web/issues" target="_blank" rel="noreferrer">Issue Tracker</a>
+        <a class="pill-btn secondary" href="https://github.com/mark-qtech/sema-web/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
       </div>
     </div>
   </main>
 
   <footer>
-    <span>Copyright © 2026 语点 Sema. usesema.com</span>
-    <span>
-      <a href="./index.html" data-i18n="footHome">首页</a>
-      <a href="./privacy.html" data-i18n="footPrivacy">隐私政策</a>
-      <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="footStore">Chrome 应用商店</a>
-    </span>
+    <div class="footer-inner">
+      <span>Copyright © 2026 语点 · Sema · usesema.com</span>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="footHome">首页</a>
+        <a href="./privacy.html" data-i18n="footPrivacy">隐私政策</a>
+        <a href="mailto:support@usesema.com" data-i18n="footContact">联系我们</a>
+        <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noopener noreferrer" data-i18n="footStore">Chrome 应用商店</a>
+      </div>
+    </div>
   </footer>
 
   <script>
     (function () {
+      'use strict';
       var I18N = {
         zh: {
-          navVideo: '视频字幕', navCtx: '语境与记忆', navOcr: '框选识图', navSupport: '使用帮助', navPrivacy: '隐私政策', navCta: '添加至 Chrome',
-          eyebrow: '使用帮助 · Support · v1.4',
-          heroTitle: '安装即用，专注阅读与观影。',
-          heroLead: '从英文视频双语字幕、约 30 MB 免费离线语音包，到 0.2ms 离线词库与本地框选识图，全部能力均运行在 Chrome 浏览器内，无需额外安装桌面客户端。',
-          qVideo: '视频双语字幕', qDroplet: '播放器水滴控制', qVoice: '离线语音包', qOcr: '网页与 PDF 识图', qModels: '模型与刷新排查',
-          tagV14: 'v1.4 视频字幕', tagVoice: 'v1.4 离线语音',
-          contactTitle: '需要帮助或反馈建议？',
-          contactSub: '欢迎附上您的 Chrome 版本、所看视频站点与复现步骤，直接邮件联系或提交反馈。',
+          brandName: '语点 · Sema', navCap: '核心能力', navPhil: '隐私理念', navHelp: '使用帮助', navCta: '添加到 Chrome',
+          eyebrow: '使用帮助 · Support', heroTitle: '安装即用，专注阅读与观影。',
+          heroLead: '从全网视频双语字幕、一键零权限「语音听译」，到 0.2ms 本地词库与 PDF/图片离线识词，全部能力运行在 Chrome 内，无需桌面客户端。',
+          qVideo: '视频双语字幕', qDroplet: '水滴控制与样式', qVoice: '一键语音听译', qOcr: '网页与 PDF 识词', qModels: 'AI 模型与排查',
+          tagVideo: '视频字幕', tagVoice: '一键语音听译', tagOcr: '网页与 PDF', tagConfig: '配置与排查',
+          contactTitle: '还有疑问或产品建议？', contactSub: '欢迎附上您的 Chrome 版本、访问页面与现象描述，直接邮件联系或提交 Issue。',
           contactMail: '邮件联系 support@usesema.com',
-          footHome: '首页', footPrivacy: '隐私政策', footStore: 'Chrome 应用商店'
+          footHome: '首页', footPrivacy: '隐私政策', footContact: '联系我们', footStore: 'Chrome 应用商店'
         },
         en: {
-          navVideo: 'Subtitles', navCtx: 'Context', navOcr: 'Region OCR', navSupport: 'Support', navPrivacy: 'Privacy', navCta: 'Add to Chrome',
-          eyebrow: 'Support & Guide · v1.4',
-          heroTitle: 'Ready out of the box. Stay in flow.',
-          heroLead: 'From borderless bilingual video subtitles and the free ~30 MB offline voice pack to 0.2ms offline lookup and local Region OCR — everything runs directly inside Chrome with zero desktop install.',
-          qVideo: 'Video Subtitles', qDroplet: 'Droplet Controls', qVoice: 'Offline Voice Pack', qOcr: 'Web & PDF OCR', qModels: 'Models & Troubleshooting',
-          tagV14: 'v1.4 Video', tagVoice: 'v1.4 Offline Voice',
-          contactTitle: 'Need help or have feedback?',
-          contactSub: 'Share your Chrome version, site URL, and steps to reproduce via email or GitHub.',
+          brandName: 'Sema', navCap: 'Capabilities', navPhil: 'Privacy', navHelp: 'Support', navCta: 'Add to Chrome',
+          eyebrow: 'Support & Guide', heroTitle: 'Ready out of the box. Stay in flow.',
+          heroLead: 'From borderless bilingual video subtitles and 1-click zero-permission Voice Subtitles to 0.2ms local lookup and offline PDF/image OCR — everything runs directly inside Chrome.',
+          qVideo: 'Video Subtitles', qDroplet: 'Droplet & Styles', qVoice: '1-Click Voice', qOcr: 'Web & PDF OCR', qModels: 'Models & Tips',
+          tagVideo: 'Video Subtitles', tagVoice: 'Voice Subtitles', tagOcr: 'Web & PDF', tagConfig: 'Setup & Tips',
+          contactTitle: 'Questions or feedback?', contactSub: 'Share your Chrome version, site URL, and steps to reproduce via email or GitHub.',
           contactMail: 'Email support@usesema.com',
-          footHome: 'Home', footPrivacy: 'Privacy', footStore: 'Chrome Web Store'
+          footHome: 'Home', footPrivacy: 'Privacy', footContact: 'Contact', footStore: 'Chrome Web Store'
         }
       };
 
@@ -553,7 +506,7 @@
         var tr = I18N[lang];
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
         document.documentElement.setAttribute('data-lang', lang);
-        document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN' : '中文';
+        document.getElementById('lang-btn').textContent = lang === 'zh' ? '中 / EN' : 'EN / 中';
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var k = el.getAttribute('data-i18n');
           if (tr[k]) el.textContent = tr[k];

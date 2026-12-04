@@ -47,6 +47,14 @@ const HEAD_META_RE = /<!--SEMA_HEAD_META_START-->[\s\S]*?<!--SEMA_HEAD_META_END-
 const INJECTED_DATA_TOKEN = '<!--SEMA_INJECTED_DATA-->';
 const OG_IMAGE_URL = 'https://usesema.com/og-image.png';
 const CANONICAL_PREFIX = 'https://usesema.com/c/';
+const CARD_SECURITY_HEADERS: Record<string, string> = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+};
 
 function escapeHtml(raw: string): string {
   return raw
@@ -88,6 +96,7 @@ function sanitizeHttpUrl(raw: unknown): string {
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+    if (parsed.username || parsed.password) return '';
     const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
     if (
       !host ||
@@ -98,11 +107,18 @@ function sanitizeHttpUrl(raw: unknown): string {
       host === '0.0.0.0' ||
       host === '::1' ||
       host === '::' ||
+      (host.includes(':') &&
+        (host.startsWith('fc') ||
+          host.startsWith('fd') ||
+          host.startsWith('fe80:') ||
+          host.startsWith('::ffff:'))) ||
       /^127\./.test(host) ||
       /^10\./.test(host) ||
+      /^0\./.test(host) ||
       /^192\.168\./.test(host) ||
       /^169\.254\./.test(host) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+      /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host)
     ) {
       return '';
     }
@@ -340,9 +356,9 @@ function renderNotFoundPage(): Response {
   return new Response(html, {
     status: 404,
     headers: {
+      ...CARD_SECURITY_HEADERS,
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
-      'X-Content-Type-Options': 'nosniff',
     },
   });
 }
@@ -466,10 +482,9 @@ export async function onRequestGet(context: PagesContext<CardEnv>): Promise<Resp
   return new Response(html, {
     status: 200,
     headers: {
+      ...CARD_SECURITY_HEADERS,
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=31536000, immutable',
-      'X-Content-Type-Options': 'nosniff',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=604800',
     },
   });
 }

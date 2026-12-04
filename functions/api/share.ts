@@ -58,6 +58,7 @@ const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Max-Age': '86400',
   'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
 };
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -95,12 +96,19 @@ function isDisallowedHost(hostname: string): boolean {
     host.endsWith('.internal') ||
     host === '0.0.0.0' ||
     host === '::1' ||
-    host === '::' ||
-    host.startsWith('fc') ||
-    host.startsWith('fd') ||
-    host.startsWith('fe80:')
+    host === '::'
   ) {
     return true;
+  }
+  if (host.includes(':')) {
+    if (
+      host.startsWith('fc') ||
+      host.startsWith('fd') ||
+      host.startsWith('fe80:') ||
+      host.startsWith('::ffff:')
+    ) {
+      return true;
+    }
   }
   const ipv4Match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
   if (ipv4Match) {
@@ -122,6 +130,9 @@ function sanitizeShareHttpUrl(raw: unknown): string {
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return '';
+    }
+    if (parsed.username || parsed.password) {
       return '';
     }
     if (isDisallowedHost(parsed.hostname)) {
@@ -211,6 +222,48 @@ export async function onRequestOptions(): Promise<Response> {
   return new Response(null, { status: 204, headers: CORS_HEADERS });
 }
 
+async function readCappedBody(
+  request: Request,
+  maxBytes: number,
+): Promise<{ bytes: Uint8Array | null; tooLarge: boolean }> {
+  const body = request.body;
+  if (!body) {
+    const buf = new Uint8Array(await request.arrayBuffer());
+    return buf.byteLength > maxBytes
+      ? { bytes: null, tooLarge: true }
+      : { bytes: buf, tooLarge: false };
+  }
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value || value.byteLength === 0) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        try {
+          await reader.cancel();
+        } catch {
+          // ignore cancel errors
+        }
+        return { bytes: null, tooLarge: true };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { bytes: merged, tooLarge: false };
+}
+
 export async function onRequestPost(context: PagesContext<ShareEnv>): Promise<Response> {
   const { request, env } = context;
 
@@ -222,23 +275,24 @@ export async function onRequestPost(context: PagesContext<ShareEnv>): Promise<Re
     }
   }
 
-  let rawBuffer: ArrayBuffer;
+  let rawBytes: Uint8Array;
   try {
-    rawBuffer = await request.arrayBuffer();
+    const readResult = await readCappedBody(request, MAX_BODY_BYTES);
+    if (readResult.tooLarge) {
+      return jsonResponse({ ok: false, error: 'Payload exceeds 2048 bytes limit' }, 413);
+    }
+    rawBytes = readResult.bytes ?? new Uint8Array(0);
   } catch {
     return jsonResponse({ ok: false, error: 'Failed to read request body' }, 400);
   }
 
-  if (rawBuffer.byteLength === 0) {
+  if (rawBytes.byteLength === 0) {
     return jsonResponse({ ok: false, error: 'Empty request body' }, 400);
-  }
-  if (rawBuffer.byteLength > MAX_BODY_BYTES) {
-    return jsonResponse({ ok: false, error: 'Payload exceeds 2048 bytes limit' }, 413);
   }
 
   let parsedBody: unknown;
   try {
-    const rawText = new TextDecoder('utf-8', { fatal: true }).decode(rawBuffer);
+    const rawText = new TextDecoder('utf-8', { fatal: true }).decode(rawBytes);
     parsedBody = JSON.parse(rawText);
   } catch {
     return jsonResponse({ ok: false, error: 'Invalid JSON payload' }, 400);

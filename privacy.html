@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>隐私政策 · Privacy Policy — 语点 · Sema</title>
-  <meta name="description" content="语点 · Sema v1.4 隐私政策：纯本地优先储存，100% 本地 WebAssembly 离线框选识图与可选离线语音字幕，按需申请 tabCapture，零追踪、零广告、绝不上传截图或音频至 Sema 服务器。" />
-  <meta property="og:site_name" content="语点 Sema" />
+  <meta name="description" content="语点 · Sema 隐私政策：纯本地优先存储，100% 本地 WebAssembly 离线 PDF/图片识词与零权限一键本地语音听译（约 26 MB 本地模型），零追踪、零广告、绝不上传截图或音频至 Sema 服务器。" />
+  <meta property="og:site_name" content="语点 · Sema" />
   <meta property="og:title" content="隐私政策 · Privacy Policy — 语点 · Sema" />
-  <meta property="og:description" content="语点 · Sema v1.4 隐私政策：纯本地优先储存，本地离线框选识图与可选约 30 MB 离线语音字幕，零追踪、零广告、绝不收集浏览或观影历史。" />
+  <meta property="og:description" content="纯本地优先存储，本地离线 PDF/图片识词与零权限一键本地语音听译，零追踪、零广告、绝不上传截图或音频至 Sema 服务器。" />
   <meta property="og:url" content="https://usesema.com/privacy" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -20,35 +20,44 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f5f5f7;
-      --ink: #1d1d1f;
-      --muted: #6e6e73;
-      --caption: #86868b;
+      --studio: #f7f8fa;
+      --studio-2: #f1f3f6;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #5b6370;
+      --caption: #7c8492;
       --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --line: rgba(0, 0, 0, 0.08);
+      --accent-hover: #0062c8;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-soft: rgba(15, 23, 42, 0.055);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+
+    /* Shared 52px Frosted Sticky Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      height: 48px;
-      background: rgba(255, 255, 255, 0.82);
+      z-index: 50;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid var(--line-soft);
     }
     .nav {
-      max-width: 1060px;
+      max-width: 1080px;
       height: 100%;
       margin: 0 auto;
       padding: 0 24px;
@@ -67,17 +76,14 @@
       font-size: 14.5px;
       letter-spacing: -0.015em;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
+    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; box-shadow: 0 1px 2px rgba(10, 108, 255, 0.18); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
     .nav-link {
       text-decoration: none;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
       transition: color 0.15s ease;
@@ -85,79 +91,75 @@
     .nav-link:hover, .nav-link.active { color: var(--ink); }
     .lang-toggle {
       appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--studio);
+      color: var(--ink-2);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 500;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
       cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-      transition: color 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .lang-toggle:hover { color: var(--ink); }
+    .lang-toggle:hover { background: var(--studio-2); border-color: rgba(15, 23, 42, 0.14); }
     .nav-cta {
       text-decoration: none;
       background: var(--accent);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 980px;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
       transition: background-color 0.15s ease;
     }
     .nav-cta:hover { background: var(--accent-hover); }
 
+    /* Hero Band */
     .hero-band {
-      background: var(--bg);
-      padding: 72px 24px 48px;
-      border-bottom: 1px solid var(--line);
+      background: var(--studio);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 64px 24px 44px;
     }
-    .hero-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
     .eyebrow {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--accent);
+      letter-spacing: 0.02em;
       margin-bottom: 10px;
     }
     h1 {
-      font-size: clamp(32px, 4.5vw, 44px);
+      font-size: clamp(30px, 4.2vw, 42px);
       font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
+      line-height: 1.14;
+      letter-spacing: -0.032em;
+      margin-bottom: 12px;
+      color: var(--ink);
     }
-    .meta {
-      font-size: 14px;
-      color: var(--caption);
-    }
-    .jump-note {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .jump-note a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
+    .meta { font-size: 13.5px; color: var(--caption); }
+    .jump-note { margin-top: 12px; font-size: 13.5px; }
+    .jump-note a { color: var(--accent); text-decoration: none; font-weight: 500; }
     .jump-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+    /* Policy Body (Bilingual, Active Language First) */
     .content {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 40px 24px 96px;
+      padding: 40px 24px 92px;
       display: flex;
       flex-direction: column;
     }
     .policy-divider {
       border: none;
       border-top: 1px solid var(--line);
-      margin: 12px 0 44px;
+      margin: 16px 0 44px;
       order: 2;
     }
     .section-zh { order: 1; }
@@ -180,48 +182,49 @@
       color: var(--muted);
       overflow-wrap: break-word;
     }
-    ul {
-      padding-left: 20px;
-      margin: 10px 0 14px;
-    }
+    p strong, li strong { color: var(--ink); font-weight: 600; }
+    ul { padding-left: 20px; margin: 10px 0 14px; }
     li { margin-bottom: 9px; }
     a { color: var(--accent); }
     code {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-family: var(--font-mono);
       font-size: 12.5px;
-      background: var(--surface);
+      background: var(--studio);
+      border: 1px solid var(--line-soft);
       color: var(--ink);
-      padding: 2px 7px;
+      padding: 1.5px 6.5px;
       border-radius: 6px;
       word-break: break-word;
     }
 
     footer {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 22px 24px 40px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
+      border-top: 1px solid var(--line-soft);
+      padding: 24px 0 36px;
+      font-size: 12.5px;
       color: var(--caption);
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
-    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
-    footer a:hover { color: var(--ink); }
+    .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
 
-    @media (max-width: 780px) {
-      .nav-links .nav-link.hide-sm { display: none; }
-      .nav { padding: 0 14px; gap: 8px; }
-      .brand { font-size: 13.5px; gap: 6px; }
-      .brand svg { width: 22px; height: 22px; }
-      .nav-links { gap: 8px; }
-      .nav-link { font-size: 12px; }
-      .lang-toggle { padding: 4px 3px; font-size: 11.5px; }
-      .nav-cta { font-size: 11.5px; padding: 5px 10px; }
-      .hero-band { padding: 48px 18px 36px; }
-      .content { padding: 28px 18px 72px; }
+    @media (max-width: 720px) {
+      .nav, .footer-inner { padding: 0 16px; }
+      .hide-sm { display: none; }
+      .nav-right { gap: 10px; }
+      .nav-cta { padding: 0 11px; font-size: 12px; }
+      .hero-band { padding: 44px 16px 34px; }
+      .content { padding: 28px 16px 68px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -229,7 +232,7 @@
   <header class="topbar">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="./index.html">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="priv-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#2297FF" />
@@ -244,16 +247,14 @@
             <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
           </g>
         </svg>
-        <span>语点 Sema</span>
+        <span data-i18n="brandName">语点 · Sema</span>
       </a>
-      <div class="nav-links">
-        <a class="nav-link hide-sm" href="./index.html#video-subtitles" data-i18n="navVideo">视频字幕</a>
-        <a class="nav-link hide-sm" href="./index.html#context-memory" data-i18n="navCtx">语境与记忆</a>
-        <a class="nav-link hide-sm" href="./index.html#region-ocr" data-i18n="navOcr">框选识图</a>
-        <a class="nav-link" href="./support.html" data-i18n="navSupport">使用帮助</a>
-        <a class="nav-link active" href="./privacy.html" data-i18n="navPrivacy">隐私政策</a>
-        <button class="lang-toggle" id="lang-btn" type="button">EN</button>
-        <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="navCta">添加至 Chrome</a>
+      <div class="nav-right">
+        <a class="nav-link hide-sm" href="./index.html#capabilities" data-i18n="navCap">核心能力</a>
+        <a class="nav-link hide-sm" href="./index.html#philosophy" data-i18n="navPhil">隐私理念</a>
+        <a class="nav-link" href="./support.html" data-i18n="navHelp">使用帮助</a>
+        <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch language">中 / EN</button>
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noopener noreferrer" data-i18n="navCta">添加到 Chrome</a>
       </div>
     </nav>
   </header>
@@ -263,33 +264,29 @@
       <div class="eyebrow" data-i18n="eyebrow">隐私政策 · Privacy Policy</div>
       <h1 data-i18n="heroTitle">您的阅读与观影数据，只属于您自己。</h1>
       <p class="meta">Local-First · Zero Telemetry · v1.4.0 · Canonical: usesema.com · Last Updated: 2026-12-04</p>
-      <p class="jump-note" id="jump-note"><a href="#en-policy">Jump to English Policy ↓</a></p>
+      <p class="jump-note"><a id="jump-link" href="#en-policy">Jump to English Policy ↓</a></p>
     </div>
   </section>
 
   <main class="content">
     <section class="block section-zh" id="zh-policy" lang="zh-CN">
       <h2>简体中文版说明</h2>
-      <p><strong>语点 · Sema</strong> 坚持「纯本地优先、零追踪、零截图或音频上传至 Sema 服务器」原则：</p>
+      <p><strong>语点 · Sema</strong> 坚持「纯本地优先、零追踪、零强制登录、绝不上传截图或音频至 Sema 服务器」原则：</p>
       <ul>
-        <li><strong>按需处理：</strong>仅在您主动划词、按住快捷键（<code>Option / Alt</code>、<code>Control</code> 或 <code>Shift</code>）悬停查词、主动触发框选识图、观看支持平台的英文视频字幕、主动开启实时语音字幕，或点击收藏/分享时处理当前文本、字幕或选定区域；绝不采集浏览或观影历史、绝不后台静默截屏或录音，也不注入任何统计或广告脚本。</li>
-        <li><strong>沉浸式视频双语字幕与本地翻译缓存（v1.4）：</strong>在支持的视频与课程平台（如 YouTube、Netflix、Bilibili、Coursera、Udemy、Vimeo 等）及本地视频页面中，扩展仅在检测到英文原文字幕时被动读取播放器已加载的字幕轨道以渲染双语字幕（原生中文视频自动保持隐形，不改写原始请求，也不记录或上传您的观影历史）。字幕译文按您的浏览器能力与配置，依次通过可选的 Chrome 内置离线翻译、基础快速翻译或您自行配置的 AI 服务商生成，并缓存于本机浏览器 <code>IndexedDB</code>（<code>sema_video_db</code>）中以减少重复请求。</li>
-        <li><strong>可选约 30 MB 离线语音包与按需音频权限（v1.4）：</strong>面对无字幕英文视频，扩展<strong>绝不自动预下载语音包</strong>，也不在安装时申请任何音频权限。仅当您在设置中点击下载或主动开启「实时语音字幕」时，扩展才会从 <code>https://models.usesema.com</code>（若当前网络无法直连，则回退至公开开源模型镜像）按需下载约 30 MB 免费离线语音包，经本地完整性校验后存入浏览器 <code>IndexedDB</code>，可随时在设置中一键删除。仅当您明确启动实时语音字幕时，扩展才会向浏览器申请可选权限 <code>tabCapture</code>（<code>optional_permissions</code>）以读取当前已激活视频标签页的音频流；音频全程在浏览器 <code>offscreen</code> 离屏文档内的本地 WebAssembly 沙盒中离线转写，<strong>绝不上传至任何 Sema 服务器</strong>，停止后立即从内存释放。（仅当您已自行配置 Gemini API Key 且在高级选项中明确切换为「Gemini 云端」语音识别时，实时音频片段才会直连 Google Gemini 接口，不经 Sema 中转。）</li>
-        <li><strong>100% 本地离线框选识图（网页与 PDF）：</strong>仅在您明确触发手势（网页内按住 <code>⌥ Option</code> 左键拖框，或在原生 Chrome PDF 中按下快捷键 <code>Alt+Shift+S</code>）时，扩展才会调用 <code>captureVisibleTab</code> 截取当前可视视口并裁切您框选的局部区域。裁切图像完全在浏览器 <code>offscreen</code> 离屏文档内的本地 WebAssembly 沙盒（内置本地离线文字识别模型，含本地低对比度 PDF 水印滤除）中完成识字；<strong>截图与裁切图像绝不上传至任何服务器、绝不记录日志、绝不写入持久化存储</strong>，在关闭词卡或识图视图后立即从内存销毁。</li>
-        <li><strong>浏览器权限与安全策略说明（v1.4）：</strong>
+        <li><strong>仅在您主动触发时处理：</strong>仅在您划词、按住快捷键（<code>Option / Alt</code>、<code>Control</code> 或 <code>Shift</code>）悬停查词、主动拖框识图、观看英文视频双语字幕、手动开启「语音听译」或点击分享词卡时处理对应内容；绝不采集浏览或观影历史、绝不后台静默截屏或录音，也不注入任何统计或广告脚本。</li>
+        <li><strong>全网视频双语字幕与本地缓存：</strong>在 YouTube、Bilibili、TED、Vimeo、Netflix、Coursera、Udemy 及任意网页或本地英文视频中，扩展仅被动读取播放器已加载的英文字幕轨以渲染双语字幕（当视频无激活英文字幕时，水滴胶囊保持空心静默待命且不弹出字幕，并支持按站一键禁用；扩展绝不篡改网站请求，不记录或上报观影历史）。字幕译文保存在您本机浏览器的 <code>IndexedDB</code>（<code>sema_video_db</code>）中以减少重复翻译。</li>
+        <li><strong>零权限一键「语音听译」与约 26 MB 本地语音模型：</strong>面对无字幕英文视频，扩展<strong>绝不在安装时预下载模型，也不申请任何录屏或全局音频捕获权限</strong>。仅当您首次点击开启「语音听译」时，扩展会从 <code>https://models.usesema.com</code>（若网络无法直连，则回退至公开开源模型镜像）直接下载约 <strong>26 MB</strong> 的可选轻量语音模型，经本地完整性校验后存入浏览器本地存储（<code>IndexedDB</code>），随时可在设置中一键删除。语音听译通过页面内标准 <code>&lt;video&gt;.captureStream()</code> 仅读取当前播放视频的本地音频流，并全程在浏览器 <code>offscreen</code> 离屏沙盒内以本地 WebAssembly 完成离线转写——<strong>音频绝不上传至任何 Sema 服务器</strong>，停止后立即从内存释放。（受浏览器内容保护机制限制，DRM 加密视频流暂不支持语音听译；仅当您自行填写 Gemini API Key 且在高级选项中手动切换为 Gemini 云端模式时，音频片段才会直连您本人的 Google Gemini 接口，绝不经 Sema 中转。）</li>
+        <li><strong>100% 本地离线 PDF 与图片识词：</strong>仅在您明确执行手势（网页按住 <code>⌥ Option</code> 左键拖框，或 Chrome 原生 PDF 中按下 <code>Alt+Shift+S</code>）时，扩展才会调用 <code>captureVisibleTab</code> 截取当前可视视口并裁切您框选的区域。裁切图像完全在浏览器 <code>offscreen</code> 离屏沙盒内的本地 WebAssembly 引擎中完成离线识字与低对比度 PDF 水印滤除；<strong>截图与裁切图像绝不上传任何服务器、绝不写日志、绝不持久化保存</strong>，关闭词卡后立即从内存销毁。</li>
+        <li><strong>最小权限与安全策略说明：</strong>
           <ul>
-            <li><code>optional_permissions: ["tabCapture"]</code>：可选权限，安装时不会申请；仅在您明确开启无字幕视频实时语音字幕时按需申请，且严格限于当前用户激活的视频标签页，用于本地离线语音识别。</li>
-            <li><code>&lt;all_urls&gt;</code> 与 <code>activeTab</code>：仅用于在网页与视频页按需渲染查词卡片和双语字幕，以及在您主动触发框选识图时对当前可见标签页（含网页图片、视频帧及原生 Chrome PDF）执行一次性局部截图裁切；扩展绝不在后台扫描、记录或上报您浏览的任何页面。</li>
-            <li><code>wasm-unsafe-eval</code>（CSP）：仅用于在扩展本地页面内离线编译并运行内置本地文字识别引擎与可选本地语音识别引擎（WebAssembly），绝不加载或执行任何远程脚本。</li>
-            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>：分别用于本地保存生词词海、各服务商独立密钥与偏好设置；展示侧边栏词卡、词海与语义星图；以及在离屏沙盒内运行本地朗读、离线框选识图与离线语音识别。</li>
-            <li><code>host_permissions</code>（含 <code>https://models.usesema.com/*</code>）：用于按需下载您请求的约 30 MB 离线语音包、生成可选书摘短链（<code>https://usesema.com/*</code>）、调用基础词典/翻译接口，以及直连您自行配置的 AI 服务商接口。</li>
+            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>、<code>activeTab</code>：分别用于本地保存生词词海、独立 API Key 与偏好；展示侧边栏词卡、词海与星图；在离屏沙盒中运行本地朗读、离线识图与离线语音识别；以及在您主动触发拖框识图时对当前可见标签页执行一次性局部裁切。扩展<strong>不申请</strong>任何录屏或标签页录制权限。</li>
+            <li><code>host_permissions</code>（含 <code>&lt;all_urls&gt;</code>、<code>https://models.usesema.com/*</code> 与 <code>https://usesema.com/*</code>）：用于按需在网页与全网视频渲染查词卡片和双语字幕、在您首次启用语音听译时拉取约 26 MB 本地语音模型、生成可选书摘短链、获取基础词典/快速翻译，以及直连您自行配置的 AI 服务商接口。</li>
+            <li><code>wasm-unsafe-eval</code>（CSP）：仅用于在扩展本地页面内离线运行内置本地文字识别引擎与可选本地语音识别引擎（WebAssembly），绝不加载或执行任何远程代码。</li>
           </ul>
         </li>
-        <li><strong>本地储存与各服务商独立密钥：</strong>词海（生词库与视频时间点来源）、各服务商独立保存的 API Key（DeepSeek / Gemini / OpenAI / OpenRouter / 自定义 OpenAI 兼容地址）、偏好设置、可选署名、8 语种离线词包、视频字幕翻译缓存与可选离线语音包，全部储存在您设备本地的 <code>chrome.storage.local</code> 和 <code>IndexedDB</code> 中；扩展在 Chrome 内完全独立运行，无需安装任何本地服务（仅当您自行在本机运行可选伴生服务时才就近同步至 <code>127.0.0.1:18960</code>），绝不上传您的个人词库、浏览记录或观影历史。</li>
-        <li><strong>可选书摘卡片分享：</strong>仅当您主动点击词卡「分享」并复制链接或图片时，扩展才会将当前单张书摘的纯文本内容（单词/短语、释义、原句、来源标题与网址、纸韵样式及您可选填写的展示署名，上限 2 KB，不含截图、音频、账号或设备标识）发送至 <code>https://usesema.com/api/share</code> 生成公开短链（<code>usesema.com/c/...</code>）；当好友打开该短链并在扩展内点击「收入我的词海」时，卡片数据仅写入其本机浏览器本地词海。</li>
-        <li><strong>外部服务请求：</strong>按需调用有道词典 / Google Translate 获取基础释义、读音与快速翻译；仅在您手动点击下载时从 <code>https://models.usesema.com</code>（或公开开源镜像）拉取离线语音包；并在您自行填入 API Key 后仅发送待查询文本、当前语境句或待译字幕文本（绝不含截图）直连您所选的 DeepSeek / Gemini / OpenAI / OpenRouter 或自定义 OpenAI 兼容接口。</li>
-        <li><strong>数据自主权：</strong>可随时在侧边栏删除生词、在设置中一键删除约 30 MB 离线语音包、清除单个服务商密钥、导出 Markdown 笔记，或卸载扩展一键清空全部本地数据。</li>
-        <li><strong>联系我们：</strong>如对本隐私政策或数据处理有任何疑问，请发送邮件至 <a href="mailto:support@usesema.com">support@usesema.com</a>。</li>
+        <li><strong>本地优先存储与自带 API Key（BYOK）：</strong>生词词海（含视频时间点来源）、各 AI 服务商独立保存的 API Key（Gemini / OpenAI / DeepSeek / OpenRouter 或自定义 OpenAI 兼容接口）、偏好设置、8 语种离线词库、字幕翻译缓存与可选约 26 MB 语音模型全部储存在您设备的本地浏览器中；扩展完全独立运行，无需任何本地后台服务（仅当您主动在本机启动可选伴生服务时才同步至 <code>127.0.0.1:18960</code>）。</li>
+        <li><strong>可选书摘卡片分享：</strong>仅当您主动点击词卡「分享」并生成链接时，扩展才会将当前单张书摘的纯文本内容（单词/短语、释义、原句、来源标题与公开网址、纸韵样式与可选署名，上限 2 KB，不含截图、音频、账号或设备标识）发送至 <code>https://usesema.com/api/share</code> 生成公开短链（<code>usesema.com/c/...</code>）。好友点击「收入我的词海」时数据仅保存在其本机浏览器内。</li>
+        <li><strong>数据自主权与联系我们：</strong>您可随时在侧边栏删除词条、在设置中一键删除约 26 MB 本地语音模型、清除任意 API Key、导出 Markdown 笔记，或卸载扩展清空全部本地数据。如有任何疑问，请联系 <a href="mailto:support@usesema.com">support@usesema.com</a>。</li>
       </ul>
     </section>
 
@@ -297,90 +294,72 @@
 
     <section class="block section-en" id="en-policy" lang="en">
       <h2>1. Data Processed Only on Explicit User Action</h2>
-      <p>Sema does <strong>not</strong> track browsing or watch history, run background telemetry or analytics, capture screens or audio in the background, or display ads. Content is processed strictly when you select words or passages, hold your chosen modifier key (<code>Option / Alt</code>, <code>Control</code>, or <code>Shift</code>), explicitly trigger Region OCR (<code>⌥ Option + drag</code> or <code>Alt+Shift+S</code>), watch English videos with subtitles enabled, explicitly start Live Voice Captions, or click Share:</p>
+      <p>Sema operates on a strict <strong>local-first, zero-telemetry, zero-forced-login</strong> architecture. We do not track browsing or watch history, run analytics, capture screens or audio in the background, or display ads. Data is processed solely when you select text, hold your lookup key (<code>Option / Alt</code>, <code>Control</code>, or <code>Shift</code>), trigger Region OCR (<code>⌥ Option + drag</code> or <code>Alt+Shift+S</code>), watch English videos with subtitles, click Voice Subtitles, or explicitly share a word card:</p>
       <ul>
-        <li><strong>Selected / Hovered Text &amp; Immediate Context Sentence:</strong> Used solely to provide real-time definitions, translations, and contextual explanations.</li>
-        <li><strong>Saved Vocabulary Items:</strong> Stored locally when you collect a word, along with the source sentence, page title, URL, and (for video lookups) video timestamp for context review.</li>
-        <li><strong>Per-Provider User API Keys &amp; Preferences:</strong> Stored independently and strictly locally in your browser for each provider you choose to configure (DeepSeek, Gemini, OpenAI, OpenRouter, or Custom OpenAI-compatible Base URL), along with your display preferences and optional local signature for shared excerpt cards.</li>
+        <li><strong>Selected / Hovered Text &amp; Immediate Context:</strong> Used solely to provide definitions, translations, and contextual explanations.</li>
+        <li><strong>Saved Vocabulary Items:</strong> Stored locally in your browser with the source sentence, page title, URL, and video timestamp (when saved from subtitles).</li>
+        <li><strong>Per-Provider User API Keys (BYOK):</strong> Stored independently and strictly locally in your browser for each provider you configure (Gemini, OpenAI, DeepSeek, OpenRouter, or Custom OpenAI-compatible endpoints).</li>
       </ul>
 
-      <h2>2. Video Bilingual Subtitles &amp; Local Translation Cache (v1.4)</h2>
+      <h2>2. Video Bilingual Subtitles &amp; Local Cache</h2>
+      <p>On YouTube, Bilibili, TED, Vimeo, Netflix, Coursera, Udemy, and generic HTML5 or local video pages, Sema passively reads already-loaded English caption tracks to render borderless bilingual subtitles locally. When no English caption track is active, Sema rests quietly as a hollow droplet with zero captions and supports 1-click per-site disable. Sema never modifies site network requests and never collects watch history. Subtitle translations are cached locally in browser <code>IndexedDB</code> (<code>sema_video_db</code>).</p>
+
+      <h2>3. Zero-Permission 1-Click Voice Subtitles (~26 MB Local Model)</h2>
       <ul>
-        <li><strong>Passive Caption Track Reading:</strong> On supported video and course websites (such as YouTube, Netflix, Bilibili, Coursera, Udemy, Vimeo, and local videos), Sema passively observes already-loaded English caption tracks strictly to render bilingual subtitles locally. On native-language videos (e.g., Chinese videos when your target language is Chinese), Sema remains hidden automatically. Sema never modifies site network requests and never logs or uploads watch history.</li>
-        <li><strong>Flexible Translation &amp; Local Cache:</strong> Subtitle translations use Chrome’s optional Built-in Translator (on-device when available), fast translation fallback, or your self-configured AI provider. Translated subtitle lines are cached locally inside your browser’s <code>IndexedDB</code> (<code>sema_video_db</code>) to avoid redundant requests while rewatching or seeking.</li>
+        <li><strong>On-Demand Download Only:</strong> Sema never pre-downloads voice models on install. Only on the first time you explicitly switch on Voice Subtitles does Sema download the optional <strong>~26 MB</strong> lightweight voice model directly from <code>https://models.usesema.com</code> (falling back to a public open-source mirror if unreachable), verify integrity locally, and store it inside browser <code>IndexedDB</code>. You can delete it anytime with one click in Settings.</li>
+        <li><strong>Standard On-Page <code>&lt;video&gt;.captureStream()</code> &amp; 100% On-Device Processing:</strong> Voice Subtitles reads audio strictly from the active HTML5 video element via standard <code>&lt;video&gt;.captureStream()</code> — requiring <strong>no browser screen/tab recording permissions</strong> and no permission popups. Audio is transcribed <strong>100% locally via WebAssembly</strong> inside an isolated Chrome <code>offscreen</code> sandbox; <strong>audio is never sent to Sema servers</strong> and is discarded from memory immediately on stop. DRM-encrypted video streams do not expose audio to <code>captureStream()</code> and are not supported for Voice Subtitles. (Only if you configure your own Gemini API key and manually opt into Gemini Cloud under Advanced settings is audio sent directly to Google’s Gemini API under your own key.)</li>
       </ul>
 
-      <h2>3. Optional Offline Voice Pack (~30 MB) &amp; On-Demand Tab Audio Capture (v1.4)</h2>
+      <h2>4. 100% Local Offline PDF &amp; Image OCR</h2>
+      <p>Viewport capture via Chrome’s <code>captureVisibleTab</code> API runs strictly on your explicit gesture (<code>⌥ Option + drag</code> on a webpage or <code>Alt+Shift+S</code> inside Chrome’s native PDF viewer). The cropped region is recognized entirely on-device inside an isolated Chrome <code>offscreen</code> WebAssembly sandbox (including automatic low-contrast PDF watermark suppression). <strong>Images are never uploaded, never logged, and never persisted</strong> — buffers are discarded immediately upon closing the card.</p>
+
+      <h2>5. Minimal Permissions &amp; CSP Disclosures</h2>
       <ul>
-        <li><strong>On-Demand Download Only:</strong> Sema never auto-downloads speech files on install. Only when you explicitly choose to download the optional ~30 MB offline voice pack or start Live Voice Captions for an uncaptioned English video does Sema fetch the voice pack from <code>https://models.usesema.com</code> (with public open-source mirror fallback if unreachable), verify integrity locally, and store it inside your browser’s <code>IndexedDB</code>. You can delete it anytime with one click in Settings.</li>
-        <li><strong>On-Demand <code>tabCapture</code> Permission &amp; 100% On-Device Processing:</strong> The optional <code>tabCapture</code> permission is requested <strong>only</strong> when you explicitly activate Live Voice Captions on a video tab, and applies solely to that user-activated tab. Captured audio is transcribed <strong>100% on-device via WebAssembly</strong> inside an isolated Chrome <code>offscreen</code> document — <strong>zero audio is ever uploaded to any Sema server</strong>, and audio buffers are discarded immediately when stopped. (Only if you have configured your own Gemini API key and explicitly select the optional Gemini Cloud mode under Advanced settings is live audio streamed directly to Google’s Gemini API under your own key — never through Sema servers.)</li>
+        <li><strong><code>storage</code>, <code>sidePanel</code>, <code>offscreen</code> &amp; <code>activeTab</code>:</strong> Used respectively to store local vocabulary, keys, and preferences; render the Side Panel Vocab Card, Word Ocean, and Constellation; execute local audio playback, offline OCR, and optional on-device voice transcription; and perform explicit user-initiated region crops on the active tab. Sema requests <strong>zero</strong> screen-recording or tab-recording permissions.</li>
+        <li><strong><code>host_permissions</code> (including <code>&lt;all_urls&gt;</code>, <code>https://models.usesema.com/*</code> &amp; <code>https://usesema.com/*</code>):</strong> Used strictly to render on-demand lookup cards and video subtitles, download the optional ~26 MB local voice model on first click, create optional excerpt short links, fetch dictionary/fast translations, and connect directly to your chosen AI provider.</li>
+        <li><strong><code>wasm-unsafe-eval</code> (CSP):</strong> Required exclusively to run the bundled offline WebAssembly OCR engine and optional on-device WebAssembly voice engine inside extension pages. Zero remote code is ever executed.</li>
       </ul>
 
-      <h2>4. Offline Region OCR &amp; Screenshot Handling</h2>
+      <h2>6. External Services Contacted at Your Request</h2>
       <ul>
-        <li><strong>Explicit User Gesture Only:</strong> Viewport capture via Chrome’s <code>captureVisibleTab</code> API is triggered <strong>only</strong> upon your explicit gesture — holding <code>⌥ Option + left-click drag</code> on a web page or pressing <code>Alt+Shift+S</code> on a native Chrome PDF tab. Sema never captures screenshots automatically or in the background.</li>
-        <li><strong>100% Local WebAssembly Sandbox:</strong> The cropped image region is decoded and recognized entirely on-device inside an isolated Chrome <code>offscreen</code> WebAssembly sandbox powered by the bundled local offline OCR model (including local low-contrast PDF watermark suppression).</li>
-        <li><strong>Never Uploaded, Never Logged, Immediately Discarded:</strong> Screenshots and cropped images are <strong>never</strong> uploaded to any remote server (neither <code>usesema.com</code> nor any dictionary or AI provider), <strong>never</strong> logged, and <strong>never</strong> written to <code>chrome.storage.local</code> or <code>IndexedDB</code>. Image buffers are discarded from memory immediately upon closing the lookup card or PDF capture view.</li>
+        <li><strong>Dictionary &amp; Fast Translation:</strong> <code>dict.youdao.com</code>, <code>m.youdao.com</code>, and <code>translate.googleapis.com</code> for instant glosses, IPA phonetics, audio pronunciation, and fast fallback translation when Chrome’s built-in translator is unavailable.</li>
+        <li><strong>Optional Local Voice Model Host:</strong> <code>https://models.usesema.com</code> (or public open-source mirror fallback), contacted only when you first activate Voice Subtitles.</li>
+        <li><strong>User-Configured AI Providers (BYOK):</strong> <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.deepseek.com</code>, <code>openrouter.ai</code>, or your custom OpenAI-compatible endpoint only when you provide your own API key.</li>
+        <li><strong>Optional Excerpt Card Short Links (<code>usesema.com</code>):</strong> Only when you click Share to generate a link, Sema sends that single text excerpt card (capped at 2 KB, text only — zero screenshots, audio, cookies, or tracking IDs) to <code>https://usesema.com/api/share</code> to issue a shareable link (<code>https://usesema.com/c/&lt;id&gt;</code>).</li>
       </ul>
 
-      <h2>5. Extension Permissions &amp; CSP Disclosures (v1.4)</h2>
-      <ul>
-        <li><strong><code>optional_permissions: ["tabCapture"]</code>:</strong> Not requested on install. Requested strictly on demand when you explicitly enable Live Voice Captions on an uncaptioned English video tab, scoped solely to that active tab for on-device speech recognition.</li>
-        <li><strong><code>&lt;all_urls&gt;</code> &amp; <code>activeTab</code>:</strong> Used solely to render on-demand lookup cards and bilingual video subtitles, and to perform user-initiated <code>captureVisibleTab</code> region crops on the active tab (including web images, video frames, and Chrome’s built-in PDF viewer). Sema never monitors tabs in the background or collects browsing history.</li>
-        <li><strong><code>wasm-unsafe-eval</code> (CSP):</strong> Required exclusively to compile and execute the bundled offline WebAssembly OCR engine and the optional on-device WebAssembly voice recognition engine inside extension pages. Sema executes zero remotely hosted code.</li>
-        <li><strong><code>storage</code>, <code>sidePanel</code> &amp; <code>offscreen</code>:</strong> Used respectively to store local vocabulary, per-provider API keys, and preferences; to display the Vocab Card, Word Ocean, and Semantic Constellation Side Panel; and to run local audio pronunciation, offline OCR, and optional on-device voice captioning.</li>
-        <li><strong><code>host_permissions</code> (including <code>https://models.usesema.com/*</code>):</strong> Used for on-demand downloads of the optional ~30 MB offline voice pack, optional excerpt card short links (<code>https://usesema.com/*</code>), dictionary/translation requests, and direct connections to your chosen AI provider.</li>
-      </ul>
-
-      <h2>6. Local-First Storage</h2>
-      <p>All saved words, video timestamps, preferences, per-provider API keys, subtitle translation caches, and the optional offline voice pack reside strictly on your own device via <code>chrome.storage.local</code> and browser <code>IndexedDB</code>. Sema operates completely standalone inside Chrome with no local server required (optional localhost synchronization to <code>http://127.0.0.1:18960</code> occurs only if you explicitly run a self-hosted companion service).</p>
-
-      <h2>7. External Services Contacted at Your Request</h2>
-      <ul>
-        <li><strong>Dictionary &amp; Fast Translation:</strong> <code>dict.youdao.com</code>, <code>m.youdao.com</code>, and <code>translate.googleapis.com</code> for instant glosses, IPA phonetics, audio pronunciation, and fast fallback translation when Chrome’s Built-in Translator is unavailable.</li>
-        <li><strong>Optional Offline Voice Pack Host:</strong> <code>https://models.usesema.com</code> (with public open-source mirror fallback if unreachable) contacted strictly when you click download for the optional ~30 MB offline voice pack.</li>
-        <li><strong>User-Configured AI Providers:</strong> <code>api.deepseek.com</code>, <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>openrouter.ai</code>, or your custom OpenAI-compatible Base URL only when you provide your own API key and request contextual explanations, word enrichment, or AI subtitle translation (text only; live audio is sent to Google Gemini only if you explicitly enable the optional Gemini Cloud voice mode).</li>
-        <li><strong>Optional Excerpt Card Short Links (<code>usesema.com</code>):</strong> Only when you explicitly open Share Studio for a word or phrase, Sema sends that single text excerpt card’s content (term, definition, context sentence, optional source title/URL, paper style, and any display signature you choose to enter — strictly capped at 2 KB with no screenshots, audio, account ID, cookies, or tracking identifiers) to <code>https://usesema.com/api/share</code> to create a shareable link (<code>https://usesema.com/c/&lt;id&gt;</code>). If offline or unavailable, Sema falls back to a self-contained URL hash. On <code>usesema.com</code> share pages, the extension listens only for your explicit click to save a shared card into your local wordbook.</li>
-        <li><strong>Bundled Offline Lexicon Packs &amp; Offline OCR Model:</strong> Packaged and executed 100% locally inside the extension with zero external network calls.</li>
-      </ul>
-
-      <h2>8. Zero Sale or Unrelated Sharing</h2>
-      <p>Sema operates no user-account tracking or analytics collection server. We never collect, sell, rent, or transfer user data to third parties or advertisers.</p>
-
-      <h2>9. Deletion &amp; Control</h2>
-      <p>You can delete saved entries, remove the optional ~30 MB offline voice pack in Settings, clear any provider API key, or export Markdown anytime in the Sema Side Panel, or remove the extension in <code>chrome://extensions/</code> to wipe all local browser storage.</p>
-
-      <h2>10. Contact</h2>
-      <p>If you have any questions about this Privacy Policy or how Sema handles data, please contact us at <a href="mailto:support@usesema.com">support@usesema.com</a>.</p>
+      <h2>7. Deletion, Control &amp; Contact</h2>
+      <p>We never sell, rent, or share user data. You can delete saved entries, remove the optional ~26 MB local voice model in Settings, clear API keys, or export Markdown anytime — or uninstall the extension in <code>chrome://extensions/</code> to wipe all local browser storage. Contact us anytime at <a href="mailto:support@usesema.com">support@usesema.com</a>.</p>
     </section>
   </main>
 
   <footer>
-    <span>Copyright © 2026 语点 Sema. usesema.com</span>
-    <span>
-      <a href="./index.html" data-i18n="footHome">首页</a>
-      <a href="./support.html" data-i18n="footSupport">使用帮助</a>
-      <a href="mailto:support@usesema.com">support@usesema.com</a>
-      <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noreferrer" data-i18n="footStore">Chrome 应用商店</a>
-    </span>
+    <div class="footer-inner">
+      <span>Copyright © 2026 语点 · Sema · usesema.com</span>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="footHome">首页</a>
+        <a href="./support.html" data-i18n="footHelp">使用帮助</a>
+        <a href="mailto:support@usesema.com" data-i18n="footContact">联系我们</a>
+        <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noopener noreferrer" data-i18n="footStore">Chrome 应用商店</a>
+      </div>
+    </div>
   </footer>
 
   <script>
     (function () {
+      'use strict';
       var I18N = {
         zh: {
-          navVideo: '视频字幕', navCtx: '语境与记忆', navOcr: '框选识图', navSupport: '使用帮助', navPrivacy: '隐私政策', navCta: '添加至 Chrome',
-          eyebrow: '隐私政策 · Privacy Policy',
-          heroTitle: '您的阅读与观影数据，只属于您自己。',
-          jumpHtml: '<a href="#en-policy">阅读下方英文版隐私政策 ↓</a>',
-          footHome: '首页', footSupport: '使用帮助', footStore: 'Chrome 应用商店'
+          brandName: '语点 · Sema', navCap: '核心能力', navPhil: '隐私理念', navHelp: '使用帮助', navCta: '添加到 Chrome',
+          eyebrow: '隐私政策 · Privacy Policy', heroTitle: '您的阅读与观影数据，只属于您自己。',
+          jumpText: '阅读下方英文版隐私政策 ↓', jumpHref: '#en-policy',
+          footHome: '首页', footHelp: '使用帮助', footContact: '联系我们', footStore: 'Chrome 应用商店'
         },
         en: {
-          navVideo: 'Subtitles', navCtx: 'Context', navOcr: 'Region OCR', navSupport: 'Support', navPrivacy: 'Privacy', navCta: 'Add to Chrome',
-          eyebrow: 'Privacy Policy · v1.4',
-          heroTitle: 'Your reading & viewing data belongs solely to you.',
-          jumpHtml: '<a href="#zh-policy">查看下方简体中文版说明 ↓</a>',
-          footHome: 'Home', footSupport: 'Support', footStore: 'Chrome Web Store'
+          brandName: 'Sema', navCap: 'Capabilities', navPhil: 'Privacy', navHelp: 'Support', navCta: 'Add to Chrome',
+          eyebrow: 'Privacy Policy', heroTitle: 'Your reading & viewing data belongs solely to you.',
+          jumpText: '查看下方简体中文版说明 ↓', jumpHref: '#zh-policy',
+          footHome: 'Home', footHelp: 'Support', footContact: 'Contact', footStore: 'Chrome Web Store'
         }
       };
 
@@ -400,8 +379,10 @@
         var tr = I18N[lang];
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
         document.body.classList.toggle('lang-en', lang === 'en');
-        document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN' : '中文';
-        document.getElementById('jump-note').innerHTML = tr.jumpHtml;
+        document.getElementById('lang-btn').textContent = lang === 'zh' ? '中 / EN' : 'EN / 中';
+        var jump = document.getElementById('jump-link');
+        jump.textContent = tr.jumpText;
+        jump.setAttribute('href', tr.jumpHref);
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var k = el.getAttribute('data-i18n');
           if (tr[k]) el.textContent = tr[k];
