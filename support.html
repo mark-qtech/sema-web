@@ -409,12 +409,14 @@
       </div>
       <div class="lang-zh">
         <h2>网页悬停速查、图片拖框识词与 Chrome 原生 PDF 怎么用？</h2>
+        <p><strong>工具栏快捷译窗与全页翻译工作台（v1.5 新增）：</strong>点击浏览器右上角 Sema 图标即可开启双向快捷译窗，支持点击右上角 <code>↗</code> 设为独立置顶小窗，或点击 <code>⤢</code> 展开双栏全页翻译工作台与本地历史抽屉。输入英文句子或段落时自动精选不超过 5 个高价值单词/完整固定短语（自动过滤停用词与已掌握词汇），随手即可收纳，并可点击 <code>🌊</code> 一键打开「词海」侧边栏。</p>
         <p><strong>网页按住速查：</strong>在任意外文网页按住 <code>⌥ Option</code>（Windows 为 <code>Alt</code>）并将光标移到单词上，内置 32.7 万词本地词库在 <strong>0.2ms</strong> 内瞬出音标与释义，AI 流式补全当前语境、记忆方法与固定搭配；松手卡片即隐。直接划选文本可按长度自动适配单词、短语、整句与段落摘要四种卡片。</p>
         <p><strong>网页图片与幻灯片离线识词：</strong>面对图片、架构图、PPT 或暂停画面中无法选中的文字，按住 <code>⌥ Option</code> + <strong>鼠标左键拖框</strong>，本地离线 WebAssembly 引擎瞬间识字查词，并支持一键复制原文。</p>
         <p><strong>Chrome 原生 PDF 与自动去水印：</strong>在 Chrome 内置 PDF 查看器（在线或本地 <code>.pdf</code>）中，按下快捷键 <code>Alt+Shift+S</code>（可在 <code>chrome://extensions/shortcuts</code> 自定义）即可进入拖框识词视图，自动滤除斜向浅灰机密/姓名水印、只留清晰正文，按 <code>Esc</code> 即刻返回。全部截图仅在本机内存处理，关闭词卡立即销毁，绝不上传。</p>
       </div>
       <div class="lang-en">
         <h2>How do web hover peek, image OCR, and Chrome native PDF capture work?</h2>
+        <p><strong>Toolbar Quick-Translate Popup &amp; Full-Page Workbench (New in v1.5):</strong> Click the Sema icon in Chrome’s toolbar for instant bidirectional translation. Pin it into a compact always-accessible floating mini-window (<code>↗</code>), expand into the dual-pane full-page translation workbench with local history (<code>⤢</code>), curate up to 5 high-value English words or complete fixed phrases from any passage, or click <code>🌊</code> to jump directly into your Word Ocean side panel.</p>
         <p><strong>Hold to peek on any webpage:</strong> Hold <code>⌥ Option</code> (<code>Alt</code> on Windows) over any word to surface phonetics and core meanings in <strong>0.2ms</strong> from the bundled 327k+ local lexicon, enriched smoothly with AI context, mnemonics, and collocations. Release the key and the card vanishes. Highlighting text adapts automatically across Word, Phrase, Sentence, and Paragraph Summary cards.</p>
         <p><strong>Offline image &amp; slide OCR:</strong> For unselectable text inside web images, slides, diagrams, or paused frames, hold <code>⌥ Option</code> + <strong>left-click drag</strong>. On-device WebAssembly recognizes the text locally with instant translation and 1-tap copy.</p>
         <p><strong>Chrome native PDF &amp; watermark filter:</strong> Inside Chrome’s built-in PDF viewer (online or local <code>.pdf</code>), press <code>Alt+Shift+S</code> (customizable at <code>chrome://extensions/shortcuts</code>) to drag-capture text. Low-contrast diagonal watermarks are automatically filtered out while keeping body text clean; press <code>Esc</code> to return. All crops stay strictly in local memory and are discarded on close.</p>
@@ -429,13 +431,13 @@
       <div class="lang-zh">
         <h2>需要自带 API Key 吗？更新扩展后旧标签页没反应怎么办？</h2>
         <p><strong>开箱即用，按需自带 API Key（BYOK）：</strong>离线词库、本地 PDF/图片识词、浏览器内置或基础快速字幕翻译均开箱即用、零强制登录。若希望获得更细腻的当前语境精讲、段落摘要与影院级 AI 双语字幕，可在「侧边栏 → 设置 → 翻译模型」填入您自己的 API Key，支持 <strong>Gemini、OpenAI、DeepSeek</strong> 及 <strong>OpenRouter / Claude 兼容接口</strong>，每个服务商独立保存密钥、直连对应服务商官方地址。</p>
-        <p><strong>词海、星图与导出：</strong>所有生词（含原句与视频时间戳）均保存在浏览器本地存储中，侧边栏专注「词卡」「词海」「星图」三视图，支持生成纸韵书摘卡片或一键导出整洁的 <code>Markdown</code> 笔记。</p>
+        <p><strong>词海、星图与导出：</strong>所有生词（含原句与视频时间戳）均保存在浏览器本地存储中，侧边栏采用「词海 | 星图」双视图与下钻词卡详情（支持浅色、石墨暗黑与跟随系统主题），快译历史与词海完全隔离并支持自定义保留周期（7天 / 30天 / 90天 / 仅本次会话），同时支持生成纸韵书摘卡片或一键导出整洁的 <code>Markdown</code> 笔记。</p>
         <p><strong>安装或更新后的小提示：</strong>Chrome 不会自动把新版本脚本注入到安装/更新前就已经打开的旧标签页。若某个已打开的 YouTube 或外文网页暂未响应，按 <code>⌘R</code>（Windows 按 <code>F5</code>）<strong>刷新一次该标签页</strong>即可立刻生效。</p>
       </div>
       <div class="lang-en">
         <h2>Do I need an API key? What if an already-open tab doesn’t respond after updating?</h2>
         <p><strong>Works out of the box, BYOK when you want deeper AI:</strong> Offline lookup, local PDF/image OCR, and fast/built-in subtitle translation work immediately with no account or key. For richer contextual nuance, paragraph summaries, and AI-polished subtitles, open Side Panel → Settings → Translation Model and paste your own API key for <strong>Gemini, OpenAI, DeepSeek</strong>, or any <strong>OpenAI-compatible endpoint (e.g., OpenRouter / Claude gateway)</strong>. Keys are stored independently per provider strictly in local browser storage.</p>
-        <p><strong>Word Ocean, Constellation &amp; Export:</strong> All collected words, original sentences, and video timestamps remain strictly local in your browser with calm Vocab Card, Word Ocean, and Constellation views — plus shareable paper cards and 1-click <code>Markdown</code> export.</p>
+        <p><strong>Word Ocean, Constellation &amp; Export:</strong> All collected words, original sentences, and video timestamps remain strictly local in your browser inside serene Word Ocean &amp; Constellation views with drill-down Word Cards, Studio Light/Graphite Dark/System themes, isolated local translation history with configurable 7d/30d/90d/session retention, shareable paper cards, and 1-click <code>Markdown</code> export.</p>
         <p><strong>After installing or updating:</strong> Chrome does not retroactively attach updated content scripts to tabs that were open beforehand. Simply <strong>refresh the tab once</strong> (<code>⌘R</code> on Mac / <code>F5</code> on Windows) and Sema will attach immediately.</p>
       </div>
     </article>
