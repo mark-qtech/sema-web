@@ -92,12 +92,16 @@ function normalizeEdition(raw: unknown): SharePaperEdition {
 function sanitizeHttpUrl(raw: unknown): string {
   if (typeof raw !== 'string') return '';
   const trimmed = raw.trim();
-  if (!trimmed || trimmed.length > 420) return '';
+  if (!trimmed || trimmed.length > 400) return '';
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
     if (parsed.username || parsed.password) return '';
-    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    const host = parsed.hostname
+      .trim()
+      .toLowerCase()
+      .replace(/^\[|\]$/g, '')
+      .replace(/\.+$/, '');
     if (
       !host ||
       host === 'localhost' ||
@@ -122,7 +126,8 @@ function sanitizeHttpUrl(raw: unknown): string {
     ) {
       return '';
     }
-    return parsed.toString().slice(0, 400);
+    const out = parsed.toString();
+    return out.length > 400 ? '' : out;
   } catch {
     return '';
   }
@@ -217,7 +222,7 @@ function renderNotFoundPage(): Response {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>未找到这张书摘 · 语点 Sema</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M16 7.5C13 11.4 10.5 14.9 10.5 18.2a5.5 5.5 0 0 0 11 0c0-3.3-2.5-6.8-5.5-10.7z' fill='%23ffffff'/%3E%3C/svg%3E" type="image/svg+xml" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {

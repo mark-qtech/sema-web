@@ -87,7 +87,11 @@ function normalizeShareEdition(raw: unknown): SharePaperEdition {
 }
 
 function isDisallowedHost(hostname: string): boolean {
-  const host = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  const host = hostname
+    .trim()
+    .toLowerCase()
+    .replace(/^\[|\]$/g, '')
+    .replace(/\.+$/, '');
   if (
     !host ||
     host === 'localhost' ||
@@ -126,7 +130,7 @@ function isDisallowedHost(hostname: string): boolean {
 function sanitizeShareHttpUrl(raw: unknown): string {
   if (typeof raw !== 'string') return '';
   const trimmed = raw.trim();
-  if (!trimmed || trimmed.length > 420) return '';
+  if (!trimmed || trimmed.length > 400) return '';
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
@@ -138,7 +142,8 @@ function sanitizeShareHttpUrl(raw: unknown): string {
     if (isDisallowedHost(parsed.hostname)) {
       return '';
     }
-    return parsed.toString().slice(0, 400);
+    const out = parsed.toString();
+    return out.length > 400 ? '' : out;
   } catch {
     return '';
   }

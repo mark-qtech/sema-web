@@ -8,3 +8,6 @@ database_name = "sema-shares"
 # Production D1 database created in APAC
 database_id = "a9e07c05-fb65-451b-8124-5e5b99ff5df1"
 migrations_dir = "migrations"
+
+[observability]
+enabled = true

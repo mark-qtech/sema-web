@@ -20,9 +20,7 @@
   <meta name="twitter:image" content="https://usesema.com/og-image.png" />
   <link rel="canonical" href="https://usesema.com/card" />
   <!--SEMA_HEAD_META_END-->
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='16' y1='0' x2='112' y2='128' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%232297FF'/%3E%3Cstop offset='1' stop-color='%230A6CFF'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect x='2' y='2' width='124' height='124' rx='28'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='2' y='2' width='124' height='124' fill='url(%23g)'/%3E%3Cpath d='M64 19C68.62 34.12 85 43.3 85 54.1 85 65.818 75.76 73 64 73 52.24 73 43 65.818 43 54.1 43 43.3 59.38 34.12 64 19Z' fill='%23FFF'/%3E%3Cpath d='M-4 88Q28 77 64 88T132 88V132H-4Z' fill='%23BCE1FF'/%3E%3Cpath d='M-4 102Q32 93 68 102T132 102V132H-4Z' fill='%23E6F3FF'/%3E%3C/g%3E%3C/svg%3E" />
   <!--SEMA_INJECTED_DATA-->
   <style>
     :root {
@@ -149,16 +147,16 @@
     main.stage {
       flex: 1;
       width: 100%;
-      max-width: 560px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 44px 20px 56px;
+      padding: 40px 20px 56px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 16px;
     }
 
-    /* Demo-only paper switcher (hidden on real /c/:id & #z. shares) */
+    /* Demo-only sea-paper switcher (hidden on real /c/:id & #z. shares) */
     .stage-header {
       display: flex;
       align-items: center;
@@ -170,7 +168,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      background: rgba(0, 0, 0, 0.045);
+      background: rgba(15, 23, 42, 0.055);
       padding: 3px;
       border-radius: 980px;
     }
@@ -183,7 +181,7 @@
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 500;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 980px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -196,30 +194,33 @@
     .edition-chip.active {
       background: #ffffff;
       color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
     }
 
     /* =====================================================================
-       Unified Single Card — 100% Sema Scheme III Flush Keyline (4 Editions)
+       Scheme A Unified Atlas Specimen Card (4 Sea-Paper Editions)
        ===================================================================== */
     .share-card {
       --card-bg: #ffffff;
-      --card-border: rgba(0, 0, 0, 0.075);
-      --card-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.095), 0 2px 8px rgba(0, 0, 0, 0.03);
-      --card-ink: #1d1d1f;
-      --card-ink-2: #3a3a3c;
-      --card-muted: #6e6e73;
-      --card-caption: #86868b;
-      --card-accent: #0071e3;
-      --card-hl-bg: rgba(0, 113, 227, 0.10);
-      --card-hl-ink: #0066cc;
-      --card-rule: rgba(60, 60, 67, 0.085);
-      --card-pill-bg: rgba(118, 118, 128, 0.095);
-      --card-pill-hover: rgba(118, 118, 128, 0.16);
-      --card-seal-bg: rgba(0, 113, 227, 0.06);
-      --card-seal-border: rgba(0, 113, 227, 0.42);
-      --card-btn-bg: #0071e3;
-      --card-btn-hover: #0077ed;
+      --card-border: rgba(20, 48, 72, 0.10);
+      --card-shadow: 0 24px 56px -18px rgba(15, 38, 60, 0.14), 0 3px 10px rgba(15, 23, 42, 0.04);
+      --card-ink: #1d242b;
+      --card-ink-2: #475569;
+      --card-muted: #64748b;
+      --card-caption: #64748b;
+      --card-accent: #c2410c;
+      --card-navy: #1e3a5f;
+      --card-hl-bg: rgba(194, 65, 12, 0.10);
+      --card-hl-ink: #9a3412;
+      --card-quote-bar: rgba(194, 65, 12, 0.45);
+      --card-rule: rgba(20, 48, 72, 0.085);
+      --card-pill-bg: rgba(20, 48, 72, 0.065);
+      --card-pill-hover: rgba(20, 48, 72, 0.12);
+      --card-seal-bg: rgba(194, 65, 12, 0.07);
+      --card-seal-border: rgba(194, 65, 12, 0.44);
+      --card-btn-bg: #1e3a5f;
+      --card-btn-hover: #172e4c;
       --card-btn-ink: #ffffff;
       --card-green-bg: rgba(22, 163, 74, 0.11);
       --card-green-ink: #15803d;
@@ -231,67 +232,80 @@
       background: var(--card-bg);
       color: var(--card-ink);
       border: 1px solid var(--card-border);
-      border-radius: 22px;
+      border-radius: 20px;
       box-shadow: var(--card-shadow);
-      padding: 28px 30px 22px;
+      overflow: hidden;
+      padding: 0;
       transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .share-card[data-paper="sage"] {
-      --card-bg: #f3f6f3;
-      --card-border: rgba(31, 111, 84, 0.11);
-      --card-shadow: 0 24px 56px -18px rgba(24, 52, 40, 0.10), 0 2px 8px rgba(24, 52, 40, 0.035);
-      --card-ink: #1a241f;
-      --card-ink-2: #3a4942;
-      --card-muted: #5a6b64;
-      --card-caption: #728279;
-      --card-accent: #1f6f54;
-      --card-hl-bg: rgba(31, 111, 84, 0.12);
-      --card-hl-ink: #175b43;
-      --card-rule: rgba(31, 111, 84, 0.11);
-      --card-pill-bg: rgba(31, 111, 84, 0.085);
-      --card-pill-hover: rgba(31, 111, 84, 0.14);
-      --card-seal-bg: rgba(31, 111, 84, 0.06);
-      --card-seal-border: rgba(31, 111, 84, 0.42);
+    .share-card[data-paper="studio"] {
+      --card-bg: #ffffff;
+      --card-border: rgba(0, 0, 0, 0.085);
+      --card-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.03);
+      --card-ink: #1d1d1f;
+      --card-ink-2: #3a3a3c;
+      --card-muted: #6e6e73;
+      --card-caption: #86868b;
+      --card-accent: #1e3a5f;
+      --card-navy: #1e3a5f;
+      --card-hl-bg: rgba(30, 58, 95, 0.085);
+      --card-hl-ink: #1e3a5f;
+      --card-quote-bar: rgba(30, 58, 95, 0.45);
+      --card-rule: rgba(0, 0, 0, 0.075);
+      --card-pill-bg: rgba(30, 58, 95, 0.07);
+      --card-pill-hover: rgba(30, 58, 95, 0.13);
+      --card-seal-bg: rgba(30, 58, 95, 0.06);
+      --card-seal-border: rgba(30, 58, 95, 0.42);
+      --card-btn-bg: #1e3a5f;
+      --card-btn-hover: #172e4c;
+      --card-btn-ink: #ffffff;
     }
 
     .share-card[data-paper="editorial"] {
-      --card-bg: #faf7f0;
-      --card-border: rgba(120, 88, 52, 0.13);
-      --card-shadow: 0 24px 56px -18px rgba(68, 48, 22, 0.10), 0 2px 8px rgba(68, 48, 22, 0.035);
-      --card-ink: #221e1a;
-      --card-ink-2: #463f38;
-      --card-muted: #6b6156;
-      --card-caption: #8a7f73;
+      --card-bg: #faf6ec;
+      --card-border: rgba(110, 82, 50, 0.16);
+      --card-shadow: 0 24px 56px -18px rgba(68, 48, 22, 0.12), 0 2px 8px rgba(68, 48, 22, 0.035);
+      --card-ink: #231e18;
+      --card-ink-2: #4a4035;
+      --card-muted: #6b5f52;
+      --card-caption: #867867;
       --card-accent: #9a3412;
-      --card-hl-bg: rgba(154, 52, 18, 0.10);
+      --card-navy: #3b2f23;
+      --card-hl-bg: rgba(154, 52, 18, 0.11);
       --card-hl-ink: #9a3412;
-      --card-rule: rgba(90, 70, 48, 0.12);
+      --card-quote-bar: rgba(154, 52, 18, 0.45);
+      --card-rule: rgba(100, 74, 46, 0.13);
       --card-pill-bg: rgba(120, 96, 68, 0.095);
       --card-pill-hover: rgba(120, 96, 68, 0.16);
-      --card-seal-bg: rgba(154, 52, 18, 0.06);
-      --card-seal-border: rgba(154, 52, 18, 0.44);
+      --card-seal-bg: rgba(154, 52, 18, 0.07);
+      --card-seal-border: rgba(154, 52, 18, 0.46);
+      --card-btn-bg: #3b2f23;
+      --card-btn-hover: #292017;
+      --card-btn-ink: #faf6ec;
     }
 
     .share-card[data-paper="graphite"] {
-      --card-bg: #1c1c1e;
-      --card-border: rgba(255, 255, 255, 0.095);
-      --card-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(0, 0, 0, 0.16);
-      --card-ink: #f5f5f7;
-      --card-ink-2: rgba(235, 235, 245, 0.80);
-      --card-muted: rgba(235, 235, 245, 0.62);
-      --card-caption: rgba(235, 235, 245, 0.44);
-      --card-accent: #64d2ff;
-      --card-hl-bg: rgba(100, 210, 255, 0.16);
-      --card-hl-ink: #7dd8ff;
-      --card-rule: rgba(255, 255, 255, 0.10);
-      --card-pill-bg: rgba(255, 255, 255, 0.10);
-      --card-pill-hover: rgba(255, 255, 255, 0.17);
-      --card-seal-bg: rgba(100, 210, 255, 0.10);
-      --card-seal-border: rgba(100, 210, 255, 0.46);
-      --card-btn-bg: #0a84ff;
-      --card-btn-hover: #2492ff;
-      --card-btn-ink: #ffffff;
+      --card-bg: #121a26;
+      --card-border: rgba(148, 163, 184, 0.16);
+      --card-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.42), 0 4px 14px rgba(0, 0, 0, 0.22);
+      --card-ink: #f1f5f9;
+      --card-ink-2: rgba(226, 232, 240, 0.84);
+      --card-muted: rgba(148, 163, 184, 0.78);
+      --card-caption: rgba(148, 163, 184, 0.72);
+      --card-accent: #fb923c;
+      --card-navy: #bae6fd;
+      --card-hl-bg: rgba(251, 146, 60, 0.18);
+      --card-hl-ink: #fdba74;
+      --card-quote-bar: rgba(251, 146, 60, 0.52);
+      --card-rule: rgba(148, 163, 184, 0.14);
+      --card-pill-bg: rgba(148, 163, 184, 0.12);
+      --card-pill-hover: rgba(148, 163, 184, 0.20);
+      --card-seal-bg: rgba(251, 146, 60, 0.11);
+      --card-seal-border: rgba(251, 146, 60, 0.46);
+      --card-btn-bg: #fb923c;
+      --card-btn-hover: #fdba74;
+      --card-btn-ink: #0f172a;
       --card-green-bg: rgba(48, 209, 88, 0.16);
       --card-green-ink: #30d158;
       --card-feedback-bg: rgba(48, 209, 88, 0.14);
@@ -299,149 +313,87 @@
       --card-feedback-err-ink: #ff6961;
     }
 
-    /* Card Top Masthead (Source + Optional Inline 原文 ↗ | Serial + Moment) */
-    .card-masthead {
+    /* Top Topographic Archipelago Viewport */
+    .atlas-hero {
+      position: relative;
+      width: 100%;
+      height: 162px;
+      border-bottom: 1px solid var(--card-rule);
+      overflow: hidden;
+    }
+
+    #atlas-hero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .atlas-hero-meta {
+      position: absolute;
+      inset: 13px 18px auto 18px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-      font-size: 11.5px;
-      color: var(--card-caption);
-      letter-spacing: 0.005em;
+      gap: 12px;
+      pointer-events: none;
     }
 
-    .card-meta-left {
-      min-width: 0;
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    #atlas-coord {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
       font-weight: 500;
-      color: var(--card-muted);
+      color: var(--card-caption);
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .masthead-src-link {
-      color: inherit;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      max-width: 100%;
-      transition: color 0.14s ease;
-    }
-
-    .masthead-src-link:hover {
-      color: var(--card-accent);
-    }
-
-    .masthead-src-text {
+    #atlas-zone-serial {
+      font-family: "Iowan Old Style", Charter, Georgia, "Songti SC", serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--card-navy);
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
+      text-align: right;
     }
 
-    .masthead-src-arrow {
-      color: var(--card-accent);
-      font-size: 11px;
-      flex-shrink: 0;
+    /* Specimen Body Container */
+    .card-body {
+      padding: 20px 26px 20px;
     }
 
-    .card-meta-right {
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.015em;
-    }
-
-    .share-card[data-paper="editorial"] .card-masthead {
-      border-top: 1.5px solid var(--card-ink);
-      border-bottom: 0.75px solid rgba(34, 30, 26, 0.22);
-      padding: 7px 0 6px;
-      margin-bottom: 18px;
-      color: var(--card-muted);
-    }
-
-    .share-card[data-paper="editorial"] .card-meta-left {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.085em;
-      text-transform: uppercase;
-      color: var(--card-ink-2);
-    }
-
-    /* Serif Quote */
-    .quote-block {
-      margin-bottom: 20px;
-    }
-
-    .quote-text {
-      font-family: "Iowan Old Style", "New York", Charter, Palatino, Georgia, "Songti SC", serif;
-      font-size: 18.5px;
-      line-height: 1.62;
-      color: var(--card-ink);
-      letter-spacing: -0.006em;
-      word-break: break-word;
-    }
-
-    .quote-hl {
-      background: var(--card-hl-bg);
-      color: var(--card-hl-ink);
-      padding: 1px 5.5px 2px;
-      border-radius: 5px;
-      font-weight: 600;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
-
-    .quote-editorial-src {
-      margin-top: 9px;
-      font-size: 12px;
-      color: var(--card-caption);
-    }
-
-    .quote-editorial-src a {
-      color: var(--card-muted);
-      text-decoration: none;
-      transition: color 0.14s ease;
-    }
-
-    .quote-editorial-src a:hover {
-      color: var(--card-accent);
-    }
-
-    .card-rule {
-      height: 1px;
-      background: var(--card-rule);
-      border: 0;
-      margin: 0 0 18px;
-    }
-
-    /* Exact Sema Scheme III Word Section */
     .term-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .term-title-wrap {
       min-width: 0;
       flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 9px;
+      row-gap: 2px;
     }
 
     .term-word {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
-      line-height: 1.16;
+      line-height: 1.18;
       letter-spacing: -0.025em;
       color: var(--card-ink);
       word-break: break-word;
     }
 
     .term-word.is-phrase {
-      font-size: 22px;
+      font-size: 21px;
       letter-spacing: -0.02em;
       line-height: 1.24;
     }
@@ -450,14 +402,31 @@
       font-size: 12.5px;
       color: var(--card-caption);
       font-weight: 400;
-      margin-top: 3px;
       line-height: 1.35;
+    }
+
+    .term-head-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .term-pos {
+      font-family: "Iowan Old Style", Charter, Georgia, "Songti SC", serif;
+      font-style: italic;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--card-navy);
+      line-height: 1.2;
+      flex-shrink: 0;
     }
 
     .speak-btn {
       appearance: none;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
       background: var(--card-pill-bg);
@@ -467,7 +436,6 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      margin-top: 2px;
       transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
 
@@ -485,56 +453,30 @@
       color: var(--card-accent);
     }
 
-    /* Scheme III POS + Core Gloss Row */
     .gloss-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .term-pos {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--card-muted);
-      background: var(--card-pill-bg);
-      padding: 2px 7px;
-      border-radius: 5px;
-      line-height: 1.35;
-      flex-shrink: 0;
+      margin-bottom: 8px;
     }
 
     .gloss-text {
       font-size: 14.5px;
       font-weight: 500;
       color: var(--card-ink);
-      line-height: 1.48;
+      line-height: 1.5;
       min-width: 0;
     }
 
-    /* Scheme III Flush-Keyline Context & Memory Blocks */
     .scheme3-ctx {
-      padding-top: 14px;
-      border-top: 1px solid var(--card-rule);
-      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-
-    .scheme3-ctx.no-top-rule {
-      padding-top: 2px;
-      border-top: none;
+      gap: 7px;
     }
 
     .ctx-kicker {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.02em;
-      color: var(--card-accent);
-      margin-bottom: 3px;
+      color: var(--card-navy);
+      margin-bottom: 2px;
       line-height: 1.25;
     }
 
@@ -544,8 +486,8 @@
 
     .ctx-body {
       font-size: 13.75px;
-      line-height: 1.58;
-      color: var(--card-ink-2);
+      line-height: 1.56;
+      color: var(--card-ink);
     }
 
     .ctx-body strong {
@@ -554,7 +496,7 @@
     }
 
     .mnemonic-body {
-      font-size: 12.75px;
+      font-size: 12px;
       line-height: 1.55;
       color: var(--card-muted);
     }
@@ -564,13 +506,66 @@
       font-weight: 600;
     }
 
-    /* Single-Row Unified Footer — Exact DNA of Sema Native Card */
+    .card-rule {
+      height: 1px;
+      background: var(--card-rule);
+      border: 0;
+      margin: 15px 0 14px;
+    }
+
+    /* Left-accented Editorial Quote */
+    .quote-block {
+      border-left: 2px solid var(--card-quote-bar);
+      padding-left: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quote-text {
+      font-family: "Iowan Old Style", "New York", Charter, Palatino, Georgia, "Songti SC", serif;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--card-ink-2);
+      letter-spacing: -0.005em;
+      word-break: break-word;
+    }
+
+    .quote-hl {
+      background: var(--card-hl-bg);
+      color: var(--card-hl-ink);
+      padding: 1px 5px 1.5px;
+      border-radius: 4.5px;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .quote-editorial-src {
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--card-caption);
+    }
+
+    .quote-editorial-src a {
+      color: var(--card-muted);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+
+    .quote-editorial-src a:hover {
+      color: var(--card-accent);
+    }
+
+    /* Single-Row Unified Footer */
     .card-footer {
-      padding-top: 16px;
+      padding-top: 15px;
       border-top: 1px solid var(--card-rule);
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .card-footer.is-no-quote {
+      margin-top: 16px;
     }
 
     .footer-row {
@@ -828,12 +823,20 @@
       }
 
       .share-card {
-        padding: 22px 18px 18px;
+        padding: 0;
         border-radius: 18px;
       }
 
+      .atlas-hero {
+        height: 148px;
+      }
+
+      .card-body {
+        padding: 18px 18px 18px;
+      }
+
       .quote-text {
-        font-size: 16.5px;
+        font-size: 15px;
         line-height: 1.58;
       }
 
@@ -901,72 +904,79 @@
 
   <main class="stage" id="card-stage">
     <div class="stage-header hidden" id="stage-header">
-      <div class="demo-editions" id="demo-editions" role="tablist" aria-label="纸韵预览">
-        <button type="button" class="edition-chip active" data-edition="studio">Studio</button>
-        <button type="button" class="edition-chip" data-edition="sage">Sage</button>
-        <button type="button" class="edition-chip" data-edition="editorial">Editorial</button>
-        <button type="button" class="edition-chip" data-edition="graphite">Graphite</button>
+      <div class="demo-editions" id="demo-editions" role="tablist" aria-label="纸海色调预览">
+        <button type="button" class="edition-chip active" data-edition="sage">浅海</button>
+        <button type="button" class="edition-chip" data-edition="graphite">夜航</button>
+        <button type="button" class="edition-chip" data-edition="editorial">航海志</button>
+        <button type="button" class="edition-chip" data-edition="studio">素纸</button>
       </div>
     </div>
 
-    <article class="share-card" id="share-card" data-paper="studio" aria-live="polite">
-      <header class="card-masthead" id="card-masthead">
-        <span class="card-meta-left" id="card-meta-left">语点书摘</span>
-        <span class="card-meta-right" id="card-meta-right">NO. 042 · 深夜拾词</span>
-      </header>
-
-      <section class="quote-block hidden" id="quote-block">
-        <p class="quote-text" id="quote-text"></p>
-        <div class="quote-editorial-src hidden" id="quote-editorial-src"></div>
-      </section>
-
-      <hr class="card-rule hidden" id="quote-rule" />
-
-      <section class="term-section">
-        <div class="term-head">
-          <div class="term-title-wrap">
-            <h1 class="term-word" id="term-word">ephemeral</h1>
-            <div class="term-ipa hidden" id="term-ipa"></div>
-          </div>
-          <button type="button" class="speak-btn" id="speak-btn" title="朗读英文发音" aria-label="朗读英文发音">
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3.5 7.5H6.8L11.2 4V16L6.8 12.5H3.5C2.95 12.5 2.5 12.05 2.5 11.5V8.5C2.5 7.95 2.95 7.5 3.5 7.5Z" />
-              <path d="M14.2 7.2C15.1 8.1 15.6 9 15.6 10C15.6 11 15.1 11.9 14.2 12.8" />
-              <path d="M16.4 5C17.8 6.4 18.5 8.1 18.5 10C18.5 11.9 17.8 13.6 16.4 15" />
-            </svg>
-          </button>
+    <article class="share-card" id="share-card" data-paper="sage" aria-live="polite">
+      <div class="atlas-hero" id="atlas-hero">
+        <canvas id="atlas-hero-canvas" aria-hidden="true"></canvas>
+        <div class="atlas-hero-meta">
+          <span id="atlas-coord">24°18'N · 131°09'E</span>
+          <span id="atlas-zone-serial">产品设计屿 · NO. 042</span>
         </div>
+      </div>
 
-        <div class="gloss-row hidden" id="gloss-row">
-          <span class="term-pos hidden" id="term-pos"></span>
-          <span class="gloss-text hidden" id="gloss-text"></span>
-        </div>
-
-        <div class="scheme3-ctx hidden" id="scheme3-ctx">
-          <div id="ctx-block" class="hidden">
-            <div class="ctx-kicker">语境上下文</div>
-            <p class="ctx-body" id="ctx-body"></p>
-          </div>
-          <div id="mnemonic-block" class="hidden">
-            <div class="ctx-kicker is-muted">记忆方法</div>
-            <p class="mnemonic-body" id="mnemonic-text"></p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="card-footer" id="action-dock" aria-label="收词操作">
-        <div class="footer-row">
-          <div class="colophon-left">
-            <div id="colophon-badge"></div>
-            <div class="colophon-text">
-              <span class="colophon-title" id="colophon-title">语点 · Sema</span>
-              <span class="colophon-sub" id="colophon-sub">免登录 · 纯本地词海</span>
+      <div class="card-body">
+        <section class="term-section">
+          <div class="term-head">
+            <div class="term-title-wrap">
+              <h1 class="term-word" id="term-word">ephemeral</h1>
+              <div class="term-ipa hidden" id="term-ipa"></div>
+            </div>
+            <div class="term-head-tools">
+              <span class="term-pos hidden" id="term-pos"></span>
+              <button type="button" class="speak-btn" id="speak-btn" title="朗读英文发音" aria-label="朗读英文发音">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 7.5H6.8L11.2 4V16L6.8 12.5H3.5C2.95 12.5 2.5 12.05 2.5 11.5V8.5C2.5 7.95 2.95 7.5 3.5 7.5Z" />
+                  <path d="M14.2 7.2C15.1 8.1 15.6 9 15.6 10C15.6 11 15.1 11.9 14.2 12.8" />
+                  <path d="M16.4 5C17.8 6.4 18.5 8.1 18.5 10C18.5 11.9 17.8 13.6 16.4 15" />
+                </svg>
+              </button>
             </div>
           </div>
-          <div class="dock-actions" id="dock-actions"></div>
-        </div>
-        <div class="dock-feedback hidden" id="dock-feedback" role="status"></div>
-      </footer>
+
+          <div class="gloss-row hidden" id="gloss-row">
+            <span class="gloss-text hidden" id="gloss-text"></span>
+          </div>
+
+          <div class="scheme3-ctx hidden" id="scheme3-ctx">
+            <div id="ctx-block" class="hidden">
+              <div class="ctx-kicker">语境上下文</div>
+              <p class="ctx-body" id="ctx-body"></p>
+            </div>
+            <div id="mnemonic-block" class="hidden">
+              <div class="ctx-kicker is-muted">记忆方法</div>
+              <p class="mnemonic-body" id="mnemonic-text"></p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="card-rule hidden" id="quote-rule" />
+
+        <section class="quote-block hidden" id="quote-block">
+          <p class="quote-text" id="quote-text"></p>
+          <div class="quote-editorial-src hidden" id="quote-editorial-src"></div>
+        </section>
+
+        <footer class="card-footer" id="action-dock" aria-label="收词操作">
+          <div class="footer-row">
+            <div class="colophon-left">
+              <div id="colophon-badge"></div>
+              <div class="colophon-text">
+                <span class="colophon-title" id="colophon-title">语点 · Sema</span>
+                <span class="colophon-sub" id="colophon-sub">免登录 · 纯本地词海</span>
+              </div>
+            </div>
+            <div class="dock-actions" id="dock-actions"></div>
+          </div>
+          <div class="dock-feedback hidden" id="dock-feedback" role="status"></div>
+        </footer>
+      </div>
     </article>
 
     <section class="error-card hidden" id="error-card">
@@ -1008,7 +1018,7 @@
         quote: 'Calm software relies on ephemeral context cards that appear the instant curiosity strikes—and vanish without a trace.',
         srcTitle: 'Paul Graham',
         srcUrl: 'https://paulgraham.com/greatwork.html',
-        paper: 'studio',
+        paper: 'sage',
         author: 'Mark',
         cardNo: 42,
         moment: '深夜拾词'
@@ -1057,7 +1067,7 @@
       }
 
       function isDisallowedHost(hostname) {
-        var host = String(hostname || '').toLowerCase().replace(/^\[|\]$/g, '');
+        var host = String(hostname || '').toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, '');
         if (
           !host ||
           host === 'localhost' ||
@@ -1096,13 +1106,14 @@
       function sanitizeHttpUrl(raw) {
         if (typeof raw !== 'string') return '';
         var trimmed = raw.trim();
-        if (!trimmed || trimmed.length > 420) return '';
+        if (!trimmed || trimmed.length > 400) return '';
         try {
           var parsed = new URL(trimmed);
           if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
           if (parsed.username || parsed.password) return '';
           if (isDisallowedHost(parsed.hostname)) return '';
-          return parsed.toString().slice(0, 400);
+          var normalized = parsed.toString();
+          return normalized.length <= 400 ? normalized : '';
         } catch (e) {
           return '';
         }
@@ -1514,6 +1525,494 @@
         }
       }
 
+      var ATLAS_PALETTES = {
+        sage: {
+          seaTop: '#EAF1F5',
+          seaBot: '#DCE7EE',
+          landRgba: [249, 247, 240, 242],
+          peakRgba: [240, 240, 228, 248],
+          shoalRgba: [241, 249, 250, 178],
+          shelfRgba: [232, 242, 247, 98],
+          gridStroke: 'rgba(20, 48, 72, 0.055)',
+          crossStroke: 'rgba(20, 48, 72, 0.14)',
+          coastStroke: 'rgba(30, 58, 95, 0.40)',
+          bathyStroke: 'rgba(14, 116, 144, 0.16)',
+          innerStroke: 'rgba(116, 106, 86, 0.22)',
+          routeStroke: 'rgba(194, 65, 12, 0.68)',
+          beaconMain: '#C2410C',
+          beaconNb: '#1E3A5F',
+          beaconRim: '#FFFFFF',
+          haloBg: 'rgba(249, 247, 240, 0.92)',
+          inkSub: '#475569'
+        },
+        graphite: {
+          seaTop: '#0C131D',
+          seaBot: '#091018',
+          landRgba: [29, 39, 52, 240],
+          peakRgba: [42, 54, 70, 246],
+          shoalRgba: [20, 48, 68, 168],
+          shelfRgba: [16, 36, 54, 98],
+          gridStroke: 'rgba(148, 163, 184, 0.052)',
+          crossStroke: 'rgba(148, 163, 184, 0.135)',
+          coastStroke: 'rgba(125, 211, 252, 0.42)',
+          bathyStroke: 'rgba(56, 189, 248, 0.15)',
+          innerStroke: 'rgba(148, 163, 184, 0.20)',
+          routeStroke: 'rgba(251, 146, 60, 0.74)',
+          beaconMain: '#FB923C',
+          beaconNb: '#E2E8F0',
+          beaconRim: '#0F172A',
+          haloBg: 'rgba(15, 23, 36, 0.90)',
+          inkSub: 'rgba(226, 232, 240, 0.84)'
+        },
+        editorial: {
+          seaTop: '#EAECE1',
+          seaBot: '#E1E5D8',
+          landRgba: [251, 247, 236, 244],
+          peakRgba: [243, 236, 219, 248],
+          shoalRgba: [238, 242, 229, 178],
+          shelfRgba: [230, 235, 222, 98],
+          gridStroke: 'rgba(84, 68, 48, 0.055)',
+          crossStroke: 'rgba(84, 68, 48, 0.14)',
+          coastStroke: 'rgba(74, 58, 42, 0.42)',
+          bathyStroke: 'rgba(108, 114, 88, 0.17)',
+          innerStroke: 'rgba(130, 108, 82, 0.23)',
+          routeStroke: 'rgba(154, 52, 18, 0.68)',
+          beaconMain: '#B91C1C',
+          beaconNb: '#3B2F23',
+          beaconRim: '#FAF6EC',
+          haloBg: 'rgba(250, 246, 236, 0.92)',
+          inkSub: '#4A4035'
+        },
+        studio: {
+          seaTop: '#F3F5F8',
+          seaBot: '#EBF0F4',
+          landRgba: [253, 253, 251, 246],
+          peakRgba: [246, 246, 243, 250],
+          shoalRgba: [244, 248, 251, 178],
+          shelfRgba: [238, 243, 248, 105],
+          gridStroke: 'rgba(30, 58, 95, 0.048)',
+          crossStroke: 'rgba(30, 58, 95, 0.125)',
+          coastStroke: 'rgba(30, 58, 95, 0.36)',
+          bathyStroke: 'rgba(71, 85, 105, 0.14)',
+          innerStroke: 'rgba(100, 116, 139, 0.20)',
+          routeStroke: 'rgba(30, 58, 95, 0.56)',
+          beaconMain: '#1E3A5F',
+          beaconNb: '#64748B',
+          beaconRim: '#FFFFFF',
+          haloBg: 'rgba(255, 255, 255, 0.94)',
+          inkSub: '#3A3A3C'
+        }
+      };
+
+      var ATLAS_STOPWORDS = {
+        about:1, above:1, after:1, again:1, against:1, almost:1, alone:1, along:1,
+        already:1, also:1, although:1, always:1, among:1, another:1, around:1,
+        because:1, before:1, being:1, below:1, between:1, both:1, cannot:1, could:1,
+        does:1, doing:1, done:1, down:1, during:1, each:1, either:1, enough:1,
+        even:1, ever:1, every:1, from:1, further:1, have:1, having:1, here:1,
+        into:1, itself:1, just:1, like:1, many:1, more:1, most:1, much:1, must:1,
+        neither:1, never:1, none:1, nothing:1, often:1, only:1, other:1, others:1,
+        over:1, really:1, said:1, same:1, seem:1, seems:1, seemed:1, several:1,
+        should:1, since:1, some:1, still:1, such:1, than:1, that:1, their:1,
+        them:1, then:1, there:1, these:1, they:1, this:1, those:1, though:1,
+        through:1, under:1, until:1, upon:1, used:1, using:1, very:1, want:1,
+        wants:1, were:1, what:1, when:1, where:1, which:1, while:1, whom:1,
+        whose:1, will:1, with:1, within:1, without:1, would:1, your:1, yours:1,
+        relies:1, root:1, stem:1, prefix:1, suffix:1, word:1, means:1
+      };
+
+      function fnvHashUnsigned(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function makeAtlasPrng(seed) {
+        var s = (seed >>> 0) || 1;
+        return function () {
+          s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      function deriveWebAtlasCoord(term) {
+        var clean = String(term || 'sema').trim().toLowerCase() || 'sema';
+        var h1 = fnvHashUnsigned(clean);
+        var h2 = fnvHashUnsigned('lon:' + clean);
+        var latDeg = 10 + (h1 % 47);
+        var latMin = (h1 >>> 8) % 60;
+        var latHem = (h1 & 0x80) !== 0 && latDeg < 22 ? 'S' : 'N';
+        var lonDeg = 14 + (h2 % 153);
+        var lonMin = (h2 >>> 8) % 60;
+        var lonHem = (h2 & 0x40) !== 0 && lonDeg > 135 ? 'W' : 'E';
+        return latDeg + '°' + String(latMin).padStart(2, '0') + "'" + latHem + ' · ' +
+          lonDeg + '°' + String(lonMin).padStart(2, '0') + "'" + lonHem;
+      }
+
+      function resolveWebAtlasIsland(payload) {
+        var text = (
+          String(payload.term || '') + ' ' +
+          String(payload.ctx || '') + ' ' +
+          String(payload.gloss || '') + ' ' +
+          String(payload.quote || '')
+        ).toLowerCase();
+        var zone = '人文词海';
+        if (/design|craft|ephemeral|serendipity|interface|software|ux|ui|体验|设计|卡片|心流|瞬态/.test(text)) {
+          zone = '产品设计';
+        } else if (/model|neural|agent|eval|token|inference|latency|算法|模型|代码|系统/.test(text)) {
+          zone = '工程系统';
+        } else if (/market|capital|revenue|growth|strategy|商业|策略|增长|市场/.test(text)) {
+          zone = '商业战略';
+        } else if (/science|physics|biology|quantum|experiment|研究|实验|理论/.test(text)) {
+          zone = '科学探索';
+        } else if (/poem|novel|memory|beauty|autumn|harbor|literary|文学|美学|诗意/.test(text)) {
+          zone = '文学审美';
+        }
+        var suffixes = ['屿', '屿', '礁', '湾', '岬', '屿'];
+        var h = fnvHashUnsigned(String(payload.term || 'sema').trim().toLowerCase() || 'sema');
+        return zone + suffixes[h % suffixes.length];
+      }
+
+      function extractWebAtlasNeighbors(payload) {
+        var termLow = String(payload.term || '').trim().toLowerCase();
+        var out = [];
+        var seen = {};
+        seen[termLow] = true;
+        var sources = [
+          String(payload.quote || ''),
+          String(payload.mn || '').replace(/\*\*/g, '')
+        ];
+        for (var s = 0; s < sources.length; s++) {
+          var matches = sources[s].match(/[A-Za-z]{4,12}/g) || [];
+          for (var i = 0; i < matches.length; i++) {
+            var low = matches[i].toLowerCase();
+            if (ATLAS_STOPWORDS[low] || seen[low]) continue;
+            if (termLow.length >= 4 && (low.indexOf(termLow) !== -1 || termLow.indexOf(low) !== -1)) continue;
+            seen[low] = true;
+            out.push(low);
+            if (out.length >= 2) return out;
+          }
+        }
+        return out;
+      }
+
+      function clampNum(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
+      }
+
+      function interpIsoEdge(x1, y1, v1, x2, y2, v2, lv) {
+        var dn = v2 - v1;
+        var k = Math.abs(dn) < 1e-5 ? 0.5 : (lv - v1) / dn;
+        return [x1 + k * (x2 - x1), y1 + k * (y2 - y1)];
+      }
+
+      function renderAtlasHeroCanvas(payload, paper) {
+        var heroEl = document.getElementById('atlas-hero');
+        var canvas = document.getElementById('atlas-hero-canvas');
+        if (!heroEl || !canvas || !canvas.getContext) return;
+
+        var w = Math.max(280, heroEl.clientWidth || 478);
+        var h = Math.max(130, heroEl.clientHeight || 162);
+        var dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 2));
+
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var pal = ATLAS_PALETTES[paper] || ATLAS_PALETTES.sage;
+        var term = String(payload.term || 'Sema').trim() || 'Sema';
+        var neighbors = extractWebAtlasNeighbors(payload);
+        var rnd = makeAtlasPrng(fnvHashUnsigned(term.toLowerCase() + ':0'));
+
+        var ang = rnd() * Math.PI * 2;
+        var lobeAng1 = ang + 0.8 + rnd() * 0.7;
+        var lobeAng2 = ang - 1.1 - rnd() * 0.6;
+        var lobeAng3 = ang + 2.3 + rnd() * 0.8;
+        var mainCx = clampNum(0.45 + (rnd() - 0.5) * 0.09, 0.40, 0.56);
+        var mainCy = clampNum(0.50 + (rnd() - 0.5) * 0.06, 0.45, 0.56);
+        var phaseA = rnd() * 6.28;
+        var phaseB = rnd() * 6.28;
+
+        var lobes = [
+          { cl: 0, u: mainCx, v: mainCy, amp: 1.06, sig: 0.145 },
+          { cl: 0, u: mainCx + Math.cos(lobeAng1) * 0.085, v: mainCy + Math.sin(lobeAng1) * 0.085, amp: 0.86, sig: 0.115 },
+          { cl: 0, u: mainCx + Math.cos(lobeAng2) * 0.092, v: mainCy + Math.sin(lobeAng2) * 0.082, amp: 0.82, sig: 0.11 },
+          { cl: 0, u: mainCx + Math.cos(lobeAng3) * 0.075, v: mainCy + Math.sin(lobeAng3) * 0.09, amp: 0.72, sig: 0.095 }
+        ];
+        var swapFlanks = rnd() > 0.5;
+        var westAng = Math.PI + (rnd() - 0.5) * 0.92;
+        var eastAng = (rnd() - 0.5) * 0.92;
+        var nb1Ang = swapFlanks ? eastAng : westAng;
+        var nb2Ang = swapFlanks ? westAng : eastAng;
+        var rU1 = 0.27 + rnd() * 0.05;
+        var rU2 = 0.26 + rnd() * 0.05;
+        var islets = [
+          {
+            cl: 1,
+            term: neighbors[0] || '',
+            u: clampNum(mainCx + Math.cos(nb1Ang) * rU1, 0.16, 0.84),
+            v: clampNum(mainCy + Math.sin(nb1Ang) * 0.24, 0.28, 0.72),
+            amp: 0.84,
+            sig: 0.078
+          },
+          {
+            cl: 2,
+            term: neighbors[1] || '',
+            u: clampNum(mainCx + Math.cos(nb2Ang) * rU2, 0.16, 0.84),
+            v: clampNum(mainCy + Math.sin(nb2Ang) * 0.23, 0.28, 0.72),
+            amp: 0.78,
+            sig: 0.07
+          }
+        ];
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        var sg = ctx.createLinearGradient(0, 0, 0, h);
+        sg.addColorStop(0, pal.seaTop);
+        sg.addColorStop(1, pal.seaBot);
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
+
+        var step = 46;
+        ctx.strokeStyle = pal.gridStroke;
+        ctx.lineWidth = 0.65;
+        ctx.beginPath();
+        for (var gx = 28; gx < w; gx += step) { ctx.moveTo(gx, 0); ctx.lineTo(gx, h); }
+        for (var gy = 28; gy < h; gy += step) { ctx.moveTo(0, gy); ctx.lineTo(w, gy); }
+        ctx.stroke();
+
+        ctx.strokeStyle = pal.crossStroke;
+        ctx.lineWidth = 0.75;
+        ctx.beginPath();
+        for (var cy = 28; cy < h; cy += step) {
+          for (var cx = 28; cx < w; cx += step) {
+            ctx.moveTo(cx - 2.8, cy); ctx.lineTo(cx + 2.8, cy);
+            ctx.moveTo(cx, cy - 2.8); ctx.lineTo(cx, cy + 2.8);
+          }
+        }
+        ctx.stroke();
+
+        var GW = 96;
+        var GH = 42;
+        var sx = w / (GW - 1);
+        var sy = h / (GH - 1);
+        var minDim = Math.min(w, h);
+        var toPt = function (u, v) { return [w * u, h * v + 6]; };
+
+        var allK = lobes.concat(islets);
+        var m1 = new Float32Array(GW * GH);
+        var m2 = new Float32Array(GW * GH);
+        for (var cl = 0; cl < 3; cl++) {
+          var sc = new Float32Array(GW * GH);
+          for (var ki = 0; ki < allK.length; ki++) {
+            var k = allK[ki];
+            if (k.cl !== cl) continue;
+            var pt = toPt(k.u, k.v);
+            var sig = k.sig * minDim;
+            var inv = 1 / (2 * sig * sig);
+            for (var yy = 0; yy < GH; yy++) {
+              var dy = yy * sy - pt[1];
+              for (var xx = 0; xx < GW; xx++) {
+                var dx = xx * sx - pt[0];
+                sc[yy * GW + xx] += k.amp * Math.exp(-(dx * dx + dy * dy) * inv);
+              }
+            }
+          }
+          for (var ii = 0; ii < sc.length; ii++) {
+            var e = 1.52 * Math.tanh(sc[ii] * 0.85);
+            if (e > m1[ii]) { m2[ii] = m1[ii]; m1[ii] = e; }
+            else if (e > m2[ii]) { m2[ii] = e; }
+          }
+        }
+
+        var field = new Float32Array(GW * GH);
+        var off = document.createElement('canvas');
+        off.width = GW;
+        off.height = GH;
+        var octx = off.getContext('2d');
+        var img = octx && octx.createImageData ? octx.createImageData(GW, GH) : null;
+
+        for (var y0 = 0; y0 < GH; y0++) {
+          var ny = y0 / (GH - 1);
+          for (var x0 = 0; x0 < GW; x0++) {
+            var nx = x0 / (GW - 1);
+            var idx = y0 * GW + x0;
+            var val = m1[idx] - 0.28 * m2[idx];
+            if (val > 0.07) {
+              val += 0.055 * Math.sin(nx * 18 + phaseA + ny * 9) * Math.cos(ny * 16 + phaseB - nx * 7);
+            }
+            field[idx] = val;
+            if (img) {
+              var rgba =
+                val >= 1.14 ? pal.peakRgba :
+                val >= 0.62 ? pal.landRgba :
+                val >= 0.36 ? pal.shoalRgba :
+                val >= 0.19 ? pal.shelfRgba : null;
+              if (rgba) {
+                var o = idx * 4;
+                img.data[o] = rgba[0];
+                img.data[o + 1] = rgba[1];
+                img.data[o + 2] = rgba[2];
+                img.data[o + 3] = rgba[3];
+              }
+            }
+          }
+        }
+        if (octx && img) {
+          octx.putImageData(img, 0, 0);
+          ctx.drawImage(off, 0, 0, w, h);
+        }
+        off.width = 0;
+        off.height = 0;
+
+        var levels = [
+          { t: 0.19, c: pal.bathyStroke, w: 0.55 },
+          { t: 0.36, c: pal.bathyStroke, w: 0.65 },
+          { t: 0.62, c: pal.coastStroke, w: 1.08 },
+          { t: 0.88, c: pal.innerStroke, w: 0.58 },
+          { t: 1.14, c: pal.innerStroke, w: 0.52 }
+        ];
+        ctx.lineCap = 'round';
+        for (var li = 0; li < levels.length; li++) {
+          var lv = levels[li];
+          ctx.beginPath();
+          ctx.strokeStyle = lv.c;
+          ctx.lineWidth = lv.w;
+          var addSeg = function (a, b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); };
+          for (var gy2 = 0; gy2 < GH - 1; gy2++) {
+            var py0 = gy2 * sy, py1 = (gy2 + 1) * sy;
+            for (var gx2 = 0; gx2 < GW - 1; gx2++) {
+              var px0 = gx2 * sx, px1 = (gx2 + 1) * sx;
+              var vTL = field[gy2 * GW + gx2], vTR = field[gy2 * GW + gx2 + 1];
+              var vBR = field[(gy2 + 1) * GW + gx2 + 1], vBL = field[(gy2 + 1) * GW + gx2];
+              var m = (vTL >= lv.t ? 8 : 0) | (vTR >= lv.t ? 4 : 0) | (vBR >= lv.t ? 2 : 0) | (vBL >= lv.t ? 1 : 0);
+              if (m === 0 || m === 15) continue;
+              if (m === 1 || m === 14) addSeg(interpIsoEdge(px0,py0,vTL,px0,py1,vBL,lv.t), interpIsoEdge(px0,py1,vBL,px1,py1,vBR,lv.t));
+              else if (m === 2 || m === 13) addSeg(interpIsoEdge(px0,py1,vBL,px1,py1,vBR,lv.t), interpIsoEdge(px1,py0,vTR,px1,py1,vBR,lv.t));
+              else if (m === 3 || m === 12) addSeg(interpIsoEdge(px0,py0,vTL,px0,py1,vBL,lv.t), interpIsoEdge(px1,py0,vTR,px1,py1,vBR,lv.t));
+              else if (m === 4 || m === 11) addSeg(interpIsoEdge(px0,py0,vTL,px1,py0,vTR,lv.t), interpIsoEdge(px1,py0,vTR,px1,py1,vBR,lv.t));
+              else if (m === 5) { addSeg(interpIsoEdge(px0,py0,vTL,px0,py1,vBL,lv.t), interpIsoEdge(px0,py0,vTL,px1,py0,vTR,lv.t)); addSeg(interpIsoEdge(px0,py1,vBL,px1,py1,vBR,lv.t), interpIsoEdge(px1,py0,vTR,px1,py1,vBR,lv.t)); }
+              else if (m === 6 || m === 9) addSeg(interpIsoEdge(px0,py0,vTL,px1,py0,vTR,lv.t), interpIsoEdge(px0,py1,vBL,px1,py1,vBR,lv.t));
+              else if (m === 7 || m === 8) addSeg(interpIsoEdge(px0,py0,vTL,px0,py1,vBL,lv.t), interpIsoEdge(px0,py0,vTL,px1,py0,vTR,lv.t));
+              else if (m === 10) { addSeg(interpIsoEdge(px0,py0,vTL,px1,py0,vTR,lv.t), interpIsoEdge(px1,py0,vTR,px1,py1,vBR,lv.t)); addSeg(interpIsoEdge(px0,py0,vTL,px0,py1,vBL,lv.t), interpIsoEdge(px0,py1,vBL,px1,py1,vBR,lv.t)); }
+            }
+          }
+          ctx.stroke();
+        }
+
+        var mainPt = toPt(mainCx, mainCy);
+        var mx = mainPt[0], my = mainPt[1];
+        ctx.strokeStyle = pal.routeStroke;
+        ctx.lineWidth = 1.15;
+        ctx.setLineDash([3.2, 3.2]);
+        for (var ri = 0; ri < islets.length; ri++) {
+          var ipt = toPt(islets[ri].u, islets[ri].v);
+          var rdx = ipt[0] - mx, rdy = ipt[1] - my;
+          var rcpx = (mx + ipt[0]) * 0.5 + (ri === 0 ? -rdy : rdy) * 0.18;
+          var rcpy = (my + ipt[1]) * 0.5 + (ri === 0 ? rdx : -rdx) * 0.18;
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.quadraticCurveTo(rcpx, rcpy, ipt[0], ipt[1]);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        var SANS = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif';
+        var occupied = [
+          { x1: 0, y1: 0, x2: w, y2: 30 },
+          { x1: mx - 13, y1: my - 13, x2: mx + 13, y2: my + 13 }
+        ];
+        var boxIntersects = function (a, b) {
+          return !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
+        };
+
+        var isletPts = [];
+        for (var bi = 0; bi < islets.length; bi++) {
+          var isl = islets[bi];
+          var bpt = toPt(isl.u, isl.v);
+          var ix = bpt[0], iy = bpt[1];
+          ctx.beginPath();
+          ctx.arc(ix, iy, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = pal.beaconNb;
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = pal.beaconRim;
+          ctx.stroke();
+          occupied.push({ x1: ix - 6, y1: iy - 6, x2: ix + 6, y2: iy + 6 });
+          isletPts.push({ isl: isl, ix: ix, iy: iy });
+        }
+
+        ctx.strokeStyle = pal.routeStroke;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.arc(mx, my, 10, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(mx, my, 4.6, 0, Math.PI * 2);
+        ctx.fillStyle = pal.beaconMain;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = pal.beaconRim;
+        ctx.stroke();
+
+        ctx.font = '680 11.5px ' + SANS;
+        var mHalfW = ctx.measureText(term).width * 0.5;
+        var mlx = clampNum(mx, 18 + mHalfW, w - 18 - mHalfW);
+        var mly = Math.min(h - 14, my + 15.5);
+        occupied.push({ x1: mlx - mHalfW - 4, y1: mly - 8, x2: mlx + mHalfW + 4, y2: mly + 8 });
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = pal.haloBg;
+        ctx.strokeText(term, mlx, mly);
+        ctx.fillStyle = pal.beaconMain;
+        ctx.fillText(term, mlx, mly);
+
+        for (var li2 = 0; li2 < isletPts.length; li2++) {
+          var entry = isletPts[li2];
+          if (!entry.isl.term) continue;
+          ctx.font = '500 10px ' + SANS;
+          var nbHalfW = ctx.measureText(entry.isl.term).width * 0.5;
+          var nbHalfH = 7;
+          var cands = [
+            { cx: entry.ix, cy: entry.iy + 11 },
+            { cx: entry.ix, cy: entry.iy - 11 },
+            { cx: entry.ix < mx ? entry.ix - nbHalfW - 7 : entry.ix + nbHalfW + 7, cy: entry.iy },
+            { cx: entry.ix < mx ? entry.ix + nbHalfW + 7 : entry.ix - nbHalfW - 7, cy: entry.iy }
+          ];
+          var chosen = null;
+          var firstCand = null;
+          for (var ci = 0; ci < cands.length; ci++) {
+            var lx = clampNum(cands[ci].cx, 16 + nbHalfW, w - 16 - nbHalfW);
+            var ly = clampNum(cands[ci].cy, 35 + nbHalfH, h - 9 - nbHalfH);
+            var rect = { x1: lx - nbHalfW - 3, y1: ly - nbHalfH, x2: lx + nbHalfW + 3, y2: ly + nbHalfH };
+            if (!firstCand) firstCand = { lx: lx, ly: ly, rect: rect };
+            var hits = false;
+            for (var oi = 0; oi < occupied.length; oi++) {
+              if (boxIntersects(rect, occupied[oi])) { hits = true; break; }
+            }
+            if (!hits) { chosen = { lx: lx, ly: ly, rect: rect }; break; }
+          }
+          if (!chosen) chosen = firstCand;
+          occupied.push(chosen.rect);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = pal.haloBg;
+          ctx.strokeText(entry.isl.term, chosen.lx, chosen.ly);
+          ctx.fillStyle = pal.inkSub;
+          ctx.fillText(entry.isl.term, chosen.lx, chosen.ly);
+        }
+
+        ctx.restore();
+      }
+
       function renderCard(payload) {
         var cardEl = document.getElementById('share-card');
         var errorCardEl = document.getElementById('error-card');
@@ -1529,7 +2028,7 @@
           document.title = payload.term + ' · 语点 Sema 语境书摘';
         }
 
-        // Only show paper preview switcher in /card demo mode
+        // Only show sea-paper switcher in /card demo mode
         if (state.isDemo) {
           headerEl.classList.remove('hidden');
           var chips = document.querySelectorAll('#demo-editions .edition-chip');
@@ -1540,11 +2039,14 @@
           headerEl.classList.add('hidden');
         }
 
-        // Masthead + integrated source link (no separate bulky button)
-        var metaLeftEl = document.getElementById('card-meta-left');
-        var metaRightEl = document.getElementById('card-meta-right');
-        var serialStr = payload.cardNo ? formatSerialNo(payload.cardNo) : '';
-        var momentStr = payload.moment || '';
+        // Topographic Atlas Viewport Header Metadata + Canvas
+        var coordEl = document.getElementById('atlas-coord');
+        var zoneSerialEl = document.getElementById('atlas-zone-serial');
+        var serialStr = formatSerialNo(payload.cardNo);
+        if (coordEl) coordEl.textContent = deriveWebAtlasCoord(payload.term);
+        if (zoneSerialEl) zoneSerialEl.textContent = resolveWebAtlasIsland(payload) + ' · ' + serialStr;
+        renderAtlasHeroCanvas(payload, paper);
+
         var sourceLabel = payload.srcTitle;
         if (!sourceLabel && payload.srcUrl) {
           try {
@@ -1554,75 +2056,7 @@
           }
         }
 
-        metaLeftEl.textContent = '';
-        if (paper === 'editorial') {
-          metaLeftEl.textContent = serialStr ? ('EX LIBRIS · ' + serialStr) : 'EX LIBRIS · SEMA';
-          metaRightEl.textContent = momentStr || '语点书摘';
-        } else {
-          if (payload.srcUrl) {
-            var srcA = document.createElement('a');
-            srcA.id = 'card-source-link';
-            srcA.className = 'masthead-src-link';
-            srcA.href = payload.srcUrl;
-            srcA.target = '_blank';
-            srcA.rel = 'noopener noreferrer';
-            var srcSpan = document.createElement('span');
-            srcSpan.className = 'masthead-src-text';
-            srcSpan.textContent = (sourceLabel || '来源原文') + ' · 原文';
-            var arrowSpan = document.createElement('span');
-            arrowSpan.className = 'masthead-src-arrow';
-            arrowSpan.textContent = '↗';
-            srcA.appendChild(srcSpan);
-            srcA.appendChild(arrowSpan);
-            metaLeftEl.appendChild(srcA);
-          } else {
-            metaLeftEl.textContent = sourceLabel || '语点书摘';
-          }
-
-          if (serialStr && momentStr) {
-            metaRightEl.textContent = serialStr + ' · ' + momentStr;
-          } else if (serialStr) {
-            metaRightEl.textContent = serialStr;
-          } else if (momentStr) {
-            metaRightEl.textContent = momentStr;
-          } else {
-            metaRightEl.textContent = '语点书摘';
-          }
-        }
-
-        // Quote block
-        var quoteBlockEl = document.getElementById('quote-block');
-        var quoteTextEl = document.getElementById('quote-text');
-        var quoteEditorialSrcEl = document.getElementById('quote-editorial-src');
-        var quoteRuleEl = document.getElementById('quote-rule');
-
-        quoteEditorialSrcEl.textContent = '';
-        if (payload.quote) {
-          quoteBlockEl.classList.remove('hidden');
-          quoteRuleEl.classList.remove('hidden');
-          renderHighlightedQuote(quoteTextEl, payload.quote, payload.term);
-          if (paper === 'editorial' && (sourceLabel || payload.srcUrl)) {
-            if (payload.srcUrl) {
-              var edA = document.createElement('a');
-              edA.id = 'card-source-link';
-              edA.href = payload.srcUrl;
-              edA.target = '_blank';
-              edA.rel = 'noopener noreferrer';
-              edA.textContent = '— ' + (sourceLabel || '原文') + ' ↗';
-              quoteEditorialSrcEl.appendChild(edA);
-            } else {
-              quoteEditorialSrcEl.textContent = '— ' + sourceLabel;
-            }
-            quoteEditorialSrcEl.classList.remove('hidden');
-          } else {
-            quoteEditorialSrcEl.classList.add('hidden');
-          }
-        } else {
-          quoteBlockEl.classList.add('hidden');
-          quoteRuleEl.classList.add('hidden');
-        }
-
-        // Scheme III Word Headline + Stacked Phonetic
+        // Scheme A Headword + Inline IPA + Right Italic POS
         var termWordEl = document.getElementById('term-word');
         termWordEl.textContent = payload.term;
         termWordEl.classList.toggle('is-phrase', payload.kind === 'phrase' || payload.term.length > 20);
@@ -1635,13 +2069,8 @@
           ipaEl.classList.add('hidden');
         }
 
-        // Scheme III POS Pill + Core Gloss Row
-        var glossRowEl = document.getElementById('gloss-row');
         var posEl = document.getElementById('term-pos');
-        var glossTextEl = document.getElementById('gloss-text');
         var posLabel = payload.pos || (payload.kind === 'phrase' ? 'phrase' : '');
-        var hasGlossText = Boolean(payload.gloss && payload.gloss !== payload.ctx);
-
         if (posLabel) {
           posEl.textContent = posLabel;
           posEl.classList.remove('hidden');
@@ -1649,17 +2078,19 @@
           posEl.classList.add('hidden');
         }
 
+        // Core Gloss Row + Contextual Meaning & Mnemonic
+        var glossRowEl = document.getElementById('gloss-row');
+        var glossTextEl = document.getElementById('gloss-text');
+        var hasGlossText = Boolean(payload.gloss && payload.gloss !== payload.ctx);
+
         if (hasGlossText) {
           setInlineBoldText(glossTextEl, payload.gloss);
           glossTextEl.classList.remove('hidden');
         } else {
           glossTextEl.classList.add('hidden');
         }
+        glossRowEl.classList.toggle('hidden', !hasGlossText);
 
-        var showGlossRow = Boolean(posLabel || hasGlossText);
-        glossRowEl.classList.toggle('hidden', !showGlossRow);
-
-        // Scheme III Flush-Keyline Context & Memory Blocks
         var ctxSectionEl = document.getElementById('scheme3-ctx');
         var ctxBlockEl = document.getElementById('ctx-block');
         var ctxBodyEl = document.getElementById('ctx-body');
@@ -1683,7 +2114,41 @@
 
         var hasCtxSection = Boolean(primaryCtx || payload.mn);
         ctxSectionEl.classList.toggle('hidden', !hasCtxSection);
-        ctxSectionEl.classList.toggle('no-top-rule', !showGlossRow);
+
+        // Left-accented Editorial Quote below horizontal divider
+        var quoteBlockEl = document.getElementById('quote-block');
+        var quoteTextEl = document.getElementById('quote-text');
+        var quoteEditorialSrcEl = document.getElementById('quote-editorial-src');
+        var quoteRuleEl = document.getElementById('quote-rule');
+        var actionDockEl = document.getElementById('action-dock');
+
+        quoteEditorialSrcEl.textContent = '';
+        if (payload.quote) {
+          quoteBlockEl.classList.remove('hidden');
+          quoteRuleEl.classList.remove('hidden');
+          actionDockEl.classList.remove('is-no-quote');
+          renderHighlightedQuote(quoteTextEl, payload.quote, payload.term);
+          if (sourceLabel || payload.srcUrl) {
+            if (payload.srcUrl) {
+              var srcA = document.createElement('a');
+              srcA.id = 'card-source-link';
+              srcA.href = payload.srcUrl;
+              srcA.target = '_blank';
+              srcA.rel = 'noopener noreferrer';
+              srcA.textContent = '— ' + (sourceLabel || '来源原文') + ' ↗';
+              quoteEditorialSrcEl.appendChild(srcA);
+            } else {
+              quoteEditorialSrcEl.textContent = '— ' + sourceLabel;
+            }
+            quoteEditorialSrcEl.classList.remove('hidden');
+          } else {
+            quoteEditorialSrcEl.classList.add('hidden');
+          }
+        } else {
+          quoteBlockEl.classList.add('hidden');
+          quoteRuleEl.classList.add('hidden');
+          actionDockEl.classList.add('is-no-quote');
+        }
 
         renderActionDock();
       }
@@ -1702,7 +2167,6 @@
 
         var installed = state.extensionInstalled && !isMobileUaOnly();
         var mobileMode = !installed && isMobileContext();
-        var paper = normalizePaper(payload.paper);
 
         // Topbar subtle status (no redundant pill inside the card)
         navExtStatus.classList.toggle('hidden', !installed);
@@ -1714,21 +2178,20 @@
         var createdAt = state.shareMeta && typeof state.shareMeta.createdAt === 'number'
           ? state.shareMeta.createdAt
           : Date.now();
+        var momentLabel = payload.moment || ('拾于 ' + formatMonthDay(createdAt));
 
         if (payload.author) {
           badgeContainer.appendChild(buildExLibrisSealElement(payload.author));
-          colophonTitle.textContent = paper === 'editorial'
-            ? (payload.author + ' · 语点书摘')
-            : (payload.author + ' 拾于 ' + formatMonthDay(createdAt));
+          colophonTitle.textContent = payload.author + ' · ' + momentLabel;
         } else {
           badgeContainer.appendChild(buildSemaLogoElement());
-          colophonTitle.textContent = '语点 · Sema';
+          colophonTitle.textContent = '语点海图 · ' + momentLabel;
         }
 
         if (mobileMode) {
           colophonSub.textContent = shortId ? ('usesema.com/c/' + shortId) : '懂语境，更记得住 · usesema.com';
         } else if (installed) {
-          colophonSub.textContent = '免登录 · 纯本地词海';
+          colophonSub.textContent = '免登录 · 一键收入词海';
         } else {
           colophonSub.textContent = '免登录 · 装完自动收入';
         }
@@ -2037,6 +2500,17 @@
           state.feedbackText = '';
           resolveAndRender();
         }
+      });
+
+      var atlasResizeTimer = null;
+      window.addEventListener('resize', function () {
+        if (atlasResizeTimer) clearTimeout(atlasResizeTimer);
+        atlasResizeTimer = setTimeout(function () {
+          atlasResizeTimer = null;
+          if (state.payload) {
+            renderAtlasHeroCanvas(state.payload, normalizePaper(state.payload.paper));
+          }
+        }, 90);
       });
 
       setupExtensionBridgeListeners();

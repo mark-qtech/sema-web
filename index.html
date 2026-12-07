@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>语点 · Sema — 阅读、看图、看片，一以贯之的英文语境助手</title>
-  <meta name="description" content="语点 · Sema：网页 0.2ms 悬停速查、全网视频双语字幕与一键零权限本地语音听译、PDF 与图片离线识词、词海与语义星图复利。零强制登录、本地优先、自带 API Key。" />
+  <meta name="description" content="语点 · Sema：网页 0.2ms 悬停速查、全网视频双语字幕与一键零权限本地语音听译、PDF 与图片离线识词、词海与语义海图复利。零强制登录、本地优先、自带 API Key。" />
   <meta property="og:site_name" content="语点 · Sema" />
   <meta property="og:title" content="语点 · Sema — 阅读、看图、看片，一以贯之的英文语境助手" />
   <meta property="og:description" content="网页悬停速查、PDF 与图片离线识词、全网视频双语字幕与一键语音听译。0.2ms 本地词库瞬出释义，用完归于宁静。" />
@@ -234,6 +234,9 @@
     .map-canvas-wrap{position:relative;height:310px;border-radius:12px;background:radial-gradient(circle at 50% 45%,#f8fbff 0%,#f5f7fa 100%);border:1px solid var(--line-soft);overflow:hidden}
     #constellation-canvas{width:100%;height:100%;display:block}
     .excerpt-card{transition:background-color .2s,color .2s,border-color .2s}
+    .excerpt-card[data-paper="sage"]{background:#f4f8fa;border-color:rgba(20,48,72,.14)}
+    .excerpt-card[data-paper="sage"] .ex-ts-pill{background:rgba(30,58,95,.09);color:#1e3a5f}
+    .excerpt-card[data-paper="sage"] .ex-hl{background:rgba(194,65,12,.11);color:#9a3412}
     .excerpt-card[data-paper="editorial"]{background:#faf7f0;border-color:rgba(120,88,52,.16)}
     .excerpt-card[data-paper="graphite"]{background:#1c1c1e;color:#f5f5f7;border-color:rgba(255,255,255,.1)}
     .excerpt-card[data-paper="graphite"] .ex-muted{color:rgba(235,235,245,.66)}
@@ -376,7 +379,7 @@
             </button>
             <button type="button" class="stage-tab" role="tab" aria-selected="false" data-scene="map">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="18" cy="17" r="1.8"/><path d="M6.6 7.3 10.2 10.5M17.4 8.2 13.8 10.7M7.5 16.8 10.4 13.8M16.5 15.9 13.8 13.5"/></svg>
-              <span data-i18n="tabMap">词海与语义星图</span>
+              <span data-i18n="tabMap">词海与语义海图</span>
             </button>
           </div>
         </div>
@@ -438,7 +441,7 @@
                 <div class="sp-nav-row">
                   <div class="sp-seg">
                     <span class="sp-seg-item active"><span data-i18n="spOcean">词海</span> <span class="sp-seg-count">12</span></span>
-                    <span class="sp-seg-item" data-i18n="spMap">星图</span>
+                    <span class="sp-seg-item" data-i18n="spMap">海图</span>
                   </div>
                   <div class="sp-tools">
                     <span class="sp-export-pill" data-i18n="spExport">导出</span>
@@ -675,7 +678,7 @@
             <div class="stage-split">
               <div class="map-pane">
                 <div class="map-bar">
-                  <span style="font-size:12px;font-weight:600;color:var(--ink)" data-i18n="mapTitle">语义星图 · 点击节点探索</span>
+                  <span style="font-size:12px;font-weight:600;color:var(--ink)" data-i18n="mapTitle">语义海图 · 点击节点探索</span>
                   <div class="mini-switch" id="map-filter-bar">
                     <button type="button" class="mini-btn active" data-cluster="all" data-i18n="clAll">全部</button>
                     <button type="button" class="mini-btn" data-cluster="sys" data-i18n="clSys">系统工程</button>
@@ -688,14 +691,15 @@
                 </div>
               </div>
 
-              <aside class="white-panel excerpt-card" id="excerpt-card" data-paper="studio" aria-live="polite">
+              <aside class="white-panel excerpt-card" id="excerpt-card" data-paper="sage" aria-live="polite">
                 <div>
                   <div class="peek-top" style="margin-bottom:12px">
                     <span class="ex-ts-pill" id="ex-source-pill">▶ YouTube · 12:48 ↗</span>
                     <div class="mini-switch" id="paper-switch">
-                      <button type="button" class="mini-btn active" data-paper="studio">Studio</button>
-                      <button type="button" class="mini-btn" data-paper="editorial">Editorial</button>
-                      <button type="button" class="mini-btn" data-paper="graphite">Graphite</button>
+                      <button type="button" class="mini-btn active" data-paper="sage" data-i18n="paperSage">浅海</button>
+                      <button type="button" class="mini-btn" data-paper="graphite" data-i18n="paperGraphite">夜航</button>
+                      <button type="button" class="mini-btn" data-paper="editorial" data-i18n="paperEditorial">航海志</button>
+                      <button type="button" class="mini-btn" data-paper="studio" data-i18n="paperStudio">素纸</button>
                     </div>
                   </div>
                   <p class="ex-quote" id="ex-quote"></p>
@@ -778,8 +782,8 @@
               <div class="bento-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="18" cy="17" r="1.8"/><path d="M6.6 7.3 10.2 10.5M17.4 8.2 13.8 10.7M7.5 16.8 10.4 13.8M16.5 15.9 13.8 13.5"/></svg>
               </div>
-              <h3 data-i18n="c4Title">词海与语义星图复利</h3>
-              <p data-i18n="c4Desc">采用清爽「词海 | 星图」双视图与下钻词卡详情，自动留存原句、视频时间戳与精选高价值词条，隔离保留快译历史；支持纸韵书摘分享与 Markdown 导出。</p>
+              <h3 data-i18n="c4Title">词海与语义海图复利</h3>
+              <p data-i18n="c4Desc">采用清爽「词海 | 海图」双视图与下钻词卡详情，自动留存原句、视频时间戳与精选高价值词条，隔离保留快译历史；支持纸韵书摘分享与 Markdown 导出。</p>
             </div>
             <div class="bento-tags">
               <span class="bento-tag" data-i18n="c4t1">视频时间戳回跳</span>
@@ -865,7 +869,7 @@
       var lang = getInitialLang(), activeScene = 'web', activeWebWord = 'harness', activeColIdx = 0;
       var vidMaster = true, vidLayout = 'bilingual', vidBlur = false, vidBackdrop = false, vidVoice = true, vidWord = 'paradigm';
       var ocrSample = 'pdf', copyTimer = null;
-      var mapCluster = 'all', mapSelected = 0, mapHovered = -1, cardPaper = 'studio';
+      var mapCluster = 'all', mapSelected = 0, mapHovered = -1, cardPaper = 'sage';
 
       var I18N_ZH = {
         heroTitleLines:['阅读、看图、看片，','一以贯之的无打扰英文语境助手。'],
@@ -884,17 +888,18 @@
           heroEyebrow:'Sema · English Context Companion',heroTitleLines:['Read, capture, watch —','one quiet English companion.'],
           heroSub:'Hold to peek on any webpage, drag to read images & PDFs offline, and stream borderless bilingual subtitles or 1-click local voice captions across every video.',
           heroCta:'Install Free for Chrome',heroGuide:'Read Support Guide ›',trustLine:'No forced sign-in · Local-first · Bring your own API key',
-          tabWeb:'Web Peek',tabVideo:'Video & Voice',tabOcr:'PDF & Image OCR',tabMap:'Word Ocean & Map',
+          tabWeb:'Web Peek',tabVideo:'Video & Voice',tabOcr:'PDF & Image OCR',tabMap:'Word Ocean & Atlas',
           modIdle:'Hold ⌥ Option to peek',modDown:'⌥ Option Active',
           peekSpeed:'0.2ms Local Dict · AI Context',peekTrigger:'Hold ⌥ Option',peekRelease:'Release to vanish · Zero shift',
-          spCard:'Card',spOcean:'Ocean',spMap:'Map',spExport:'Export',spSearch:'Search words, meanings, or sentences...',
+          spCard:'Card',spOcean:'Ocean',spMap:'Atlas',spExport:'Export',spSearch:'Search words, meanings, or sentences...',
           spMnLabel:'Memory Hook',spColLabel:'Collocations',spExLabel:'Example',spSrcLabel:'Source',spTimeLabel:'Saved',
           anyWebVideo:'Any Web Video',popMaster:'Sema Subtitles',vlBi:'Dual',vlZhP:'Tr First',vlZhO:'Tr Only',vlEnO:'EN Only',
           popBlur:'Blur Translation',popBackdrop:'Auto Backdrop',popVoice:'Voice Subtitles',popHint:'Click any switch above or hover subtitle words to try live',
           vidHoverHint:'Hover subtitle words to soft-pause & peek · Move away to resume',
           ocrTabPdf:'Native PDF',ocrTabImg:'Image / Diagram',ocrCardTitle:'Offline Region OCR',ocrCopy:'Copy Text',ocrCopied:'✓ Copied',
           ocrTransLabel:'Context Translation',ocrLocalFoot:'100% On-Device WebAssembly · Never leaves your device',ocrDestroy:'Discarded on close',
-          mapTitle:'Semantic Constellation · Click a star',clAll:'All',clSys:'Systems',clCog:'Cognition',clVid:'Video Notes',
+          mapTitle:'Semantic Atlas · Click a node',clAll:'All',clSys:'Systems',clCog:'Cognition',clVid:'Video Notes',
+          paperSage:'Sage',paperGraphite:'Graphite',paperEditorial:'Editorial',paperStudio:'Studio',
           exExportNote:'Shareable paper cards · Markdown export',exDemoLink:'Open Card Demo ›',
           capEyebrow:'Capabilities',capTitle:'Four surfaces. One calm workflow.',
           capSub:'No more juggling dictionaries, screenshot OCR apps, subtitle extensions, and flashcard tools — everything stays quiet inside Chrome.',
@@ -904,7 +909,7 @@
           c2t1:'Hover Soft-Pause',c2t2:'Zero-Permission Voice',c2t3:'Every Site · Per-Site Toggle',
           c3Title:'Offline PDF & Image OCR',c3Desc:'Hold and drag across images, slides, scanned pages, or press Alt+Shift+S inside Chrome’s native PDF viewer. Powered by local WebAssembly with automatic low-contrast watermark suppression.',
           c3t1:'On-Device WASM OCR',c3t2:'PDF Watermark Filter',c3t3:'Discarded on Close',
-          c4Title:'Word Ocean & Semantic Map',c4Desc:'Calm Word Ocean & Star Map dual tabs with drill-down Word Cards, isolated local translation history retention (7d/30d/90d/session), video timestamp jump-back, paper cards & Markdown export.',
+          c4Title:'Word Ocean & Semantic Atlas',c4Desc:'Calm Word Ocean & Semantic Atlas dual tabs with drill-down Word Cards, isolated local translation history retention (7d/30d/90d/session), video timestamp jump-back, paper cards & Markdown export.',
           c4t1:'Video Timestamp Jump',c4t2:'Shareable Word Cards',c4t3:'Markdown Export',
           philEyebrow:'Philosophy & Privacy',philTitle:'Great tools stay out of your way.',philSub:'Restraint, transparency, and user ownership of data are built into every layer of Sema.',
           p1Title:'Quiet Restraint',p1Desc:'No floating orbs blocking paragraphs, no streak anxiety, no red notification badges. Appears only when invoked; rests quietly as a hollow droplet with zero captions when no English track is active, with 1-click per-site disable.',
