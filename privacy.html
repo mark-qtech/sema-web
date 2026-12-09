@@ -264,7 +264,7 @@
     <div class="hero-inner">
       <div class="eyebrow" data-i18n="eyebrow">隐私政策 · Privacy Policy</div>
       <h1 data-i18n="heroTitle">您的阅读与观影数据，只属于您自己。</h1>
-      <p class="meta">Local-First · Zero Telemetry · v1.5.0 · Canonical: usesema.com · Last Updated: 2026-12-06</p>
+      <p class="meta">Local-First · Zero Telemetry · v1.6.0 · Canonical: usesema.com · Last Updated: 2026-12-09</p>
       <p class="jump-note"><a id="jump-link" href="#en-policy">Jump to English Policy ↓</a></p>
     </div>
   </section>
@@ -274,21 +274,21 @@
       <h2>简体中文版说明</h2>
       <p><strong>语点 · Sema</strong> 坚持「纯本地优先、零追踪、零强制登录、绝不上传截图或音频至 Sema 服务器」原则：</p>
       <ul>
-        <li><strong>仅在您主动触发时处理：</strong>仅在您划词、按住快捷键（<code>Option / Alt</code>、<code>Control</code> 或 <code>Shift</code>）悬停查词、在工具栏快捷译窗或全页翻译工作台中输入待译文本、主动拖框识图、观看英文视频双语字幕、手动开启「语音听译」或点击分享词卡时处理对应内容；绝不采集浏览或观影历史、绝不后台静默截屏或录音，也不注入任何统计或广告脚本。</li>
+        <li><strong>仅在您主动触发时处理：</strong>仅在您划词、按住快捷键（<code>Option / Alt</code>、<code>Control</code> 或 <code>Shift</code>）悬停查词、在工具栏快捷译窗或全页翻译工作台中输入待译文本、主动拖框识图、进行「30 秒语境微复习」、观看英文视频双语字幕、手动开启「语音听译」或点击分享词卡时处理对应内容；绝不采集浏览或观影历史、绝不后台静默截屏或录音，也不注入任何统计或广告脚本。</li>
         <li><strong>全网视频双语字幕与本地缓存：</strong>在 YouTube、Bilibili、TED、Vimeo、Netflix、Coursera、Udemy 及任意网页或本地英文视频中，扩展仅被动读取播放器已加载的英文字幕轨以渲染双语字幕（当视频无激活英文字幕时，水滴胶囊保持空心静默待命且不弹出字幕，并支持按站一键禁用；扩展绝不篡改网站请求，不记录或上报观影历史）。字幕译文保存在您本机浏览器的 <code>IndexedDB</code>（<code>sema_video_db</code>）中以减少重复翻译。</li>
         <li><strong>零权限一键「语音听译」与约 26 MB 本地语音模型：</strong>面对无字幕英文视频，扩展<strong>绝不在安装时预下载模型，也不申请任何录屏或全局音频捕获权限</strong>。仅当您首次点击开启「语音听译」时，扩展会从 <code>https://models.usesema.com</code>（若网络无法直连，则回退至公开开源模型镜像）直接下载约 <strong>26 MB</strong> 的可选轻量语音模型，经本地完整性校验后存入浏览器本地存储（<code>IndexedDB</code>），随时可在设置中一键删除。语音听译通过页面内标准 <code>&lt;video&gt;.captureStream()</code> 仅读取当前播放视频的本地音频流，并全程在浏览器 <code>offscreen</code> 离屏沙盒内以本地 WebAssembly 完成离线转写——<strong>音频绝不上传至任何 Sema 服务器</strong>，停止后立即从内存释放。（受浏览器内容保护机制限制，DRM 加密视频流暂不支持语音听译；仅当您自行填写 Gemini API Key 且在高级选项中手动切换为 Gemini 云端模式时，音频片段才会直连您本人的 Google Gemini 接口，绝不经 Sema 中转。）</li>
         <li><strong>100% 本地离线 PDF 与图片识词：</strong>仅在您明确执行手势（网页按住 <code>⌥ Option</code> 左键拖框，或 Chrome 原生 PDF 中按下 <code>Alt+Shift+S</code>）时，扩展才会调用 <code>captureVisibleTab</code> 截取当前可视视口并裁切您框选的区域。裁切图像完全在浏览器 <code>offscreen</code> 离屏沙盒内的本地 WebAssembly 引擎中完成离线识字与低对比度 PDF 水印滤除；<strong>截图与裁切图像绝不上传任何服务器、绝不写日志、绝不持久化保存</strong>，关闭词卡后立即从内存销毁。</li>
         <li><strong>最小权限与安全策略说明：</strong>
           <ul>
-            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>、<code>activeTab</code>、<code>contextMenus</code>：分别用于本地保存生词词海、独立本地翻译历史、独立 API Key 与界面偏好；展示侧边栏词海、词卡详情与语义星图；在离屏沙盒中运行本地朗读、离线识图与离线语音识别；在您主动触发拖框识图时对当前可见标签页执行一次性局部裁切；以及仅在扩展工具栏图标右键菜单提供「翻译 / 词海 / 海图 / 偏好设置」快捷入口（绝不向网页右键菜单注入任何项目）。扩展<strong>不申请</strong>任何录屏或标签页录制权限。</li>
-            <li><code>host_permissions</code>（含 <code>&lt;all_urls&gt;</code>、<code>https://models.usesema.com/*</code> 与 <code>https://usesema.com/*</code>）：用于按需在网页与全网视频渲染查词卡片和双语字幕、在您首次启用语音听译时拉取约 26 MB 本地语音模型、生成可选书摘短链、获取基础词典/快速翻译，以及直连您自行配置的 AI 服务商接口。</li>
+            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>、<code>activeTab</code>、<code>contextMenus</code>：分别用于本地保存生词词海、FSRS 掌握度进度、本地微复习记录（<code>semaMicroReviewHistory</code>）、独立本地翻译历史、各服务商独立密钥与界面偏好；展示侧边栏词海、语境微复习、词卡详情、语义海图与多格式本地导出；在离屏沙盒中运行本地朗读、离线识图与离线语音识别；在您主动触发拖框识图时对当前可见标签页执行一次性局部裁切；以及仅在扩展工具栏图标右键菜单提供「翻译 / 词海 / 海图 / 偏好设置」快捷入口（绝不向网页右键菜单注入任何项目）。扩展<strong>不申请</strong>任何录屏或标签页录制权限。</li>
+            <li><code>host_permissions</code>（含 <code>&lt;all_urls&gt;</code>、<code>https://models.usesema.com/*</code> 与 <code>https://usesema.com/*</code>）：用于按需在网页（遵守按站暂停规则）与全网视频渲染查词卡片、掌握度标线和双语字幕、在您首次启用语音听译时拉取约 26 MB 本地语音模型、生成可选书摘短链、获取基础词典/快速翻译，以及直连您自行配置的 AI 服务商接口（或本机 Ollama / LM Studio）。</li>
             <li><code>wasm-unsafe-eval</code>（CSP）：仅用于在扩展本地页面内离线运行内置本地文字识别引擎与可选本地语音识别引擎（WebAssembly），绝不加载或执行任何远程代码。</li>
           </ul>
         </li>
-        <li><strong>本地优先存储与自带 API Key（BYOK）：</strong>生词词海（含视频时间点来源）、各 AI 服务商独立保存的 API Key（Gemini / OpenAI / DeepSeek / OpenRouter 或自定义 OpenAI 兼容接口）、界面主题等偏好设置、8 语种离线词库、字幕翻译缓存与可选约 26 MB 语音模型全部储存在您设备的本地浏览器中；扩展完全独立运行，无需任何本地后台服务（仅当您主动在本机启动可选伴生服务时才同步至 <code>127.0.0.1:18960</code>）。</li>
-        <li><strong>独立本地翻译历史：</strong>来自工具栏快捷译窗与全页翻译工作台的翻译历史记录完全独立于「词海」生词库保存——按您在设置中选择的保留周期存于本机 <code>chrome.storage.local</code>（<code>7 天 / 30 天 / 90 天</code>，默认 <code>30 天</code>）或 <code>chrome.storage.session</code>（<code>仅本次会话</code>），单端最多保留 200 条，支持逐条删除或一键清空，绝不上传至任何 Sema 服务器。</li>
+        <li><strong>本地优先存储与自带 API Key（BYOK）：</strong>生词词海（含视频时间点来源与 <code>0%–100%</code> 掌握度状态）、9 大预设独立保存的 API Key 与配置（云端模型、专用 MT、本机 Ollama / LM Studio 及主备自动切换）、界面主题与站点暂停规则等偏好设置、8 语种离线词库、Chrome 内置离线 <code>Translator</code>、字幕翻译缓存与可选约 26 MB 语音模型全部储存在您设备的本地浏览器中；扩展完全独立运行，无需任何本地后台服务（仅当您主动在本机启动可选伴生服务时才同步至 <code>127.0.0.1:18960</code>，或仅在您主动点击推送时同步至本机 <code>127.0.0.1:8765</code> AnkiConnect）。</li>
+        <li><strong>独立微复习记录与本地翻译历史：</strong>「微复习记录」保存于本机 <code>chrome.storage.local</code>（<code>semaMicroReviewHistory</code>，最多 500 条），支持时间范围筛选、单条删除与一键清空；来自工具栏快捷译窗与全页翻译工作台的翻译历史记录完全独立于「词海」生词库保存——按您在设置中选择的保留周期存于本机 <code>chrome.storage.local</code>（<code>7 天 / 30 天 / 90 天</code>，默认 <code>30 天</code>）或 <code>chrome.storage.session</code>（<code>仅本次会话</code>），单端最多保留 200 条，支持逐条删除或一键清空，绝不上传至任何 Sema 服务器。</li>
         <li><strong>可选书摘卡片分享：</strong>仅当您主动点击词卡「分享」并生成链接时，扩展才会将当前单张书摘的纯文本内容（单词/短语、释义、原句、来源标题与公开网址、纸韵样式与可选署名，上限 2 KB，不含截图、音频、账号或设备标识）发送至 <code>https://usesema.com/api/share</code> 生成公开短链（<code>usesema.com/c/...</code>）。好友点击「收入我的词海」时数据仅保存在其本机浏览器内。</li>
-        <li><strong>数据自主权与联系我们：</strong>您可随时在侧边栏删除词条、在设置中一键删除约 26 MB 本地语音模型、清除任意 API Key、导出 Markdown 笔记，或卸载扩展清空全部本地数据。如有任何疑问，请联系 <a href="mailto:support@usesema.com">support@usesema.com</a>。</li>
+        <li><strong>数据自主权与联系我们：</strong>您可随时在侧边栏删除词条、删除或清空微复习记录、在设置中一键删除约 26 MB 本地语音模型、清除任意 API Key、导出 Anki 填空 <code>TSV / CSV / Markdown / JSON</code> 备份，或卸载扩展清空全部本地数据。如有任何疑问，请联系 <a href="mailto:support@usesema.com">support@usesema.com</a>。</li>
       </ul>
     </section>
 
@@ -296,12 +296,12 @@
 
     <section class="block section-en" id="en-policy" lang="en">
       <h2>1. Data Processed Only on Explicit User Action</h2>
-      <p>Sema operates on a strict <strong>local-first, zero-telemetry, zero-forced-login</strong> architecture. We do not track browsing or watch history, run analytics, capture screens or audio in the background, or display ads. Data is processed solely when you select text, hold your lookup key (<code>Option / Alt</code>, <code>Control</code>, or <code>Shift</code>), enter text into the Toolbar Quick-Translate Popup or Full-Page Translation Workbench, trigger Region OCR (<code>⌥ Option + drag</code> or <code>Alt+Shift+S</code>), watch English videos with subtitles, click Voice Subtitles, or explicitly share a word card:</p>
+      <p>Sema operates on a strict <strong>local-first, zero-telemetry, zero-forced-login</strong> architecture. We do not track browsing or watch history, run analytics, capture screens or audio in the background, or display ads. Data is processed solely when you select text, hold your lookup key (<code>Option / Alt</code>, <code>Control</code>, or <code>Shift</code>), enter text into the Toolbar Quick-Translate Popup or Full-Page Translation Workbench, trigger Region OCR (<code>⌥ Option + drag</code> or <code>Alt+Shift+S</code>), practice inside Context Micro-Review, watch English videos with subtitles, click Voice Subtitles, or explicitly share a word card:</p>
       <ul>
-        <li><strong>Selected / Hovered Text &amp; Immediate Context:</strong> Used solely to provide definitions, translations, and contextual explanations.</li>
-        <li><strong>Saved Vocabulary Items:</strong> Stored locally in your browser with the source sentence, page title, URL, and video timestamp (when saved from subtitles).</li>
+        <li><strong>Selected / Hovered Text &amp; Immediate Context:</strong> Used solely to provide definitions, translations (including optional Chrome Built-in on-device <code>Translator</code>), and contextual explanations.</li>
+        <li><strong>Saved Vocabulary &amp; Local Micro-Review History:</strong> Stored locally in your browser with the source sentence, page title, URL, video timestamp, FSRS spaced-repetition mastery state (<code>0%–100%</code>), and micro-review history (<code>semaMicroReviewHistory</code>, up to 500 entries in <code>chrome.storage.local</code>, filterable by date range, deletable per item or cleared anytime in 1 click, and never uploaded to Sema servers).</li>
         <li><strong>Optional Local Translation History:</strong> Stored strictly locally in your browser and isolated from your saved Word Ocean vocabulary—kept in <code>chrome.storage.local</code> for your chosen retention window (<code>7d / 30d / 90d</code>, default <code>30d</code>) or in <code>chrome.storage.session</code> for <code>session</code> mode, capped at 200 entries, deletable per item or cleared anytime in 1 click, and never uploaded to Sema servers.</li>
-        <li><strong>Per-Provider User API Keys (BYOK):</strong> Stored independently and strictly locally in your browser for each provider you configure (Gemini, OpenAI, DeepSeek, OpenRouter, or Custom OpenAI-compatible endpoints).</li>
+        <li><strong>Per-Provider User API Keys &amp; Preferences (BYOK):</strong> Stored independently and strictly locally in your browser for each of the 9 presets you configure (Cloud LLMs, dedicated MT endpoints, local Ollama / LM Studio, or Custom OpenAI-compatible endpoints, with optional automatic backup failover) alongside per-site lookup pause rules and progressive highlight settings.</li>
       </ul>
 
       <h2>2. Video Bilingual Subtitles &amp; Local Cache</h2>
@@ -318,8 +318,8 @@
 
       <h2>5. Minimal Permissions &amp; CSP Disclosures</h2>
       <ul>
-        <li><strong><code>storage</code>, <code>sidePanel</code>, <code>offscreen</code>, <code>activeTab</code> &amp; <code>contextMenus</code>:</strong> Used respectively to store local vocabulary, isolated translation history, keys, and UI preferences; render the Side Panel Word Ocean, Word Card details, and Semantic Constellation; execute local audio playback, offline OCR, and optional on-device voice transcription; perform explicit user-initiated region crops on the active tab; and add Translate / Word Ocean / Atlas / Settings shortcuts strictly to the toolbar icon right-click menu (<code>contexts: ["action"]</code> — never added to webpage right-click menus). Sema requests <strong>zero</strong> screen-recording or tab-recording permissions.</li>
-        <li><strong><code>host_permissions</code> (including <code>&lt;all_urls&gt;</code>, <code>https://models.usesema.com/*</code> &amp; <code>https://usesema.com/*</code>):</strong> Used strictly to render on-demand lookup cards and video subtitles, download the optional ~26 MB local voice model on first click, create optional excerpt short links, fetch dictionary/fast translations, and connect directly to your chosen AI provider.</li>
+        <li><strong><code>storage</code>, <code>sidePanel</code>, <code>offscreen</code>, <code>activeTab</code> &amp; <code>contextMenus</code>:</strong> Used respectively to store local vocabulary, FSRS mastery state and review history, isolated translation history, keys, and UI preferences; render the Side Panel Word Ocean, micro-review, Word Card details, Semantic Atlas, and multi-format local exports; execute local audio playback, offline OCR, and optional on-device voice transcription; perform explicit user-initiated region crops on the active tab; and add Translate / Word Ocean / Atlas / Settings shortcuts strictly to the toolbar icon right-click menu (<code>contexts: ["action"]</code> — never added to webpage right-click menus). Sema requests <strong>zero</strong> screen-recording or tab-recording permissions.</li>
+        <li><strong><code>host_permissions</code> (including <code>&lt;all_urls&gt;</code>, <code>https://models.usesema.com/*</code> &amp; <code>https://usesema.com/*</code>):</strong> Used strictly to render on-demand lookup cards, mastery-linked saved-word underlines, and video subtitles, download the optional ~26 MB local voice model on first click, create optional excerpt short links, fetch dictionary/fast translations, and connect directly to your chosen AI provider (plus strictly local <code>127.0.0.1:8765</code> AnkiConnect only when explicitly clicked in Export).</li>
         <li><strong><code>wasm-unsafe-eval</code> (CSP):</strong> Required exclusively to run the bundled offline WebAssembly OCR engine and optional on-device WebAssembly voice engine inside extension pages. Zero remote code is ever executed.</li>
       </ul>
 
@@ -327,12 +327,12 @@
       <ul>
         <li><strong>Dictionary &amp; Fast Translation:</strong> <code>dict.youdao.com</code>, <code>m.youdao.com</code>, and <code>translate.googleapis.com</code> for instant glosses, IPA phonetics, audio pronunciation, and fast fallback translation when Chrome’s built-in translator is unavailable.</li>
         <li><strong>Optional Local Voice Model Host:</strong> <code>https://models.usesema.com</code> (or public open-source mirror fallback), contacted only when you first activate Voice Subtitles.</li>
-        <li><strong>User-Configured AI Providers (BYOK):</strong> <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.deepseek.com</code>, <code>openrouter.ai</code>, or your custom OpenAI-compatible endpoint only when you provide your own API key.</li>
-        <li><strong>Optional Excerpt Card Short Links (<code>usesema.com</code>):</strong> Only when you click Share to generate a link, Sema sends that single text excerpt card (capped at 2 KB, text only — zero screenshots, audio, cookies, or tracking IDs) to <code>https://usesema.com/api/share</code> to issue a shareable link (<code>https://usesema.com/c/&lt;id&gt;</code>).</li>
+        <li><strong>User-Configured AI Providers (BYOK):</strong> <code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.deepseek.com</code>, <code>openrouter.ai</code>, <code>dashscope.aliyuncs.com</code>, <code>ark.cn-beijing.volces.com</code>, local Ollama / LM Studio, or your custom OpenAI-compatible endpoint only when you provide your own API key/endpoint.</li>
+        <li><strong>Optional Local AnkiConnect Push &amp; Excerpt Short Links:</strong> Clicking Push to AnkiConnect sends cloze cards strictly locally to <code>127.0.0.1:8765</code> on your own machine. Only when you click Share to generate a link, Sema sends that single text excerpt card (capped at 2 KB, text only — zero screenshots, audio, cookies, or tracking IDs) to <code>https://usesema.com/api/share</code> to issue a shareable link (<code>https://usesema.com/c/&lt;id&gt;</code>).</li>
       </ul>
 
       <h2>7. Deletion, Control &amp; Contact</h2>
-      <p>We never sell, rent, or share user data. You can delete saved entries, remove the optional ~26 MB local voice model in Settings, clear API keys, or export Markdown anytime — or uninstall the extension in <code>chrome://extensions/</code> to wipe all local browser storage. Contact us anytime at <a href="mailto:support@usesema.com">support@usesema.com</a>.</p>
+      <p>We never sell, rent, or share user data. You can delete saved entries, remove/clear micro-review history, remove the optional ~26 MB local voice model in Settings, clear API keys, or export Anki Cloze TSV, CSV, Markdown, and lossless JSON backups anytime — or uninstall the extension in <code>chrome://extensions/</code> to wipe all local browser storage. Contact us anytime at <a href="mailto:support@usesema.com">support@usesema.com</a>.</p>
     </section>
   </main>
 
