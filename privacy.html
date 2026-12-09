@@ -252,7 +252,8 @@
       <div class="nav-right">
         <a class="nav-link hide-sm" href="./index.html#capabilities" data-i18n="navCap">核心能力</a>
         <a class="nav-link hide-sm" href="./index.html#philosophy" data-i18n="navPhil">隐私理念</a>
-        <a class="nav-link" href="./support.html" data-i18n="navHelp">使用帮助</a>
+        <a class="nav-link" href="./guide.html" data-i18n="navGuide">使用手册</a>
+        <a class="nav-link hide-sm" href="./support.html" data-i18n="navHelp">使用帮助</a>
         <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch language">中 / EN</button>
         <a class="nav-cta" href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noopener noreferrer" data-i18n="navCta">添加到 Chrome</a>
       </div>
@@ -279,7 +280,7 @@
         <li><strong>100% 本地离线 PDF 与图片识词：</strong>仅在您明确执行手势（网页按住 <code>⌥ Option</code> 左键拖框，或 Chrome 原生 PDF 中按下 <code>Alt+Shift+S</code>）时，扩展才会调用 <code>captureVisibleTab</code> 截取当前可视视口并裁切您框选的区域。裁切图像完全在浏览器 <code>offscreen</code> 离屏沙盒内的本地 WebAssembly 引擎中完成离线识字与低对比度 PDF 水印滤除；<strong>截图与裁切图像绝不上传任何服务器、绝不写日志、绝不持久化保存</strong>，关闭词卡后立即从内存销毁。</li>
         <li><strong>最小权限与安全策略说明：</strong>
           <ul>
-            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>、<code>activeTab</code>：分别用于本地保存生词词海、独立本地翻译历史、独立 API Key 与界面偏好；展示侧边栏词海、词卡详情与语义星图；在离屏沙盒中运行本地朗读、离线识图与离线语音识别；以及在您主动触发拖框识图时对当前可见标签页执行一次性局部裁切。扩展<strong>不申请</strong>任何录屏或标签页录制权限。</li>
+            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>、<code>activeTab</code>、<code>contextMenus</code>：分别用于本地保存生词词海、独立本地翻译历史、独立 API Key 与界面偏好；展示侧边栏词海、词卡详情与语义星图；在离屏沙盒中运行本地朗读、离线识图与离线语音识别；在您主动触发拖框识图时对当前可见标签页执行一次性局部裁切；以及仅在扩展工具栏图标右键菜单提供「翻译 / 词海 / 海图 / 偏好设置」快捷入口（绝不向网页右键菜单注入任何项目）。扩展<strong>不申请</strong>任何录屏或标签页录制权限。</li>
             <li><code>host_permissions</code>（含 <code>&lt;all_urls&gt;</code>、<code>https://models.usesema.com/*</code> 与 <code>https://usesema.com/*</code>）：用于按需在网页与全网视频渲染查词卡片和双语字幕、在您首次启用语音听译时拉取约 26 MB 本地语音模型、生成可选书摘短链、获取基础词典/快速翻译，以及直连您自行配置的 AI 服务商接口。</li>
             <li><code>wasm-unsafe-eval</code>（CSP）：仅用于在扩展本地页面内离线运行内置本地文字识别引擎与可选本地语音识别引擎（WebAssembly），绝不加载或执行任何远程代码。</li>
           </ul>
@@ -317,7 +318,7 @@
 
       <h2>5. Minimal Permissions &amp; CSP Disclosures</h2>
       <ul>
-        <li><strong><code>storage</code>, <code>sidePanel</code>, <code>offscreen</code> &amp; <code>activeTab</code>:</strong> Used respectively to store local vocabulary, isolated translation history, keys, and UI preferences; render the Side Panel Word Ocean, Word Card details, and Semantic Constellation; execute local audio playback, offline OCR, and optional on-device voice transcription; and perform explicit user-initiated region crops on the active tab. Sema requests <strong>zero</strong> screen-recording or tab-recording permissions.</li>
+        <li><strong><code>storage</code>, <code>sidePanel</code>, <code>offscreen</code>, <code>activeTab</code> &amp; <code>contextMenus</code>:</strong> Used respectively to store local vocabulary, isolated translation history, keys, and UI preferences; render the Side Panel Word Ocean, Word Card details, and Semantic Constellation; execute local audio playback, offline OCR, and optional on-device voice transcription; perform explicit user-initiated region crops on the active tab; and add Translate / Word Ocean / Atlas / Settings shortcuts strictly to the toolbar icon right-click menu (<code>contexts: ["action"]</code> — never added to webpage right-click menus). Sema requests <strong>zero</strong> screen-recording or tab-recording permissions.</li>
         <li><strong><code>host_permissions</code> (including <code>&lt;all_urls&gt;</code>, <code>https://models.usesema.com/*</code> &amp; <code>https://usesema.com/*</code>):</strong> Used strictly to render on-demand lookup cards and video subtitles, download the optional ~26 MB local voice model on first click, create optional excerpt short links, fetch dictionary/fast translations, and connect directly to your chosen AI provider.</li>
         <li><strong><code>wasm-unsafe-eval</code> (CSP):</strong> Required exclusively to run the bundled offline WebAssembly OCR engine and optional on-device WebAssembly voice engine inside extension pages. Zero remote code is ever executed.</li>
       </ul>
@@ -340,6 +341,7 @@
       <span>Copyright © 2026 语点 · Sema · usesema.com</span>
       <div class="footer-links">
         <a href="./index.html" data-i18n="footHome">首页</a>
+        <a href="./guide.html" data-i18n="footGuide">使用手册</a>
         <a href="./support.html" data-i18n="footHelp">使用帮助</a>
         <a href="mailto:support@usesema.com" data-i18n="footContact">联系我们</a>
         <a href="https://chromewebstore.google.com/detail/laecnpefbmdgeafnlodfmfiljakfbmcl" target="_blank" rel="noopener noreferrer" data-i18n="footStore">Chrome 应用商店</a>
@@ -352,16 +354,16 @@
       'use strict';
       var I18N = {
         zh: {
-          brandName: '语点 · Sema', navCap: '核心能力', navPhil: '隐私理念', navHelp: '使用帮助', navCta: '添加到 Chrome',
+          brandName: '语点 · Sema', navCap: '核心能力', navPhil: '隐私理念', navGuide: '使用手册', navHelp: '使用帮助', navCta: '添加到 Chrome',
           eyebrow: '隐私政策 · Privacy Policy', heroTitle: '您的阅读与观影数据，只属于您自己。',
           jumpText: '阅读下方英文版隐私政策 ↓', jumpHref: '#en-policy',
-          footHome: '首页', footHelp: '使用帮助', footContact: '联系我们', footStore: 'Chrome 应用商店'
+          footHome: '首页', footGuide: '使用手册', footHelp: '使用帮助', footContact: '联系我们', footStore: 'Chrome 应用商店'
         },
         en: {
-          brandName: 'Sema', navCap: 'Capabilities', navPhil: 'Privacy', navHelp: 'Support', navCta: 'Add to Chrome',
+          brandName: 'Sema', navCap: 'Capabilities', navPhil: 'Privacy', navGuide: 'User Guide', navHelp: 'Support', navCta: 'Add to Chrome',
           eyebrow: 'Privacy Policy', heroTitle: 'Your reading & viewing data belongs solely to you.',
           jumpText: '查看下方简体中文版说明 ↓', jumpHref: '#zh-policy',
-          footHome: 'Home', footHelp: 'Support', footContact: 'Contact', footStore: 'Chrome Web Store'
+          footHome: 'Home', footGuide: 'User Guide', footHelp: 'Support', footContact: 'Contact', footStore: 'Chrome Web Store'
         }
       };
 
