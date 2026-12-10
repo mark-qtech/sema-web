@@ -993,8 +993,8 @@
     <span>语点 · Sema — 读外文，心流不断。纯本地词海，无需账号。</span>
     <span>
       <a href="https://usesema.com/">官网</a>
-      <a href="https://usesema.com/support.html">使用帮助</a>
-      <a href="https://usesema.com/privacy.html">隐私政策</a>
+      <a href="https://usesema.com/support">使用帮助</a>
+      <a href="https://usesema.com/privacy">隐私政策</a>
     </span>
   </footer>
 
@@ -1010,7 +1010,7 @@
         v: 1,
         kind: 'word',
         term: 'ephemeral',
-        ipa: '/ɪˈfem.ɚ.əl/',
+        ipa: 'ɪˈfem.ɚ.əl',
         pos: 'adj.',
         gloss: '短暂的；瞬息即逝的',
         ctx: '在这句话里指用完即隐、绝不打断阅读心流的**瞬态卡片**，而非贬义的“寿命短暂”。',
@@ -2063,7 +2063,7 @@
 
         var ipaEl = document.getElementById('term-ipa');
         if (payload.ipa) {
-          ipaEl.textContent = payload.ipa;
+          ipaEl.textContent = /^(\/.*\/|\[.*\])$/.test(payload.ipa) ? payload.ipa : ('/' + payload.ipa.replace(/^\/+|\/+$/g, '') + '/');
           ipaEl.classList.remove('hidden');
         } else {
           ipaEl.classList.add('hidden');

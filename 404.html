@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>页面未找到 · Page Not Found — 语点 · Sema</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --studio: #f7f8fa;
+      --studio-2: #f1f3f6;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #5b6370;
+      --caption: #7c8492;
+      --accent: #0071e3;
+      --accent-hover: #0062c8;
+      --accent-soft: #eef4ff;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-soft: rgba(15, 23, 42, 0.055);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[data-lang="zh"] .lang-en { display: none; }
+    html[data-lang="en"] .lang-zh { display: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav {
+      max-width: 1080px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand svg { width: 24px; height: 24px; display: block; border-radius: 6px; box-shadow: 0 1px 2px rgba(10, 108, 255, 0.18); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover { color: var(--ink); }
+    .lang-toggle {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--studio);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .lang-toggle:hover { background: var(--studio-2); border-color: rgba(15, 23, 42, 0.14); }
+
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px 80px;
+      background: linear-gradient(180deg, var(--studio) 0%, var(--bg) 52%);
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      padding: 44px 32px;
+      border-radius: 24px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 18px 44px -22px rgba(15, 23, 42, 0.1);
+    }
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--studio);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover { background: var(--studio-2); color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line-soft);
+      background: var(--bg);
+      padding: 24px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 12.5px;
+      color: var(--caption);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--muted); }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 680px) {
+      .hide-sm { display: none; }
+      .nav { padding: 0 16px; }
+      .card { padding: 36px 22px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nf-ocean" x1="16" y1="0" x2="112" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2297FF" />
+              <stop offset="100%" stop-color="#0A6CFF" />
+            </linearGradient>
+            <clipPath id="nf-clip"><rect x="2" y="2" width="124" height="124" rx="28" /></clipPath>
+          </defs>
+          <g clip-path="url(#nf-clip)">
+            <rect x="2" y="2" width="124" height="124" fill="url(#nf-ocean)" />
+            <path d="M 64 19 C 68.62 34.12, 85 43.3, 85 54.1 C 85 65.818, 75.76 73, 64 73 C 52.24 73, 43 65.818, 43 54.1 C 43 43.3, 59.38 34.12, 64 19 Z" fill="#FFFFFF" />
+            <path d="M -4 88 Q 28 77 64 88 T 132 88 L 132 132 L -4 132 Z" fill="#BCE1FF" />
+            <path d="M -4 102 Q 32 93 68 102 T 132 102 L 132 132 L -4 132 Z" fill="#E6F3FF" />
+          </g>
+        </svg>
+        <span class="lang-zh">语点 · Sema</span>
+        <span class="lang-en">Sema</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="/guide"><span class="lang-zh">使用手册</span><span class="lang-en">User Guide</span></a>
+        <a class="nav-link hide-sm" href="/support"><span class="lang-zh">使用帮助</span><span class="lang-en">Support</span></a>
+        <a class="nav-link hide-sm" href="/privacy"><span class="lang-zh">隐私政策</span><span class="lang-en">Privacy</span></a>
+        <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch language">中 / EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="card">
+      <div class="code-badge">404 · NOT FOUND</div>
+      <h1>
+        <span class="lang-zh">未找到该页面</span>
+        <span class="lang-en">Page not found</span>
+      </h1>
+      <p class="desc">
+        <span class="lang-zh">你访问的地址不存在或已迁移。可以返回语点首页，或查看使用手册与常见问题。</span>
+        <span class="lang-en">The page you requested does not exist or may have moved. Head back to the Sema homepage or browse the user guide.</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/"><span class="lang-zh">返回首页</span><span class="lang-en">Back to Home</span></a>
+        <a class="btn btn-secondary" href="/guide"><span class="lang-zh">使用手册</span><span class="lang-en">User Guide</span></a>
+        <a class="btn btn-secondary" href="/support"><span class="lang-zh">使用帮助</span><span class="lang-en">Support</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Copyright © 2026 语点 · Sema · usesema.com</span>
+      <div class="footer-links">
+        <a href="/"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
+        <a href="/guide"><span class="lang-zh">使用手册</span><span class="lang-en">User Guide</span></a>
+        <a href="/support"><span class="lang-zh">使用帮助</span><span class="lang-en">Support</span></a>
+        <a href="/privacy"><span class="lang-zh">隐私政策</span><span class="lang-en">Privacy</span></a>
+        <a href="mailto:support@usesema.com"><span class="lang-zh">联系我们</span><span class="lang-en">Contact</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var btn = document.getElementById('lang-btn');
+      function getInitialLang() {
+        try {
+          var q = new URLSearchParams(window.location.search).get('lang');
+          if (q === 'en' || q === 'zh') return q;
+          var saved = window.localStorage.getItem('semaWebLang');
+          if (saved === 'en' || saved === 'zh') return saved;
+        } catch (e) {}
+        return 'zh';
+      }
+      var lang = getInitialLang();
+      function applyLang() {
+        root.setAttribute('data-lang', lang);
+        root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        btn.textContent = lang === 'zh' ? '中 / EN' : 'EN / 中';
+      }
+      btn.addEventListener('click', function () {
+        lang = lang === 'zh' ? 'en' : 'zh';
+        try { window.localStorage.setItem('semaWebLang', lang); } catch (e) {}
+        applyLang();
+      });
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
