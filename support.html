@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>使用帮助 · Support — 语点 · Sema</title>
-  <meta name="description" content="语点 · Sema 使用帮助与常见问题：全网视频双语字幕、一键零权限本地语音听译（约 26 MB 本地模型）、悬停柔和暂停查词、PDF 与图片离线识词、多模型 BYOK 配置。" />
+  <meta name="description" content="语点 · Sema 使用帮助与常见问题：无损网页全文双语翻译与跨端全局术语表、全网视频双语字幕、一键零权限本地语音听译（约 26 MB 本地模型）、0.2ms 悬停查词、PDF 与图片离线识词、多模型 BYOK 配置。" />
   <meta property="og:site_name" content="语点 · Sema" />
   <meta property="og:title" content="使用帮助 · Support — 语点 · Sema" />
-  <meta property="og:description" content="全网视频双语字幕、一键零权限本地语音听译、0.2ms 离线词库与 PDF/图片离线识词使用指南。" />
+  <meta property="og:description" content="无损网页全文翻译与全局术语表、全网视频双语字幕、一键零权限本地语音听译、0.2ms 离线词库与 PDF/图片离线识词使用指南。" />
   <meta property="og:url" content="https://usesema.com/support" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -334,8 +334,9 @@
     <div class="hero-inner">
       <div class="eyebrow" data-i18n="eyebrow">使用帮助 · Support</div>
       <h1 data-i18n="heroTitle">安装即用，专注阅读与观影。</h1>
-      <p class="lead" data-i18n="heroLead">从全网视频双语字幕、一键零权限「语音听译」，到 0.2ms 本地词库与 PDF/图片离线识词，全部能力运行在 Chrome 内，无需桌面客户端。</p>
+      <p class="lead" data-i18n="heroLead">从无损网页全文双语翻译与跨端全局术语表、全网视频双语字幕与一键零权限「语音听译」，到 0.2ms 本地词库与 PDF/图片离线识词，全部能力纯本地单轨运行在 Chrome 内，无需桌面伴生客户端。</p>
       <div class="quick-nav">
+        <a class="quick-pill" href="#faq-page-translate" data-i18n="qPageTrans">网页全文翻译 &amp; 术语表</a>
         <a class="quick-pill" href="#faq-video-auto" data-i18n="qVideo">视频双语字幕</a>
         <a class="quick-pill" href="#faq-droplet" data-i18n="qDroplet">水滴控制与样式</a>
         <a class="quick-pill" href="#faq-voice" data-i18n="qVoice">一键语音听译</a>
@@ -346,9 +347,28 @@
   </section>
 
   <main class="content">
-    <article class="faq-item" id="faq-video-auto">
+    <article class="faq-item" id="faq-page-translate">
       <div class="faq-meta">
         <span class="faq-num">01</span>
+        <span class="faq-tag" data-i18n="tagPageTrans">网页全文翻译</span>
+      </div>
+      <div class="lang-zh">
+        <h2>无损网页全文翻译如何触发？为什么不破坏原网页排版，全局术语表怎么用？</h2>
+        <p><strong>三种零打扰入口一键切换：</strong>点击工具栏语点图标在对称弹窗下半区点<strong>「翻译网页」</strong>（或点<code>双语 · 简中 ▴</code>展开上拉参数抽屉），直接<strong>右键工具栏图标 →「翻译当前网页 / 恢复原文」</strong>，或按下快捷键 <code>Alt+Shift+P</code>（可在偏好设置自定义），即可流式译出当前视口段落。支持<strong>双语对照</strong>、<strong>柔焦盲读</strong>（悬停译文清晰揭示）和<strong>仅译文（按住 <code>⌥ Option</code> / <code>Alt</code> 悬停偷窥英文原文）</strong>三种模式。</p>
+        <p><strong>Shadow-Slot 隔离挂载，零破版与零回读污染：</strong>语点在独立 <code>ShadowRoot</code> 容器中呈现译文并完整保留行内超链接、加粗与 <code>&lt;code&gt;</code> 代码芯片，原网页的 <code>.textContent</code> 保持 100% 纯净原文（不会污染 GitHub/Jira 表单或剪贴板）；居中/右对齐 Hero 大标题自动对称去竖线，手风琴与标签按钮顺滑可译。单轨流式直出无二次跳变，配合 <code>180ms</code> 滚屏停顿防抖，飞速翻页不浪费 API 额度；关闭即 100% 无痕还原，并支持<strong>「智能正文 / 整页全部」</strong>与按域名设定<strong>「仅手动 / 总是翻译 / 停用」</strong>。</p>
+        <p><strong>跨端全局术语表（Global Glossary）：</strong>遇到专有名词、产品名或技术词汇时，直接点击网页查词浮卡右上角<strong>书签图标</strong>即可一键固定到全局术语表，也可在侧边栏「偏好设置 → 全局术语表」管理「保留原文」开关、多行粘贴批量导入及 UTF-8 CSV 导入导出——一次设定，在网页全文翻译、查词浮卡、快捷译窗与视频字幕中全链路对齐。</p>
+      </div>
+      <div class="lang-en">
+        <h2>How does Lossless Full-Page Translation avoid layout breakage, and how do I use the Global Glossary?</h2>
+        <p><strong>Three quiet ways to toggle:</strong> Click <strong>Translate Page</strong> in the popup’s lower Webpage Translation bar (expand the upward drawer for instant options), <strong>right-click Sema’s toolbar icon → Translate Page / Restore Original</strong>, or press <code>Alt+Shift+P</code>. Choose between <strong>Bilingual</strong>, <strong>Blur Focus</strong> (hover to reveal), or <strong>Translation Only</strong> (hold <code>⌥ Option</code> / <code>Alt</code> over any paragraph to peek at the original English text).</p>
+        <p><strong>Shadow-Slot isolation — zero breakage, zero readback pollution:</strong> Translations mount cleanly inside isolated <code>ShadowRoot</code> containers while preserving inline links, bold spans, and <code>&lt;code&gt;</code> chips—leaving host DOM <code>.textContent</code> 100% untouched (preventing form or clipboard pollution). Centered hero titles match host alignment automatically, interactive accordion/tab buttons translate cleanly, write-once streaming prevents layout jumps, and a <code>180ms</code> scroll-settle debounce avoids wasting tokens when scrolling quickly. Switch between <strong>Smart Main</strong> / <strong>Full Page</strong> and configure per-domain <strong>Manual / Always / Disabled</strong> rules anytime.</p>
+        <p><strong>Unified Global Glossary:</strong> Click the <strong>bookmark icon</strong> on the top-right of any floating lookup card to lock a term immediately, or manage Keep-Original toggles, bulk text paste import, and RFC 4180 CSV import/export under Preferences → Global Glossary. Only terms matched in the text are sent, staying consistent across webpage translation, hover lookup, quick translate, and video subtitles.</p>
+      </div>
+    </article>
+
+    <article class="faq-item" id="faq-video-auto">
+      <div class="faq-meta">
+        <span class="faq-num">02</span>
         <span class="faq-tag" data-i18n="tagVideo">视频字幕</span>
       </div>
       <div class="lang-zh">
@@ -367,7 +387,7 @@
 
     <article class="faq-item" id="faq-droplet">
       <div class="faq-meta">
-        <span class="faq-num">02</span>
+        <span class="faq-num">03</span>
         <span class="faq-tag" data-i18n="tagVideo">视频字幕</span>
       </div>
       <div class="lang-zh">
@@ -386,7 +406,7 @@
 
     <article class="faq-item" id="faq-voice">
       <div class="faq-meta">
-        <span class="faq-num">03</span>
+        <span class="faq-num">04</span>
         <span class="faq-tag" data-i18n="tagVoice">一键语音听译</span>
       </div>
       <div class="lang-zh">
@@ -405,18 +425,18 @@
 
     <article class="faq-item" id="faq-web-ocr">
       <div class="faq-meta">
-        <span class="faq-num">04</span>
+        <span class="faq-num">05</span>
         <span class="faq-tag" data-i18n="tagOcr">网页与 PDF</span>
       </div>
       <div class="lang-zh">
         <h2>网页悬停速查、工具栏快捷菜单、掌握度标线与 PDF 识词</h2>
-        <p><strong>工具栏快捷译窗、双栏工作台与图标右键直达：</strong>点击 Chrome 工具栏 Sema 图标即可开启双向快捷译窗，支持点击 <code>↗</code> 设为独立置顶小窗，或点击 <code>⤢</code> 展开双栏全页翻译工作台与本地历史抽屉；<strong>右键点击工具栏图标</strong>可直达「翻译 / 词海 / 海图 / 偏好设置」（绝不污染网页右键菜单）。输入英文句子或段落时自动精选不超过 5 个高价值词条一键收纳，并可在「离线词库」开启 Chrome 内置离线翻译。</p>
+        <p><strong>对称双分组快捷译窗、双栏工作台与图标右键 5 项直达：</strong>点击 Chrome 工具栏 Sema 图标即可同时呼出「快捷查词与翻译」与底部「网页全文翻译」，支持点击 <code>↗</code> 设为独立置顶小窗，或点击 <code>⤢</code> 展开双栏全页翻译工作台与本地历史抽屉；<strong>右键点击工具栏图标</strong>可直达「翻译当前网页 / 恢复原文、翻译、词海、海图、偏好设置」（绝不污染网页右键菜单）。输入英文句子或段落时自动精选不超过 5 个高价值词条一键收纳，并可在「离线词库」开启 Chrome 内置离线翻译。</p>
         <p><strong>网页按住速查与按掌握度渐进弱化标线：</strong>在任意外文网页按住 <code>⌥ Option</code>（Windows 为 <code>Alt</code>）指向单词，内置 32.7 万词本地词库在 <strong>0.2ms</strong> 内瞬出音标与释义，AI 流式补全当前语境、记忆方法与固定搭配，松手即隐；在「偏好设置 → 暂停划词的网站」支持一键按域名或通配符（如 <code>github.com</code>、<code>*.notion.so</code>）暂停。网页已收生词会用下划线温柔提示，并可按偏好开启<strong>「按掌握度渐进弱化标线」</strong>：<code>0–35%</code>（新收 / 重来 / 模糊）醒目虚线 → <code>65%</code>（记得）柔和淡虚线 → <code>85%</code>（连续记得 / 轻松）极淡细点线 → <code>100%</code>（已掌握）自动隐去，关闭该开关则切换为未掌握统一清晰虚线、已掌握不显示。</p>
         <p><strong>网页图片与 Chrome 原生 PDF 离线识词：</strong>面对图片、幻灯片或暂停画面中无法选中的文字，按住 <code>⌥ Option</code> + <strong>左键拖框</strong>即可本地离线 WebAssembly 识字；在 Chrome 内置 PDF 查看器按下 <code>Alt+Shift+S</code>（可在 <code>chrome://extensions/shortcuts</code> 自定义）进入框选识词并自动滤除斜向浅灰水印，按 <code>Esc</code> 返回。全部截图仅在本机内存处理，关闭词卡立即销毁，绝不上传。更多操作图解详见<a href="/guide">完整使用手册 ↗</a>。</p>
       </div>
       <div class="lang-en">
         <h2>How do web hover peek, toolbar menu, mastery highlights, and PDF capture work?</h2>
-        <p><strong>Quick-Translate Popup, Full-Page Workbench &amp; Toolbar Right-Click Menu:</strong> Click Sema’s toolbar icon for instant bidirectional translation — pin into a floating mini-window (<code>↗</code>) or expand into the dual-pane workbench with local history (<code>⤢</code>), curate up to 5 high-value English words/fixed phrases per passage, or <strong>right-click the toolbar icon</strong> to jump straight to Translate, Word Ocean, Atlas Map, or Preferences (without cluttering webpage context menus). Browser built-in offline translation can be enabled anytime under Offline Lexicons.</p>
+        <p><strong>Symmetric Quick-Translate Popup, Workbench &amp; 5-Item Toolbar Menu:</strong> Click Sema’s toolbar icon for instant bidirectional translation paired with bottom Webpage Translation controls — pin into a floating mini-window (<code>↗</code>) or expand into the dual-pane workbench with local history (<code>⤢</code>), curate up to 5 high-value English words/fixed phrases per passage, or <strong>right-click the toolbar icon</strong> to jump straight to Translate Page / Restore Original, Translate, Word Ocean, Atlas Map, or Preferences (without cluttering webpage context menus). Browser built-in offline translation can be enabled anytime under Offline Lexicons.</p>
         <p><strong>Hold to peek &amp; mastery-linked webpage underlines:</strong> Hold <code>⌥ Option</code> (<code>Alt</code> on Windows) over any word for <strong>0.2ms</strong> bundled 327k+ definitions with streaming AI context, mnemonics, and collocations, then release to vanish — with 1-click per-site or wildcard pause (e.g. <code>github.com</code>, <code>*.notion.so</code>). Saved words are underlined gently on webpages with optional <strong>progressive fade by mastery</strong> (<code>0–35%</code> clear dashed → <code>65%</code> soft dashed → <code>85%</code> faint dotted → <code>100%</code> hidden), or switch progressive fading off for uniform dashed underlines until mastered.</p>
         <p><strong>Offline image &amp; Chrome native PDF OCR:</strong> Hold <code>⌥ Option</code> + <strong>left-click drag</strong> across images, slides, or paused frames, or press <code>Alt+Shift+S</code> inside Chrome’s native PDF viewer (customizable at <code>chrome://extensions/shortcuts</code>). On-device WebAssembly filters low-contrast diagonal PDF watermarks and discards every crop immediately on close. See the <a href="/guide">Full User Guide ↗</a> for visual walkthroughs.</p>
       </div>
@@ -424,18 +444,18 @@
 
     <article class="faq-item" id="faq-models">
       <div class="faq-meta">
-        <span class="faq-num">05</span>
+        <span class="faq-num">06</span>
         <span class="faq-tag" data-i18n="tagConfig">配置与排查</span>
       </div>
       <div class="lang-zh">
         <h2>需要自带 API Key 吗？微复习、导出与旧标签页排查怎么做？</h2>
-        <p><strong>开箱即用，9 大 AI 预设与主备自动回退：</strong>内置 8 语种离线词库、Chrome 内置离线 <code>Translator</code>、本地 PDF/图片识词与基础字幕翻译均开箱即用、零强制登录。如需深度语境精讲，可在「偏好设置 → AI 模型」接入 <strong>9 大预设</strong>（含 Gemini、OpenAI、DeepSeek、OpenRouter / Claude、专用 MT 直译预设及本机 Ollama / LM Studio，并支持指定<strong>主模型失败时自动切换备用模型</strong>）。各预设独立保存密钥与参数，绝不混淆。</p>
+        <p><strong>开箱即用，9 大 AI 预设与主备自动回退：</strong>内置 8 语种离线词库、Chrome 内置离线 <code>Translator</code>、本地 PDF/图片识词、基础网页翻译与字幕翻译均开箱即用、零强制登录。如需深度语境精讲或高精度全文批翻，可在「偏好设置 → AI 模型」接入 <strong>9 大预设</strong>（含 Gemini、OpenAI、DeepSeek、OpenRouter / Claude、专用 MT 直译预设及本机 Ollama / LM Studio，支持指定<strong>主模型失败时自动切换备用模型</strong>）。各预设独立保存密钥与参数，界面上默认脱敏显示，绝不混淆。</p>
         <p><strong>词海、30 秒语境微复习、海图与多格式导出：</strong>所有生词（含原句、掌握度进度与视频时间戳）均保存在本地，侧边栏采用「词海 | 海图」双视图与下钻词卡详情；内置 FSRS <strong>30 秒语境微复习</strong>（原句行内拼写核对、防剧透译文提示与 <code>0%–100%</code> 掌握度实时更新）以及存于本机、支持时间范围查询/单条删除/清空的「微复习记录」；支持生成四海纸韵书摘卡片，并可导出 <strong>Anki 填空卡片（<code>.tsv</code>）、一键推送 <code>AnkiConnect</code>（<code>127.0.0.1:8765</code>）、<code>CSV</code>、<code>Markdown</code> 与无损 <code>JSON</code> 合并备份</strong>。查看各功能完整动图与图文说明请前往<a href="/guide">使用说明手册 ↗</a>。</p>
         <p><strong>安装或更新后的小提示：</strong>Chrome 不会自动把新版本脚本注入到安装/更新前就已经打开的旧标签页。若某个已打开的 YouTube 或外文网页暂未响应，按 <code>⌘R</code>（Windows 按 <code>F5</code>）<strong>刷新一次该标签页</strong>即可立刻生效。</p>
       </div>
       <div class="lang-en">
         <h2>Do I need an API key? What about micro-review, Anki export, and already-open tabs?</h2>
-        <p><strong>Works out of the box, plus 9 BYOK AI presets with backup failover:</strong> Bundled 8-language offline lexicons, Chrome’s built-in on-device <code>Translator</code>, local PDF/image OCR, and fast subtitle translation require zero account or key. For deeper contextual explanations, Settings → AI Model supports <strong>9 independent presets</strong> (including Gemini, OpenAI, DeepSeek, OpenRouter / Claude, dedicated MT endpoints, and local Ollama / LM Studio, plus <strong>automatic backup model failover</strong> when the primary model fails).</p>
+        <p><strong>Works out of the box, plus 9 BYOK AI presets with backup failover:</strong> Bundled 8-language offline lexicons, Chrome’s built-in on-device <code>Translator</code>, local PDF/image OCR, fast webpage translation, and subtitle translation require zero account or key. For deeper contextual explanations or neural batch page translation, Settings → AI Model supports <strong>9 independent presets</strong> (including Gemini, OpenAI, DeepSeek, OpenRouter / Claude, dedicated MT endpoints, and local Ollama / LM Studio, plus <strong>automatic backup model failover</strong> when the primary model fails—stored locally and masked by default).</p>
         <p><strong>Word Ocean, 30s Context Micro-Review, Atlas &amp; Anki Multi-Export:</strong> All saved words remain locally inside serene Word Ocean &amp; Semantic Atlas views with Studio Light/Dark/System themes. Practice anytime in <strong>30-Second Context Micro-Review</strong> with inline spelling checks, mastery tracking (<code>0%–100%</code>), and searchable local Review History (date range filter, item delete, 1-click clear). Export directly to <strong>Anki Cloze <code>.tsv</code>, local <code>AnkiConnect</code> (<code>127.0.0.1:8765</code>), UTF-8 BOM <code>CSV</code>, <code>Markdown</code>, or lossless mergeable <code>JSON</code> backups</strong>. Explore step-by-step screenshots and demos in the <a href="/guide">User Guide ↗</a>.</p>
         <p><strong>After installing or updating:</strong> Chrome does not retroactively attach updated content scripts to tabs that were open beforehand. Simply <strong>refresh the tab once</strong> (<code>⌘R</code> on Mac / <code>F5</code> on Windows) and Sema will attach immediately.</p>
       </div>
@@ -473,9 +493,9 @@
         zh: {
           brandName: '语点 · Sema', navCap: '核心能力', navPhil: '隐私理念', navGuide: '使用手册', navHelp: '使用帮助', navCta: '添加到 Chrome',
           eyebrow: '使用帮助 · Support', heroTitle: '安装即用，专注阅读与观影。',
-          heroLead: '从全网视频双语字幕、一键零权限「语音听译」，到 0.2ms 本地词库与 PDF/图片离线识词，全部能力运行在 Chrome 内，无需桌面客户端。',
-          qVideo: '视频双语字幕', qDroplet: '水滴控制与样式', qVoice: '一键语音听译', qOcr: '网页与 PDF 识词', qModels: 'AI 模型与排查',
-          tagVideo: '视频字幕', tagVoice: '一键语音听译', tagOcr: '网页与 PDF', tagConfig: '配置与排查',
+          heroLead: '从无损网页全文双语翻译与跨端全局术语表、全网视频双语字幕与一键零权限「语音听译」，到 0.2ms 本地词库与 PDF/图片离线识词，全部能力纯本地单轨运行在 Chrome 内，无需桌面伴生客户端。',
+          qPageTrans: '网页全文翻译 & 术语表', qVideo: '视频双语字幕', qDroplet: '水滴控制与样式', qVoice: '一键语音听译', qOcr: '网页与 PDF 识词', qModels: 'AI 模型与排查',
+          tagPageTrans: '网页全文翻译', tagVideo: '视频字幕', tagVoice: '一键语音听译', tagOcr: '网页与 PDF', tagConfig: '配置与排查',
           contactTitle: '还有疑问或产品建议？', contactSub: '欢迎附上您的 Chrome 版本、访问页面与现象描述，直接邮件联系或提交 Issue。',
           contactMail: '邮件联系 support@usesema.com',
           footHome: '首页', footGuide: '使用手册', footPrivacy: '隐私政策', footContact: '联系我们', footStore: 'Chrome 应用商店'
@@ -483,9 +503,9 @@
         en: {
           brandName: 'Sema', navCap: 'Capabilities', navPhil: 'Privacy', navGuide: 'User Guide', navHelp: 'Support', navCta: 'Add to Chrome',
           eyebrow: 'Support & Guide', heroTitle: 'Ready out of the box. Stay in flow.',
-          heroLead: 'From borderless bilingual video subtitles and 1-click zero-permission Voice Subtitles to 0.2ms local lookup and offline PDF/image OCR — everything runs directly inside Chrome.',
-          qVideo: 'Video Subtitles', qDroplet: 'Droplet & Styles', qVoice: '1-Click Voice', qOcr: 'Web & PDF OCR', qModels: 'Models & Tips',
-          tagVideo: 'Video Subtitles', tagVoice: 'Voice Subtitles', tagOcr: 'Web & PDF', tagConfig: 'Setup & Tips',
+          heroLead: 'From Lossless Full-Page Translation and Shared Global Glossary to borderless video subtitles, 1-click local Voice Subtitles, and offline PDF/image OCR — everything runs locally inside Chrome with zero companion app.',
+          qPageTrans: 'Page Translation & Glossary', qVideo: 'Video Subtitles', qDroplet: 'Droplet & Styles', qVoice: '1-Click Voice', qOcr: 'Web & PDF OCR', qModels: 'Models & Tips',
+          tagPageTrans: 'Page Translation', tagVideo: 'Video Subtitles', tagVoice: 'Voice Subtitles', tagOcr: 'Web & PDF', tagConfig: 'Setup & Tips',
           contactTitle: 'Questions or feedback?', contactSub: 'Share your Chrome version, site URL, and steps to reproduce via email or GitHub.',
           contactMail: 'Email support@usesema.com',
           footHome: 'Home', footGuide: 'User Guide', footPrivacy: 'Privacy', footContact: 'Contact', footStore: 'Chrome Web Store'

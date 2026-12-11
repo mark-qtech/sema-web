@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>使用说明与功能手册 · User Guide — 语点 · Sema</title>
-  <meta name="description" content="语点 · Sema 官方全功能使用说明手册：工具栏右键快捷入口、网页 0.2ms 悬停查词与离线识图、全页翻译工作台、全网视频双语字幕与无字幕语音听译、词海语境微复习、语义海图、9 预设 AI 模型配置与 Anki 同步。" />
+  <meta name="description" content="语点 · Sema 官方全功能使用说明手册：工具栏右键五项快捷入口、网页 0.2ms 悬停查词与离线识图、无损网页全文双语翻译、跨端全局术语表、全页翻译工作台、全网视频双语字幕与无字幕语音听译、词海语境微复习、语义海图、9 预设 AI 模型配置与 Anki 同步。" />
   <meta property="og:site_name" content="语点 · Sema" />
   <meta property="og:title" content="使用说明与功能手册 · User Guide — 语点 · Sema" />
-  <meta property="og:description" content="语点 · Sema 官方图文与动态演示手册：涵盖网页查词、PDF/图片离线 OCR、视频双语字幕与语音听译、语境微复习、多模型配置与快捷键速查。" />
+  <meta property="og:description" content="语点 · Sema 官方图文与动态演示手册：涵盖网页查词、无损全文双语翻译与全局术语表、PDF/图片离线 OCR、视频双语字幕与语音听译、语境微复习、多模型配置与快捷键速查。" />
   <meta property="og:url" content="https://usesema.com/guide" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -674,23 +674,25 @@
   <section class="hero-band">
     <div class="hero-inner">
       <div class="eyebrow">
-        <span class="lang-zh">官方文档 · 全功能图解与动态演示 · v1.6</span>
-        <span class="lang-en">Official Manual · Visual Walkthroughs &amp; Demos · v1.6</span>
+        <span class="lang-zh">官方文档 · 全功能图解与动态演示 · v1.7</span>
+        <span class="lang-en">Official Manual · Visual Walkthroughs &amp; Demos · v1.7</span>
       </div>
       <h1>
         <span class="lang-zh">语点 · Sema 功能介绍与使用说明手册</span>
         <span class="lang-en">The Complete Sema User Guide</span>
       </h1>
       <p class="hero-lead">
-        <span class="lang-zh">零强制登录、纯本地优先。无论你在阅读英文文章、查阅 PDF 论文、观看全网英文视频，还是长期积累与复习个人生词库，这份手册都能带你一分钟上手全部核心能力与每一项设置。</span>
-        <span class="lang-en">Local-first, zero forced login. Whether you are reading articles, scanning PDFs and images, watching videos with bilingual subtitles, or reviewing saved vocabulary, this guide walks you through every feature and setting.</span>
+        <span class="lang-zh">零强制登录、纯本地优先。无论你在阅读英文文章、网页全文双语对照、查阅 PDF 论文、观看全网英文视频，还是长期积累与复习个人生词库，这份手册都能带你一分钟上手全部核心能力与每一项设置。</span>
+        <span class="lang-en">Local-first, zero forced login. Whether you are reading articles, translating full webpages losslessly, scanning PDFs and images, watching videos with bilingual subtitles, or reviewing saved vocabulary, this guide walks you through every feature and setting.</span>
       </p>
       <div class="quick-nav">
         <a class="quick-pill" href="#quick-start"><span class="lang-zh">快速上手与右键菜单</span><span class="lang-en">Quick Start &amp; Menu</span></a>
         <a class="quick-pill" href="#lookup-ocr"><span class="lang-zh">悬停查词与离线识图</span><span class="lang-en">Hover &amp; OCR</span></a>
+        <a class="quick-pill" href="#page-translate"><span class="lang-zh">网页全文翻译</span><span class="lang-en">Page Translation</span></a>
         <a class="quick-pill" href="#quick-translate"><span class="lang-zh">快捷译窗与翻译台</span><span class="lang-en">Translate Workbench</span></a>
         <a class="quick-pill" href="#video-subtitles"><span class="lang-zh">视频字幕与语音听译</span><span class="lang-en">Video &amp; Voice Captions</span></a>
         <a class="quick-pill" href="#ocean-review"><span class="lang-zh">词海、微复习与海图</span><span class="lang-en">Ocean, Review &amp; Atlas</span></a>
+        <a class="quick-pill" href="#global-glossary"><span class="lang-zh">全局术语表</span><span class="lang-en">Global Glossary</span></a>
         <a class="quick-pill" href="#ai-models"><span class="lang-zh">AI 模型配置</span><span class="lang-en">AI Models</span></a>
         <a class="quick-pill" href="#offline-lexicon"><span class="lang-zh">离线词库与本地翻译</span><span class="lang-en">Offline Engine</span></a>
         <a class="quick-pill" href="#export-share"><span class="lang-zh">Anki 导出与分享</span><span class="lang-en">Export &amp; Anki</span></a>
@@ -715,6 +717,8 @@
         <li><a class="toc-link" href="#offline-lexicon"><span class="lang-zh">7. 离线词库与内置翻译</span><span class="lang-en">7. Offline Lexicon</span></a></li>
         <li><a class="toc-link" href="#export-share"><span class="lang-zh">8. Anki 同步、备份与分享</span><span class="lang-en">8. Export &amp; Share</span></a></li>
         <li><a class="toc-link" href="#shortcuts-sites"><span class="lang-zh">9. 快捷键与设置项速查</span><span class="lang-en">9. Shortcuts &amp; Settings</span></a></li>
+        <li><a class="toc-link" href="#page-translate"><span class="lang-zh">10. 无损网页全文翻译</span><span class="lang-en">10. Lossless Page Translation</span></a></li>
+        <li><a class="toc-link" href="#global-glossary"><span class="lang-zh">11. 跨端全局术语表</span><span class="lang-en">11. Global Glossary</span></a></li>
       </ul>
       <div class="toc-foot">
         <span class="lang-zh">在扩展「偏好设置」内点击任意 <strong>?</strong> 图标，均可随时查看对应图文说明并直达本页对应章节。<br /><a href="/support">遇到问题？查看 FAQ →</a></span>
@@ -757,8 +761,8 @@
         </div>
 
         <h3>
-          <span class="lang-zh">工具栏图标右键菜单（v1.6 新增）</span>
-          <span class="lang-en">Toolbar Icon Right-Click Menu (New in v1.6)</span>
+          <span class="lang-zh">工具栏图标右键菜单（v1.7 五项直达）</span>
+          <span class="lang-en">Toolbar Icon Right-Click Menu (v1.7)</span>
         </h3>
         <div class="menu-demo-wrap">
           <div class="menu-mock" aria-hidden="true">
@@ -768,6 +772,10 @@
               <span class="lang-en">Right-click Sema Icon</span>
             </div>
             <div class="menu-mock-item is-hi">
+              <span><span class="lang-zh">翻译当前网页 / 恢复原文</span><span class="lang-en">Translate Page / Restore Original</span></span>
+              <span class="menu-mock-hint"><span class="lang-zh">当前标签页</span><span class="lang-en">Active Tab</span></span>
+            </div>
+            <div class="menu-mock-item">
               <span><span class="lang-zh">翻译</span><span class="lang-en">Translate</span></span>
               <span class="menu-mock-hint"><span class="lang-zh">独立标签页</span><span class="lang-en">Workbench</span></span>
             </div>
@@ -785,8 +793,9 @@
             </div>
           </div>
           <div class="menu-explain">
-            <p><span class="lang-zh">为了保持网页阅读环境绝对纯净，语点<strong>绝不向网页右键菜单塞入杂项</strong>；而是将四个高频入口收拢在<strong>浏览器工具栏语点图标的右键菜单</strong>中：</span><span class="lang-en">To keep webpage context menus completely clutter-free, Sema adds four quick entries exclusively to the <strong>browser toolbar icon right-click menu</strong>:</span></p>
+            <p><span class="lang-zh">为了保持网页阅读环境绝对纯净，语点<strong>绝不向网页右键菜单塞入杂项</strong>；而是将五个高频入口收拢在<strong>浏览器工具栏语点图标的右键菜单</strong>中：</span><span class="lang-en">To keep webpage context menus completely clutter-free, Sema adds five quick entries exclusively to the <strong>browser toolbar icon right-click menu</strong>:</span></p>
             <ul class="guide-ul" style="margin:0;">
+              <li><span class="lang-zh"><strong>翻译当前网页 / 恢复原文</strong>：不弹窗、零遮挡，一键在当前网页挂载或无损还原原文。</span><span class="lang-en"><strong>Translate Page / Restore Original</strong>: Toggles lossless bilingual translation on the active tab in one click.</span></li>
               <li><span class="lang-zh"><strong>翻译</strong>：打开或切换到全页双栏翻译工作台。</span><span class="lang-en"><strong>Translate</strong>: Opens or focuses the full-page translation workbench.</span></li>
               <li><span class="lang-zh"><strong>词海 / 海图 / 偏好设置</strong>：直接呼出侧边栏并精准落位到对应视图。</span><span class="lang-en"><strong>Word Ocean / Atlas / Preferences</strong>: Opens the Side Panel directly to that view.</span></li>
             </ul>
@@ -1217,6 +1226,48 @@
             </tbody>
           </table>
         </div>
+      </section>
+
+      <!-- SECTION 10: Lossless Full-Page Translation -->
+      <section class="guide-section" id="page-translate">
+        <div class="sec-meta">
+          <span class="sec-num">10</span>
+          <span class="sec-badge"><span class="lang-zh">v1.7 新增</span><span class="lang-en">New in v1.7</span></span>
+        </div>
+        <h2>
+          <span class="lang-zh">无损网页全文翻译与显示样式</span>
+          <span class="lang-en">Lossless Full-Page Translation &amp; Display Styles</span>
+        </h2>
+        <p>
+          <span class="lang-zh">不破坏原站排版与代码框，语点采用 <strong>Shadow-Slot 隔离挂载</strong> 与共享样式表在原文下方无损呈现译文，完整保留行内超链接、加粗与 <code>&lt;code&gt;</code> 代码芯片，保证宿主文本纯净（表单与剪贴板零回读污染）、零偏移（<code>CLS = 0</code>）、居中 Hero 大标题自适应对称排版以及 SPA 动态站点与折叠面板/标签页交互兼容；点击扩展弹窗下半区「翻译网页」、右键水滴图标选择「翻译当前网页」，或按 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>（可在偏好设置自定义）即可即时启用。单轨流式直出配合 <code>180ms</code> 滚屏停顿防抖，飞速掠过视口不浪费额度，退出后 100% 无痕还原网页。</span>
+          <span class="lang-en">Sema mounts paragraph translations via isolated <strong>Shadow-Slot containers</strong> and shared adopted stylesheets, preserving inline links, bold spans, and <code>&lt;code&gt;</code> chips while keeping host DOM text clean (zero form/copy readback pollution), zero layout shift (<code>CLS = 0</code>), adaptive centered-hero symmetry, and interactive dropdown/tab/SPA compatibility. Trigger anytime from the popup’s Webpage Translation group, toolbar right-click menu, or <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>. Single-track write-once streaming avoids text jumps, and a <code>180ms</code> scroll-settle debounce avoids wasting tokens while scrolling fast.</span>
+        </p>
+        <ul class="guide-ul">
+          <li><span class="lang-zh"><strong>双语对照</strong>：原文在上、清爽译文在下方对称呈现，方便逐句核对专业细节，居中标题自动匹配宿主对齐方式。</span><span class="lang-en"><strong>Bilingual</strong>: Keeps the original paragraph intact with balanced translated lines underneath, matching centered or right-aligned hero typography automatically.</span></li>
+          <li><span class="lang-zh"><strong>柔焦盲读</strong>：先独立阅读外文，译文轻柔模糊展示；悬停译文即清晰揭示，强化主动阅读训练。</span><span class="lang-en"><strong>Blur Focus</strong>: Softly blurs translations for active English reading; hover any translated block to reveal instantly.</span></li>
+          <li><span class="lang-zh"><strong>仅译文（支持 Option / Alt 原文偷窥）</strong>：纯净沉浸阅读译文，段落内不插任何多余小按钮；按住 <kbd>⌥ Option</kbd>（Windows 为 <kbd>Alt</kbd>）指向任意段落即可浮层偷窥英文原文。</span><span class="lang-en"><strong>Translation Only + Option/Alt Peek</strong>: Clean translation-only view with zero inline micro-buttons—hold <kbd>⌥ Option</kbd> (<kbd>Alt</kbd>) over any paragraph to peek at its original text.</span></li>
+          <li><span class="lang-zh"><strong>智能正文 / 整页全部 &amp; 站点规则</strong>：支持智能正文过滤（自动避开导航、代码块与 <code>.notranslate</code> 区域），折叠菜单/下拉面板静止时不抢跑、展开即自动补译，并可在弹窗抽屉或设置中按域名设为「仅手动」「总是翻译」或「停用」。</span><span class="lang-en"><strong>Smart Scope &amp; Per-Site Rules</strong>: Focuses on article content while skipping code blocks and <code>.notranslate</code> zones, reveals collapsed menus/tabs cleanly on interaction, and supports per-host Manual, Always, or Disabled rules.</span></li>
+        </ul>
+      </section>
+
+      <!-- SECTION 11: Unified Global Glossary -->
+      <section class="guide-section" id="global-glossary">
+        <div class="sec-meta">
+          <span class="sec-num">11</span>
+          <span class="sec-badge"><span class="lang-zh">v1.7 新增</span><span class="lang-en">New in v1.7</span></span>
+        </div>
+        <h2>
+          <span class="lang-zh">跨端全局术语表</span>
+          <span class="lang-en">Unified Global Glossary</span>
+        </h2>
+        <p>
+          <span class="lang-zh">一次建立你专属的专业术语译法或「保留原文」品牌词列表，即可在网页全文翻译、划词查词浮卡、快捷翻译以及视频双语字幕中全链路统一生效，真正做到“查到一个、锁定一个、全页对齐”。</span>
+          <span class="lang-en">Define preferred domain translations or keep-original brand/technical terms once and reuse them consistently across webpage translation, hover lookup cards, quick translate, and video subtitles.</span>
+        </p>
+        <ul class="guide-ul">
+          <li><span class="lang-zh"><strong>查词浮卡 1 键固定</strong>：遇到专有词汇时，直接点击网页查词浮卡右上角书签图标，立即加入或移出全局术语表。</span><span class="lang-en"><strong>1-Click Lookup Card Lock</strong>: Click the bookmark icon on any floating word or phrase card to lock or unlock that term immediately.</span></li>
+          <li><span class="lang-zh"><strong>命中才注入，零多余消耗</strong>：支持「保留原文」开关、多行文本（<code>source = target</code>）批量粘贴导入与标准 UTF-8 CSV 导出；仅在当前文本真实出现对应词条时才发往模型。</span><span class="lang-en"><strong>Hit-Only Injection &amp; CSV Sync</strong>: Supports Keep-Original toggles, bulk text paste import, and RFC 4180 CSV export—matching terms are injected only when actually present in the text.</span></li>
+        </ul>
       </section>
     </main>
   </div>
