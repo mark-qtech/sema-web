@@ -43,6 +43,7 @@
     .nav{max-width:1080px;height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
     .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;letter-spacing:-.015em;white-space:nowrap;flex-shrink:0}
     .brand svg{width:24px;height:24px;display:block;border-radius:6px;box-shadow:0 1px 2px rgba(10,108,255,.18)}
+    .brand-ver{font-size:11px;font-weight:450;color:var(--caption);opacity:.72;letter-spacing:.01em;font-variant-numeric:tabular-nums;line-height:1;margin-left:-2px;transform:translateY(.5px)}
     .nav-right{display:flex;align-items:center;gap:20px}
     .nav-link{text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;transition:color .15s}
     .nav-link:hover{color:var(--ink)}
@@ -337,6 +338,7 @@
       <a class="brand" href="#top">
         <svg aria-hidden="true"><use href="#sema-mark"/></svg>
         <span data-i18n="brandName">语点 · Sema</span>
+        <span class="brand-ver">v1.7.0</span>
       </a>
       <div class="nav-right">
         <a class="nav-link hide-sm" href="#capabilities" data-i18n="navCap">核心能力</a>
