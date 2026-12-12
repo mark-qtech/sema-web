@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>隐私政策 · Privacy Policy — 语点 · Sema</title>
-  <meta name="description" content="语点 · Sema 隐私政策：纯本地优先存储，无损网页双语全文翻译与全局术语表，100% 本地 WebAssembly 离线 PDF/图片识词与零权限一键本地语音听译（约 26 MB 本地模型），零追踪、零广告、绝不上传截图或音频至 Sema 服务器。" />
+  <meta name="description" content="语点 · Sema 隐私政策：纯本地优先存储，无损网页双语全文翻译与全局术语表，零劫持本地离线双语 PDF 阅读器（绝不留存或上传 PDF 原文件）、WebAssembly 离线识图与零权限本地语音听译，零追踪、零广告。" />
   <meta property="og:site_name" content="语点 · Sema" />
   <meta property="og:title" content="隐私政策 · Privacy Policy — 语点 · Sema" />
-  <meta property="og:description" content="纯本地优先存储，无损网页全文翻译、全局术语表、本地离线 PDF/图片识词与零权限一键本地语音听译，零追踪、零广告、绝不上传截图或音频至 Sema 服务器。" />
+  <meta property="og:description" content="纯本地优先存储，无损网页全文翻译、零留存离线双语 PDF 阅读器、全局术语表、图片识词与零权限本地语音听译，零追踪、零广告、绝不上传原文件/截图/音频至 Sema 服务器。" />
   <meta property="og:url" content="https://usesema.com/privacy" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://usesema.com/og-image.png" />
@@ -249,7 +249,7 @@
           </g>
         </svg>
         <span data-i18n="brandName">语点 · Sema</span>
-        <span class="brand-ver">v1.7.0</span>
+        <span class="brand-ver">v1.8.0</span>
       </a>
       <div class="nav-right">
         <a class="nav-link hide-sm" href="/#capabilities" data-i18n="navCap">核心能力</a>
@@ -266,7 +266,7 @@
     <div class="hero-inner">
       <div class="eyebrow" data-i18n="eyebrow">隐私政策 · Privacy Policy</div>
       <h1 data-i18n="heroTitle">您的阅读与观影数据，只属于您自己。</h1>
-      <p class="meta">Local-First · Zero Telemetry · v1.7.0 · Canonical: usesema.com · Last Updated: 2026-12-11</p>
+      <p class="meta">Local-First · Zero Telemetry · v1.8.0 · Canonical: usesema.com · Last Updated: 2026-12-12</p>
       <p class="jump-note"><a id="jump-link" href="#en-policy">Jump to English Policy ↓</a></p>
     </div>
   </section>
@@ -280,10 +280,10 @@
         <li><strong>无损网页全文翻译与跨端全局术语表：</strong>网页翻译通过 Shadow-Slot 隔离渲染，仅处理您主动翻译页面的当前可见段落；段落译文缓存在本机浏览器 <code>IndexedDB</code>（<code>sema_page_translate_db</code>）中，个人「全局术语表」（支持查词浮卡一键锁定、保留原文开关、多行批量导入与 CSV 导出）保存在本机 <code>chrome.storage.local</code>，仅在文本实际命中对应词条时随当次翻译请求发送。</li>
         <li><strong>全网视频双语字幕与本地缓存：</strong>在 YouTube、Bilibili、TED、Vimeo、Netflix、Coursera、Udemy 及任意网页或本地英文视频中，扩展仅被动读取播放器已加载的英文字幕轨以渲染双语字幕（当视频无激活英文字幕时，水滴胶囊保持空心静默待命且不弹出字幕，并支持按站一键禁用；扩展绝不篡改网站请求，不记录或上报观影历史）。字幕译文保存在您本机浏览器的 <code>IndexedDB</code>（<code>sema_video_db</code>）中以减少重复翻译。</li>
         <li><strong>零权限一键「语音听译」与约 26 MB 本地语音模型：</strong>面对无字幕英文视频，扩展<strong>绝不在安装时预下载模型，也不申请任何录屏或全局音频捕获权限</strong>。仅当您首次点击开启「语音听译」时，扩展会从 <code>https://models.usesema.com</code>（若网络无法直连，则回退至公开开源模型镜像）直接下载约 <strong>26 MB</strong> 的可选轻量语音模型，经本地完整性校验后存入浏览器本地存储（<code>IndexedDB</code>），随时可在设置中一键删除。语音听译通过页面内标准 <code>&lt;video&gt;.captureStream()</code> 仅读取当前播放视频的本地音频流，并全程在浏览器 <code>offscreen</code> 离屏沙盒内以本地 WebAssembly 完成离线转写——<strong>音频绝不上传至任何 Sema 服务器</strong>，停止后立即从内存释放。（受浏览器内容保护机制限制，DRM 加密视频流暂不支持语音听译；仅当您自行填写 Gemini API Key 且在高级选项中手动切换为 Gemini 云端模式时，音频片段才会直连您本人的 Google Gemini 接口，绝不经 Sema 中转。）</li>
-        <li><strong>100% 本地离线 PDF 与图片识词：</strong>仅在您明确执行手势（网页按住查词快捷键（<code>Option / Alt</code>、<code>Control</code> 或 <code>Shift</code>）+ 左键拖框，或 Chrome 原生 PDF 中按下 <code>Alt+Shift+S</code>）时，扩展才会调用 <code>captureVisibleTab</code> 截取当前可视视口并裁切您框选的区域。裁切图像完全在浏览器 <code>offscreen</code> 离屏沙盒内的本地 WebAssembly 引擎中完成离线识字与低对比度 PDF 水印滤除；<strong>截图与裁切图像绝不上传任何服务器、绝不写日志、绝不持久化保存</strong>，关闭词卡后立即从内存销毁。</li>
+        <li><strong>100% 本地离线 PDF 双语阅读器与图片识词：</strong>内置纯离线 <code>pdf.js</code> 阅读器（<code>reader.html</code>）绝不劫持浏览器默认 PDF 打开、绝不留存任何 PDF 原文件二进制、绝不记录「最近阅读文件历史」；在线 PDF 仅在您手动唤起后按您的 AI 设置翻译可见块，本地 PDF 仅在您打开当次于内存解析，本机 <code>IndexedDB</code> 仅保存页码/滚动位置进度与扫描页离线 OCR 缓存。网页按住拖框或 Chrome 原生 PDF 下按 <code>Alt+Shift+S</code> 触发的识图同样全程在本地 WebAssembly 沙盒完成；<strong>PDF 原文件与截图均绝不上传任何 Sema 服务器</strong>，关闭即释放。</li>
         <li><strong>最小权限与安全策略说明：</strong>
           <ul>
-            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>、<code>activeTab</code>、<code>contextMenus</code>：分别用于本地保存生词词海、FSRS 掌握度进度、本地微复习记录（<code>semaMicroReviewHistory</code>）、跨端全局术语表、独立本地翻译历史、各服务商独立密钥与界面偏好；展示侧边栏词海、语境微复习、词卡详情、语义海图与多格式本地导出；在离屏沙盒中运行本地朗读、离线识图与离线语音识别；在您主动触发拖框识图时对当前可见标签页执行一次性局部裁切；以及仅在扩展工具栏图标右键菜单提供「翻译当前网页 / 恢复原文、翻译、词海、海图、偏好设置」五项快捷入口（绝不向网页右键菜单注入任何项目）。扩展<strong>不申请</strong>任何录屏或标签页录制权限。</li>
+            <li><code>storage</code>、<code>sidePanel</code>、<code>offscreen</code>、<code>activeTab</code>、<code>contextMenus</code>：分别用于本地保存生词词海、FSRS 掌握度进度、本地微复习记录（<code>semaMicroReviewHistory</code>）、跨端全局术语表、独立本地翻译历史、PDF 进度与扫描 OCR 缓存、各服务商独立密钥与界面偏好；展示侧边栏词海、语境微复习、词卡详情、语义海图与多格式本地导出；在离屏沙盒中运行本地朗读、离线识图与离线语音识别；在您主动触发拖框识图或打开当前原生 PDF 时仅作用于当前可见标签页；以及仅在扩展工具栏图标右键菜单提供「翻译当前网页 / 恢复原文、翻译、打开 PDF 双语阅读器、词海、海图、偏好设置」六项快捷入口（绝不向网页右键菜单注入任何项目）。扩展<strong>不申请</strong>任何录屏或标签页录制权限。</li>
             <li><code>host_permissions</code>（含 <code>&lt;all_urls&gt;</code>、<code>https://models.usesema.com/*</code> 与 <code>https://usesema.com/*</code>）：用于按需在网页（遵守按站暂停与网页翻译规则）与全网视频渲染查词卡片、无损双语段落、掌握度标线和双语字幕、在您首次启用语音听译时拉取约 26 MB 本地语音模型、生成可选书摘短链、获取基础词典/快速翻译，以及直连您自行配置的 AI 服务商接口（或本机 Ollama / LM Studio）。</li>
             <li><code>wasm-unsafe-eval</code>（CSP）：仅用于在扩展本地页面内离线运行内置本地文字识别引擎与可选本地语音识别引擎（WebAssembly），绝不加载或执行任何远程代码。</li>
           </ul>
@@ -317,12 +317,12 @@
         <li><strong>Standard On-Page <code>&lt;video&gt;.captureStream()</code> &amp; 100% On-Device Processing:</strong> Voice Subtitles reads audio strictly from the active HTML5 video element via standard <code>&lt;video&gt;.captureStream()</code> — requiring <strong>no browser screen/tab recording permissions</strong> and no permission popups. Audio is transcribed <strong>100% locally via WebAssembly</strong> inside an isolated Chrome <code>offscreen</code> sandbox; <strong>audio is never sent to Sema servers</strong> and is discarded from memory immediately on stop. DRM-encrypted video streams do not expose audio to <code>captureStream()</code> and are not supported for Voice Subtitles. (Only if you configure your own Gemini API key and manually opt into Gemini Cloud under Advanced settings is audio sent directly to Google’s Gemini API under your own key.)</li>
       </ul>
 
-      <h2>4. 100% Local Offline PDF &amp; Image OCR</h2>
-      <p>Viewport capture via Chrome’s <code>captureVisibleTab</code> API runs strictly on your explicit gesture (your lookup key <code>Option / Alt</code>, <code>Control</code>, or <code>Shift</code> + left-click drag on a webpage, or <code>Alt+Shift+S</code> inside Chrome’s native PDF viewer). The cropped region is recognized entirely on-device inside an isolated Chrome <code>offscreen</code> WebAssembly sandbox (including automatic low-contrast PDF watermark suppression). <strong>Images are never uploaded, never logged, and never persisted</strong> — buffers are discarded immediately upon closing the card.</p>
+      <h2>4. 100% Local Offline Bilingual PDF Reader &amp; Image OCR</h2>
+      <p>Sema’s Offline Bilingual PDF Reader (<code>reader.html</code> with bundled <code>pdf.js</code>) never hijacks default browser PDF opening, <strong>never persists PDF binaries</strong>, and keeps <strong>zero recent-file history</strong>; only explicit reading progress and scanned-page local OCR results are cached in on-device <code>IndexedDB</code>. Viewport capture via <code>captureVisibleTab</code> runs strictly on your explicit gesture (your lookup key <code>Option / Alt</code>, <code>Control</code>, or <code>Shift</code> + left-click drag, or <code>Alt+Shift+S</code> in native PDFs). Cropped images are recognized entirely on-device inside an isolated Chrome <code>offscreen</code> WebAssembly sandbox (with automatic low-contrast PDF watermark suppression) and <strong>never uploaded, logged, or persisted</strong>.</p>
 
       <h2>5. Minimal Permissions &amp; CSP Disclosures</h2>
       <ul>
-        <li><strong><code>storage</code>, <code>sidePanel</code>, <code>offscreen</code>, <code>activeTab</code> &amp; <code>contextMenus</code>:</strong> Used respectively to store local vocabulary, FSRS mastery state and review history, Global Glossary terms, isolated translation history, keys, and UI preferences; render the Side Panel Word Ocean, micro-review, Word Card details, Semantic Atlas, and multi-format local exports; execute local audio playback, offline OCR, and optional on-device voice transcription; perform explicit user-initiated region crops on the active tab; and add five quick-navigation shortcuts (<code>Translate Page / Restore Original</code>, <code>Translate</code>, <code>Word Ocean</code>, <code>Atlas Map</code>, and <code>Preferences</code>) strictly to the toolbar icon right-click menu (<code>contexts: ["action"]</code> — never added to webpage right-click menus). Sema requests <strong>zero</strong> screen-recording or tab-recording permissions.</li>
+        <li><strong><code>storage</code>, <code>sidePanel</code>, <code>offscreen</code>, <code>activeTab</code> &amp; <code>contextMenus</code>:</strong> Used respectively to store local vocabulary, FSRS mastery state and review history, Global Glossary terms, isolated translation history, PDF reading progress/OCR cache, keys, and UI preferences; render the Side Panel Word Ocean, micro-review, Word Card details, Semantic Atlas, and multi-format local exports; execute local audio playback, offline OCR, and optional on-device voice transcription; perform explicit user-initiated region crops or launch the PDF Reader for the active tab; and add six quick-navigation shortcuts (<code>Translate Page / Restore Original</code>, <code>Translate</code>, <code>Open Bilingual PDF Reader</code>, <code>Word Ocean</code>, <code>Atlas Map</code>, and <code>Preferences</code>) strictly to the toolbar icon right-click menu (<code>contexts: ["action"]</code> — never added to webpage right-click menus). Sema requests <strong>zero</strong> screen-recording or tab-recording permissions.</li>
         <li><strong><code>host_permissions</code> (including <code>&lt;all_urls&gt;</code>, <code>https://models.usesema.com/*</code> &amp; <code>https://usesema.com/*</code>):</strong> Used strictly to render on-demand lookup cards, lossless Shadow-Slot webpage translations, mastery-linked saved-word underlines, and video subtitles, download the optional ~26 MB local voice model on first click, create optional excerpt short links, fetch dictionary/fast translations, and connect directly to your chosen AI provider (plus strictly local <code>127.0.0.1:8765</code> AnkiConnect only when explicitly clicked in Export).</li>
         <li><strong><code>wasm-unsafe-eval</code> (CSP):</strong> Required exclusively to run the bundled offline WebAssembly OCR engine and optional on-device WebAssembly voice engine inside extension pages. Zero remote code is ever executed.</li>
       </ul>
